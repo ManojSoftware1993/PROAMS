@@ -1,0 +1,20 @@
+﻿@model string
+
+
+<div>
+    <iframe src="@Url.Action("GetPPTFile", "Reports", new { fileName = Model })"
+            width="100%" height="600px" frameborder="0"></iframe>
+
+    <div class="form-check mt-3">
+        <input type="checkbox" class="form-check-input" id="ackCheckbox" />
+        <label class="form-check-label" for="ackCheckbox">
+            I acknowledge reading and understanding the content.
+        </label>
+    </div>
+
+    <div class="text-end mt-3">
+        @*<button class="btn btn-success" onclick="acknowledgePPT(fileName)">Acknowledge</button>*@
+        <button class="btn btn-success" onclick="acknowledgePPT('@Model')">Acknowledge</button>
+
+    </div>
+</div>

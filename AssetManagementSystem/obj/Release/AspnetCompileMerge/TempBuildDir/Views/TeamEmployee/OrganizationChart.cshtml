@@ -1,0 +1,115 @@
+﻿@{
+    ViewBag.Title = "OrganizationChart";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@*<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.8.2/jquery.min.js"></script>*@
+@*<script type="text/javascript" src="https://www.google.com/jsapi"></script>*@
+<script src="~/Scripts/loader.js"></script>
+<input type="button" value="Print" onclick="printDiv()" class="btn-primary">
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+
+            <div class="card card-primary">
+                <div class="card-header">
+                    <h3 class="card-title">Area Chart</h3>
+                    <div class="card-tools">
+                        <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <button type="button" class="btn btn-tool" data-card-widget="remove">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body overflow-auto">
+                    <div class="chart overflow-auto" id="empChart">
+
+                    </div>
+                </div>
+
+            </div>
+
+
+         
+
+        </div>
+
+     
+
+    </div>
+
+</div>
+<script>
+    function printDiv() {
+        var divContents = document.getElementById("empChart").innerHTML;
+        var a = window.open('', '', 'height=500, width=100%');
+        a.document.write('<html>');
+        a.document.write('<body > <h1>Div contents are <br>');
+        a.document.write(divContents);
+        a.document.write('</body></html>');
+        a.document.close();
+        a.print();
+    }
+</script>
+
+<script>
+    $('#buttonId').on('click', function () {
+        displayTheData();
+    })
+    function displayTheData() {
+        $(document).ready(function () {
+            $("#printTheDivisionValue").html($("#empChart").html());
+        });
+    }
+</script>
+<script type="text/javascript">
+    google.load("visualization", "1", { packages: ["orgchart"] });
+    google.setOnLoadCallback(drawEmpChart);
+
+  
+    $('#btnLoadChart').click(function () {
+        drawEmpChart();
+    });
+
+  
+
+    function drawEmpChart() {
+        debugger;
+        $.ajax({
+            type: "POST",
+            url: "GetEmpChartData",
+            data: '{}',
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            success: function (objemployeeList) {
+
+                var chartData = new google.visualization.DataTable();
+
+                chartData.addColumn('string', 'Name');
+                chartData.addColumn('string', 'Manager');
+                chartData.addColumn('string', 'ToolTip');
+
+                $.each(objemployeeList, function (index, row) {
+                    var reportID = row.ReportID.toString() == "0" ? '' : row.ReportID.toString();
+
+                    chartData.addRows([[{
+                        v: row.Id.toString(),
+                        f: row.FirstName + '<div>(<span>' + row.Designation + '</span>)</div> <img src="/AdminLTE-3.2.0/dist/img/avatar5.png" class="img-circle elevation-2" alt="User Image" width="60" style="opacity: .8">'
+                    }, reportID, row.Designation]]);
+                });
+                
+                var chart = new google.visualization.OrgChart($("#empChart")[0]);
+                chart.draw(chartData, { allowHtml: true });
+            },
+            failure: function (xhr, status, error) {
+                alert("Failure: " + xhr.responseText);
+            },
+            error: function (xhr, status, error) {
+                alert("Error: " + xhr.responseText);
+            }
+        });
+    }
+</script>  

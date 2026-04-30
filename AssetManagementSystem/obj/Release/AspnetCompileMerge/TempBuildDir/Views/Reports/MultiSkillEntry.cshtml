@@ -1,0 +1,2428 @@
+﻿@model AssetManagementSystem.Models.TeamDLEmployeeViewModel
+@{
+    ViewBag.Title = "MultiSkillEntry";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<style>
+    .card-title {
+        float: none;
+        font-size: 1.1rem;
+        font-weight: 400;
+        margin: 0;
+    }
+
+    .widthh {
+        width: 90%;
+    }
+
+    .borderss {
+        border: 1px solid #ced4da;
+    }
+
+
+    .text-sm .card-title {
+        font-size: 1.2rem;
+    }
+
+    .card-warning:not(.card-outline) > .card-header {
+        background-color: deepskyblue;
+    }
+
+    .row {
+        display: -ms-flexbox;
+        display: flex;
+        -ms-flex-wrap: wrap;
+        flex-wrap: wrap;
+        margin-right: -7.5px;
+        margin-left: -7.5px;
+    }
+
+    .form-control-plaintext {
+        display: block;
+        width: 110%;
+        padding: .375rem;
+        margin-bottom: 0;
+        font-size: 1rem;
+        line-height: 1.5;
+        color: #212529;
+        background-color: transparent;
+        border: 1px solid #ced4da;
+        border-width: 1px;
+    }
+
+
+
+    .text-white {
+        color: #000 !important;
+    }
+
+    .bg-info {
+        background-color: #87CEEB !important;
+    }
+
+    .text-sm .card-title {
+        font-size: 1.5rem;
+    }
+
+    .text-sm .card-title {
+        font-size: 1.9rem;
+    }
+
+    .Forlabel {
+        font-family: Times New Roman;
+        font-size: 20px;
+    }
+</style>
+
+
+
+
+
+
+@using (Html.BeginForm("MultiSkillEntry", "Reports", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", onsubmit = "showLoader(this);" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(false)
+    @Html.HiddenFor(model => model.Id)
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card card-warning">
+                    <div class="card-header text-center" style="background-color: #c4c2c2;">
+
+
+                        <h3 class="card-title fw-bold">
+                            OP Multi Skill Management
+                        </h3>
+
+                    </div>
+
+
+                    <div class="card-body">
+                        <form>
+
+
+                            <div class="form-group row justify-content-center" style="background-color: skyblue; padding: 5px; border-radius: 10px;">
+                                <label class="col-form-label text-center" style="font-size: 18px;">
+                                    OP Selection
+                                </label>
+                            </div>
+                            <div class="row">
+                                <!-- Left Side: Form Fields -->
+                                <div class="col-sm-5">
+                                    <!-- Employee Id -->
+                                    <div class="form-group row align-items-center widthh">
+                                        <label class="col-sm-4 col-form-label">Employee Id</label>
+                                        <div class="col-sm-8">
+                                            @if (Model != null && !string.IsNullOrEmpty(Model.IdNo))
+                                            {
+                                                <div class="form-control-plaintext">@Model.IdNo</div>
+                                                @Html.HiddenFor(model => model.IdNo)
+                                            }
+                                            else
+                                            {
+                                                @Html.TextBoxFor(model => model.IdNo, new { id = "IdNo", placeholder = "Enter ...", @class = "form-control" })
+                                            }
+                                            @Html.ValidationMessageFor(model => model.IdNo, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+
+                                    <!-- Employee Name -->
+
+                                    <div class="form-group row align-items-center widthh">
+                                        <label class="col-sm-4 col-form-label">Employee Name</label>
+                                        <div class="col-sm-8">
+                                            @if (Model != null && !string.IsNullOrEmpty(Model.EmpName))
+                                            {
+                                                <div class="form-control-plaintext">@Model.EmpName</div>
+                                                @Html.HiddenFor(model => model.EmpName)
+                                            }
+                                            else
+                                            {
+                                                @Html.TextBoxFor(model => model.EmpName, new { placeholder = "Enter ...", @class = "form-control" })
+                                            }
+                                            @Html.ValidationMessageFor(model => model.EmpName, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+
+                                    <!-- Date of Joining -->
+                                    <div class="form-group row align-items-center widthh">
+                                        <label class="col-sm-4 col-form-label">Date Of Join</label>
+                                        <div class="col-sm-8">
+                                            <div class="form-control-plaintext">
+                                                @Html.DisplayFor(model => model.DateofJoiningg)
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+
+                                    <!-- Project Dropdown or Display -->
+                                    <div class="form-group row align-items-center widthh">
+                                        <label class="col-sm-4 col-form-label">Project</label>
+                                        <div class="col-sm-8">
+                                            @{
+                                            int? Projectt = Model.ProjectId;
+                                            var selectedProjet = Projectt.HasValue
+                                                ? Model.Projects.FirstOrDefault(s => s.ProjectId == Projectt.Value)
+                                                : null;
+                                            bool showProjet = (Projectt.HasValue && selectedProjet != null);
+                                            }
+
+                                            @if (showProjet)
+                                            {
+                                                <div class="form-control-plaintext">@selectedProjet.ProjectName</div>
+                                                @Html.HiddenFor(model => model.ProjectId)
+                                            }
+                                            else
+                                            {
+                                                @Html.DropDownListFor(model => model.ProjectId,
+                                                new SelectList(Model.Projects, "ProjectId", "ProjectName", Model.ProjectId),
+                                                "--Select Project Name---",
+                                                new { @class = "form-control select2bs4" })
+                                                @Html.ValidationMessageFor(model => model.ProjectId, "", new { @class = "text-danger" })
+                                            }
+                                        </div>
+                                    </div>
+
+                                    <!-- Line Dropdown or Display -->
+                                    <div class="form-group row align-items-center widthh">
+                                        <label class="col-sm-4 col-form-label">Line</label>
+                                        <div class="col-sm-8">
+                                            <div class="form-control-plaintext">
+                                                @Html.DisplayFor(model => model.LineName)
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Section -->
+                                    <div class="form-group row align-items-center widthh">
+                                        <label class="col-sm-4 col-form-label">Section</label>
+                                        <div class="col-sm-8">
+                                            <div class="form-control-plaintext">
+                                                @Html.DisplayFor(model => model.SectionName)
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Primary Station -->
+                                    <div class="form-group row align-items-center widthh">
+                                        <label class="col-sm-4 col-form-label">Primary Station</label>
+                                        <div class="col-sm-8">
+                                            <div class="form-control-plaintext">
+                                                @Html.DisplayFor(model => model.StationName)
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Experience -->
+                                    <div class="form-group row align-items-center widthh">
+                                        <label class="col-sm-4 col-form-label">Experience</label>
+                                        <div class="col-sm-8">
+                                            <div class="form-control-plaintext">
+                                                @Html.DisplayFor(model => model.Experience)
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Multi Skill Eligibility -->
+                                    <div class="form-group row align-items-center widthh">
+                                        <label class="col-sm-4 col-form-label">Multi Skill Eligibility</label>
+                                        <div class="col-sm-8">
+                                            <div class="form-control-plaintext">
+                                                @Html.DisplayFor(model => model.MultiSkillEligibility)
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3">
+
+                                    </div>
+
+                                </div>
+
+                                <div class="col-sm-4">
+                                    <div class="d-flex flex-column justify-content-start">
+                                        <!-- Primary Station -->
+                                        <div class="row mb-3">
+
+                                        </div>
+                                        <div class="row mb-3">
+
+                                        </div>
+                                        <div class="row mb-3">
+
+                                        </div><div class="row mb-3">
+
+                                        </div>
+                                        <div class="row mb-3">
+
+                                        </div>
+                                        <div class="d-flex align-items-left justify-content-between mb-3">
+                                            <div class="form-control d-flex align-items-center justify-content-center text-center me-3" style="width: 180px; height: 45px;">
+                                                Primary Station
+                                            </div>
+                                            @{
+                                            string rating = "";
+                                            if (Model.PrimarySkill >= 95)
+                                            {
+                                                rating = "☆ ☆ ☆ ☆ ☆";
+                                            }
+                                            else if (Model.PrimarySkill >= 90)
+                                            {
+                                                rating = "☆ ☆ ☆ ☆";
+                                            }
+                                            else if (Model.PrimarySkill >= 85)
+                                            {
+                                                rating = "☆ ☆ ☆";
+                                            }
+                                            else if (Model.PrimarySkill >= 75)
+                                            {
+                                                rating = "☆ ☆";
+                                            }
+                                            else
+                                            {
+                                                rating = "☆";
+                                            }
+                                            }
+                                            <div class="form-control d-flex align-items-center justify-content-center text-center fs-5" style="width: 180px; height: 45px;">
+                                                @rating
+                                            </div>
+                                        </div>
+
+                                        <!-- Secondary Station -->
+                                        <div class="row mb-3">
+
+                                        </div>
+                                        <div class="row mb-3">
+
+                                        </div>
+                                        <div class="row mb-3">
+
+                                        </div>
+                                        <div class="row mb-3">
+
+                                        </div>
+                                        <div class="row mb-3">
+
+                                        </div>
+                                        <div class="d-flex align-items-center justify-content-between mb-3">
+                                            <div class="form-control d-flex align-items-center justify-content-center text-center me-3" style="width: 180px; height: 45px;">
+                                                Secondary Station
+                                            </div>
+                                            @{
+                                            string rating2 = "";
+                                            if (Model.SecondarySkill >= 95)
+                                            {
+                                                rating2 = "☆ ☆ ☆ ☆ ☆";
+                                            }
+                                            else if (Model.SecondarySkill >= 90)
+                                            {
+                                                rating2 = "☆ ☆ ☆ ☆";
+                                            }
+                                            else if (Model.SecondarySkill >= 85)
+                                            {
+                                                rating2 = "☆ ☆ ☆";
+                                            }
+                                            else if (Model.SecondarySkill >= 75)
+                                            {
+                                                rating2 = "☆ ☆";
+                                            }
+                                            else
+                                            {
+                                                rating2 = "";
+                                            }
+                                            }
+                                            <div class="form-control d-flex align-items-center justify-content-center text-center fs-5" style="width: 180px; height: 45px;">
+                                                @rating2
+                                            </div>
+                                        </div>
+
+                                        <!-- Teritory Station -->
+                                        <div class="row mb-3">
+
+                                        </div>
+                                        <div class="row mb-3">
+
+                                        </div>
+                                        <div class="row mb-3">
+
+                                        </div>
+                                        <div class="row mb-3">
+
+                                        </div>
+                                        <div class="row mb-3">
+
+                                        </div>
+                                        <div class="d-flex align-items-center justify-content-between mb-3">
+                                            <div class="form-control d-flex align-items-center justify-content-center text-center me-3" style="width: 180px; height: 45px;">
+                                                Teritory Station
+                                            </div>
+                                            @{
+                                            string rating3 = "";
+                                            if (Model.TeritorySkill >= 95)
+                                            {
+                                                rating3 = "☆ ☆ ☆ ☆ ☆";
+                                            }
+                                            else if (Model.TeritorySkill >= 90)
+                                            {
+                                                rating3 = "☆ ☆ ☆ ☆";
+                                            }
+                                            else if (Model.TeritorySkill >= 85)
+                                            {
+                                                rating3 = "☆ ☆ ☆";
+                                            }
+                                            else if (Model.TeritorySkill >= 75)
+                                            {
+                                                rating3 = "☆ ☆";
+                                            }
+                                            else
+                                            {
+                                                rating3 = "";
+                                            }
+                                            }
+                                            <div class="form-control d-flex align-items-center justify-content-center text-center fs-5" style="width: 180px; height: 45px;">
+                                                @rating3
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+
+                                <!-- Right Side: Image -->
+                                <div class="col-sm-3 d-flex align-items-center justify-content-end">
+                                    @if (Model.Image != null && !string.IsNullOrEmpty(Model.Image.ToString()))
+                                    {
+                                        <img src="@Url.Content(Model.Image)" width="200" height="280" />
+                                    }
+                                    else
+                                    {
+                                        <div class="text-muted text-center" style="width: 500px; height: 100px; border: 1px dashed #ccc; display: flex; align-items: center; justify-content: center;">
+                                            No Image Available
+                                        </div>
+                                    }
+                                </div>
+
+
+                            </div>
+
+
+
+
+                            <div class="row mb-3">
+
+                            </div>
+
+                            @if (Model.SecondSkillEligibility == "Eligible")
+                            {
+                                <div class="form-group row justify-content-center" style="background-color: skyblue; padding: 7px; border-radius: 10px;">
+                                    <label class="col-form-label text-center" style="font-size: 18px;">
+                                        Secondary Station  Training - Assesment
+                                    </label>
+                                </div>
+
+                                <div class="row mb-3">
+
+                                </div>
+
+
+
+                                <div class=" row">
+                                    <!-- Left: Training Days 11 pb-3 m 2 7 6 -->
+                                    <div class="col-sm-4">
+                                        <div class="row mb-2">
+                                            <div class="form-group d-flex align-items-center justify-content-center w-100">
+                                                <label class="fw-bold mb-0 text-center border borderss px-2 py-1" style="width: 380px; font-weight: 400;">
+                                                    Secondary Station
+                                                </label>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="row mb-2">
+                                            <div class="form-group d-flex align-items-center">
+                                                <label class="fw-bold mb-0 text-nowrap me-3" style="width: 120px;">Training Days</label>
+
+                                                @{
+                                                    int? SecondTrainingDaysIdd = Model.TrainingId;
+                                                    var selectedTrainingg = SecondTrainingDaysIdd.HasValue
+                                                            ? Model.TrainingDayss.FirstOrDefault(t => t.TrainingId == SecondTrainingDaysIdd.Value)
+                                                            : null;
+                                                    bool isSaved = SecondTrainingDaysIdd.HasValue && selectedTrainingg != null;
+                                                }
+
+                                                @if (isSaved)
+                                                {
+                                                    <label class="mb-0 text-nowrap me-3 border borderss px-2 py-1" style="width: 300px; font-weight: 400;">
+                                                        @selectedTrainingg.TrainingDay
+                                                        @Html.HiddenFor(model => model.SecondTrainingDaysId)
+                                                    </label>
+                                                }
+                                                else
+                                                {
+                                                    @Html.DropDownListFor(model => model.SecondTrainingDaysId,
+                                                                  new SelectList(Model.TrainingDayss, "TrainingId", "TrainingDay", Model.SecondTrainingDaysId),
+                                                        "--Select Training Days--",
+                                                        new
+                                                        {
+                                                            @class = "form-control select2bs4 text-nowrap me-3 border border-secondary px-2 py-1",
+                                                            style = "width: 300px;"
+                                                        })
+                                                    @Html.ValidationMessageFor(model => model.SecondTrainingDaysId, "", new { @class = "text-danger" })
+                                                }
+                                            </div>
+                                        </div>
+
+                                        @*testing*@
+                                        <!-- SECTION -->
+
+                                        <div class="row mb-2">
+                                            <div class="form-group d-flex align-items-center">
+                                                <label class="fw-bold mb-0 text-nowrap me-3" style="width: 120px;">Section</label>
+                                                @if (Model.SecondSectionId > 0)
+                                                {
+                                                    var sectionName = Model.Sections.FirstOrDefault(s => s.SectionId == Model.SecondSectionId).SectionName ?? "N/A";
+                                                    <label class="mb-0 text-nowrap me-3 border borderss px-2 py-1" style="width: 300px; font-weight: 400;">
+                                                        @sectionName
+                                                        @Html.HiddenFor(m => m.SecondSectionId)
+                                                    </label>
+                                                }
+                                                else
+                                                {
+                                                    @Html.DropDownListFor(x => x.SecondSectionId,
+                                                    new SelectList(Model.Sections, "SectionId", "SectionName"),
+                                                    "--select Section Name--",
+                                                    new
+                                                    {
+                                                        @class = "form-control select2bs4 text-nowrap me-3 border border-secondary px-2 py-1",
+                                                        style = "width: 300px;",
+                                                        onchange = "ddlModuleChanged()",
+                                                        id = "SectionId"
+                                                    })
+                                                }
+                                            </div>
+                                        </div>
+
+                                        <!-- MODULE -->
+                                        <div class="row mb-2">
+                                            <div class="form-group d-flex align-items-center">
+                                                <label class="fw-bold mb-0 text-nowrap me-3" style="width: 120px;">Module</label>
+                                                @if (Model.SecondModuleId > 0)
+                                                {
+                                                    var moduleName = Model.Modules.FirstOrDefault(m => m.ModuleId == Model.SecondModuleId).ModuleName ?? "N/A";
+                                                    <label class="mb-0 text-nowrap me-3 border borderss px-2 py-1" style="width: 300px; font-weight: 400;">
+                                                        @moduleName
+                                                        @Html.HiddenFor(m => m.SecondModuleId)
+                                                    </label>
+                                                }
+                                                else
+                                                {
+                                                    @Html.DropDownListFor(x => x.SecondModuleId,
+                                                new SelectList(Model.Modules, "ModuleId", "ModuleName"),
+                                                "--select Module Name--",
+                                                new
+                                                {
+                                                    @class = "form-control select2bs4 text-nowrap me-3 border border-secondary px-2 py-1",
+                                                    style = "width: 300px;",
+                                                    onchange = "ddlStationChanged();loadPdfForModule();",
+                                                    id = "ModuleId"
+                                                    //ddlModule
+
+                                                })
+                                                }
+                                            </div>
+                                        </div>
+
+                                        <!-- STATION -->
+                                        <div class="row mb-2">
+                                            <div class="form-group d-flex align-items-center">
+                                                <label class="fw-bold mb-0 text-nowrap me-3" style="width: 120px;">Station</label>
+                                                @if (Model.SecondStationId > 0)
+                                                {
+                                                    var stationName = Model.Stations.FirstOrDefault(s => s.StationId == Model.SecondStationId).StationName ?? "N/A";
+                                                    <label class="mb-0 text-nowrap me-3 border borderss px-2 py-1" style="width: 300px; font-weight: 400;">
+                                                        @stationName
+                                                        @Html.HiddenFor(m => m.SecondStationId)
+                                                    </label>
+                                                }
+                                                else
+                                                {
+                                                    @Html.DropDownListFor(x => x.SecondStationId,
+                                                new SelectList(Model.Stations, "StationId", "StationName"),
+                                                "--select Station Name--",
+                                                new
+                                                {
+                                                    @class = "form-control select2bs4 text-nowrap me-3 border border-secondary px-2 py-1",
+                                                    style = "width: 300px;",
+                                                    onchange = "ddlCategoryChanged()",
+                                                    id = "StationId"
+                                                })
+                                                }
+                                            </div>
+                                        </div>
+
+                                        <!-- CATEGORY -->
+                                        <div class="row mb-2">
+                                            <div class="form-group d-flex align-items-center">
+                                                <label class="fw-bold mb-0 text-nowrap me-3" style="width: 120px;">Category</label>
+                                                @if (Model.SecondCategoryId > 0)
+                                                {
+                                                    var categoryName = Model.Categories.FirstOrDefault(c => c.CategoryId == Model.SecondCategoryId).CategoryName ?? "N/A";
+                                                    <label class="mb-0 text-nowrap me-3 border borderss px-2 py-1" style="width: 300px; font-weight: 400;">
+                                                        @categoryName
+                                                        @Html.HiddenFor(m => m.SecondCategoryId)
+                                                    </label>
+                                                }
+                                                else
+                                                {
+                                                    @Html.DropDownListFor(x => x.SecondCategoryId,
+                                    new SelectList(Model.Categories, "CategoryId", "CategoryName"),
+                                    "--select Category Name--",
+                                    new
+                                    {
+                                        @class = "form-control select2bs4 text-nowrap me-3 border border-secondary px-2 py-1",
+                                        style = "width: 300px;",
+                                        id = "CategoryId"
+                                    })
+                                                }
+                                            </div>
+                                        </div>
+
+                                        <!-- Experience -->
+                                        <div class="row mb-2">
+                                            <div class="form-group d-flex align-items-center">
+                                                <label class="fw-bold mb-0 text-nowrap me-3" style="width: 120px;">Experience</label>
+                                                <div class="form-control-plaintext text-nowrap border px-2 py-1" style="width: 300px; font-weight: 400;">
+                                                    @Html.DisplayFor(model => model.Experience)
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Multi Skill Eligibility -->
+
+                                        @*<div class="row mb-2 align-items-center">
+                                            <label class="col-auto fw-bold mb-0 text-nowrap" style="width: 180px;">Multi Skill Eligibility</label>
+                                            <div class="col-auto">
+                                                <div class="form-control-plaintext text-nowrap border px-2 py-1" style="min-width: 200px; font-weight: 400;">
+                                                    @Html.DisplayFor(model => model.MultiSkillEligibility)
+                                                </div>
+                                            </div>
+                                        </div>*@
+
+                                        <div class="row mb-2">
+                                            <div class="form-group d-flex align-items-center">
+                                                <label class="fw-bold mb-0 text-nowrap me-3" style="width: 120px; font-size: 0.75rem;">Multi Skill Eligibility</label>
+                                                <div class="form-control-plaintext text-nowrap border px-2 py-1" style="width: 300px; font-weight: 400;">
+                                                    @Html.DisplayFor(model => model.MultiSkillEligibility)
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+
+                                    </div>
+
+
+                                    <div class="col-sm-8">
+                                        <div class="row mb-3">
+
+                                        </div>
+                                        <div class="row mb-3">
+
+                                        </div>
+                                        <div class="row mb-3">
+
+                                        </div>
+                                        <div class="row mb-3">
+
+                                        </div>
+                                        <div class="row mb-3">
+
+                                        </div>
+                                        <div class="row mb-3">
+
+                                        </div>
+                                        <div class="row mb-3">
+
+                                        </div>
+                                        <div class="container-fluid">
+                                            <div class="table-responsive">
+                                                <table class="table table-bordered">
+                                                    <thead>
+                                                        <tr>
+                                                            <th class="text-center align-middle">Training</th>
+                                                            <th class="text-center align-middle">Materials</th>
+                                                            <th class="text-center align-middle">Status</th>
+                                                            <th class="text-center align-middle">Assessment</th>
+                                                            <th class="text-center align-middle">Score</th>
+                                                            <th class="text-center align-middle">Results</th>
+                                                            <th class="text-center align-middle">Skill</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <!-- SOP Theory Row -->
+                                                        <tr>
+                                                            <td class="text-center align-middle fw-bold">SOP Theory</td>
+
+                                                            <!-- Materials Column -->
+                                                            <td class="text-center align-middle">
+
+                                                                <a href="#"
+                                                                   id="viewPdfBtn"
+                                                                   class="btn btn-primary btn-sm"
+                                                                   onclick="openPdfInModal(); return false;"
+                                                                   style="width: 60px; font-size: 12px;">
+                                                                    View
+                                                                </a>
+
+                                                            </td>
+
+                                                            <!-- Status Column -->
+
+                                                            <td class="align-middle">
+                                                                @{
+                                                int? basicValue2 = Model.SecondSopTraining;
+                                                var selectedStatusName2 = basicValue2.HasValue
+                                                    ? Model.Statuss.FirstOrDefault(s => s.StatusId == basicValue2.Value)
+                                                    : null;
+
+                                                bool showLabel2 = (basicValue2.HasValue && selectedStatusName2 != null);
+
+                                                var secondStatusIdbasic2 = (Model.Statuss != null && Model.Statuss.Count > 1)
+                                                    ? Model.Statuss[1].StatusId
+                                                    : 0;
+                                                                }
+
+                                                                @if (showLabel2 && Model.SecondSopTraining != secondStatusIdbasic2)
+                                                                {
+                                                                    <div class="form-control text-center">
+                                                                        @selectedStatusName2.StatusName
+                                                                    </div>
+                                                                    @Html.HiddenFor(m => m.SecondSopTraining)
+                                                                }
+                                                                else
+                                                                {
+                                                                    @Html.DropDownListFor(
+                                                                       m => m.SecondSopTraining,
+                                                        new SelectList(Model.Statuss, "StatusId", "StatusName"),
+                                                        "--Select Status--",
+                                                             new { @class = "form-select form-select-sm select2bs4", style = "width: 100%; min-width: 150px;", id = "Dropdownsop" })
+
+                                                                    @Html.ValidationMessageFor(m => m.SecondSopTraining, "", new { @class = "text-danger" })
+                                                                }
+                                                            </td>
+
+                                                            <!-- Assessment Column -->
+
+                                                            <td class="text-center">
+                                                                <button type="button"
+                                                                        class="btn btn-primary"
+                                                                        onclick="navigateToCheckListAssessmentSOP()" @(Model.SecondCableCuttingMarks >= 21.25 ? "disabled" : "")>
+                                                                    Exam
+                                                                </button>
+                                                            </td>
+
+
+
+                                                            <td class="text-center">
+                                                                <div class="form-control" style="text-align: Center; ">
+                                                                    @Html.HiddenFor(model => model.SecondCableCuttingMarks)
+                                                                    @(Model.SecondCableCuttingMarks * 2)
+
+                                                                </div>
+                                                            </td>
+
+                                                            @{
+                                                                //int cableCuttingMarks = @Model.CableCuttingMarks; // Default to 0 if null
+                                                                double totalCableCuttingMarks2 = Model.SecondCableCuttingMarks * 2.0;
+                                                                //string resultCableCuttingTextTP2 = totalCableCuttingMarks2 >= 21.25 ? "Pass" : "Fail";
+                                                                //string resultCableCuttingColor2 = totalCableCuttingMarks2 >= 21.25 ? "text-success" : "text-danger";
+                                                                //double totalCableCuttingMarks2 = Convert.ToDouble(Model.CableCuttingMarks);
+                                                                string resultCableCuttingTextTP2 = totalCableCuttingMarks2 >= 42.5 ? "Pass" : "Fail";
+                                                                string resultCableCuttingColor2 = totalCableCuttingMarks2 >= 42.5 ? "text-success" : "text-danger";
+                                                            }
+
+                                                            @{
+                                                                int totalSOPPracticalMarksSecond = Model.SecondSOPAssessmentMarks + Model.SecondWorkAssessmentMarks + Model.SecondCycleAssessment;
+                                                                int averageSOPPracticalMarksSecond = totalSOPPracticalMarksSecond / 3;
+                                                                int totSecondCableSecond = Model.SecondCableCuttingMarks * 2;
+
+                                                                // Use combined total for result and rating
+                                                                int finalSOPPracticalScoreSecond = averageSOPPracticalMarksSecond + totSecondCableSecond;
+
+                                                                string resultSOPPracticalTextSecond = averageSOPPracticalMarksSecond >= 42.5 ? "Pass" : "Fail";
+                                                                string resultSOPPracticalColorSecond = averageSOPPracticalMarksSecond >= 42.5 ? "text-success" : "text-danger";
+
+                                                                // Consistent rating based on final score
+                                                                string SecondratingSecond = "";
+                                                                if (finalSOPPracticalScoreSecond >= 95)
+                                                                {
+                                                                    SecondratingSecond = "*****";
+                                                                }
+                                                                else if (finalSOPPracticalScoreSecond >= 90)
+                                                                {
+                                                                    SecondratingSecond = "****";
+                                                                }
+                                                                else if (finalSOPPracticalScoreSecond >= 85)
+                                                                {
+                                                                    SecondratingSecond = "***";
+                                                                }
+                                                                else if (finalSOPPracticalScoreSecond >= 75)
+                                                                {
+                                                                    SecondratingSecond = "**";
+                                                                }
+                                                                else
+                                                                {
+                                                                    SecondratingSecond = "-";
+                                                                }
+                                                            }
+
+
+                                                            <td class="text-center">
+
+                                                                @if (totalCableCuttingMarks2 >= 5)
+                                                                {
+                                                                    <div class="form-control @resultCableCuttingColor2 fw-bold">
+                                                                        @resultCableCuttingTextTP2
+                                                                    </div>
+                                                                }
+
+                                                            </td>
+                                                            <td rowspan="2" class="text-center">
+                                                                <br />
+                                                               
+
+                                                                @if (averageSOPPracticalMarksSecond >= 5)
+                                                                {
+                                                                    <div class="form-control  fw-bold">
+                                                                        @SecondratingSecond
+                                                                    </div>
+                                                                }
+
+                                                            </td>
+
+
+
+                                                        </tr>
+
+                                                        <!-- SOP Practical Row -->
+                                                        <tr>
+                                                            <td class="text-center align-middle fw-bold">SOP Practical</td>
+
+                                                            <!-- Materials Column -->
+                                                            <td class="text-center align-middle">
+                                                                <span class="text-muted"><strong>Online</strong></span>
+                                                            </td>
+
+                                                            <!-- Status Column -->
+                                                            <td class="align-middle">
+                                                                @{
+                                                                int? basicValue25 = Model.SecondSopTraining2;
+                                                                var selectedStatusName25 = basicValue25.HasValue
+                                                                    ? Model.Statuss.FirstOrDefault(s => s.StatusId == basicValue25.Value)
+                                                                    : null;
+
+                                                                bool showLabel25 = (basicValue25.HasValue && selectedStatusName25 != null);
+
+                                                                var secondStatusIdbasic25 = (Model.Statuss != null && Model.Statuss.Count > 1)
+                                                                    ? Model.Statuss[1].StatusId
+                                                                    : 0;
+                                                                }
+
+                                                                @if (showLabel25 && Model.SecondSopTraining2 != secondStatusIdbasic25)
+                                                                {
+                                                                    <div class="form-control text-center">
+                                                                        @selectedStatusName25.StatusName
+                                                                    </div>
+                                                                    @Html.HiddenFor(m => m.SecondSopTraining2)
+                                                                }
+                                                                else
+                                                                {
+                                                                    @Html.DropDownListFor(
+                                                              m => m.SecondSopTraining2,
+                                                            new SelectList(Model.Statuss, "StatusId", "StatusName"),
+                                                            "--Select Status--",
+                                                         new { @class = "form-select form-select-sm select2bs4", style = "width: 100%; min-width: 150px;", id = "TrainingDropdown21" })
+                                                                    @Html.ValidationMessageFor(m => m.SecondSopTraining2, "", new { @class = "text-danger" })
+                                                                }
+                                                            </td>
+
+                                                            <!-- Assessment Column -->
+
+                                                            @{
+                                                                @Html.HiddenFor(model => model.SecondSOPAssessmentMarks)
+                                                                @Html.HiddenFor(model => model.SecondWorkAssessmentMarks)
+                                                                @Html.HiddenFor(model => model.SecondCycleAssessment)
+                                                                //int totalSOPPracticalMarks2 = Model.SecondSOPAssessmentMarks + Model.SecondWorkAssessmentMarks + Model.SecondCycleAssessment;
+                                                                //int averageSOPPracticalMarks2 = totalSOPPracticalMarks2 / 3;
+                                                                //int totsecondcable = (Model.SecondCableCuttingMarks)*2;
+                                                                //string resultSOPPracticalTextTP2 = (averageSOPPracticalMarks2 + totsecondcable) >= 80 ? "Pass" : "Fail";
+                                                                //string resultSOPPracticalgColor2 = (averageSOPPracticalMarks2 + totsecondcable) >= 80 ? "text-success" : "text-danger";
+
+                                                                //string Secondrating = "";
+                                                                //if (averageSOPPracticalMarks2 >= 95)
+                                                                //{
+                                                                //    Secondrating = "*****";
+                                                                //}
+                                                                //else if (averageSOPPracticalMarks2 >= 90)
+                                                                //{
+                                                                //    Secondrating = "****";
+                                                                //}
+                                                                //else if (averageSOPPracticalMarks2 >= 85)
+                                                                //{
+                                                                //    Secondrating = "***";
+                                                                //}
+                                                                //else if (averageSOPPracticalMarks2 >= 75)
+                                                                //{
+                                                                //    Secondrating = "**";
+                                                                //}
+                                                                //else
+                                                                //{
+                                                                //    Secondrating = "*";
+                                                                //}
+
+                                                                int totalSOPPracticalMarks2 = Model.SecondSOPAssessmentMarks + Model.SecondWorkAssessmentMarks + Model.SecondCycleAssessment;
+                                                                int averageSOPPracticalMarks2 = totalSOPPracticalMarks2 / 3;
+                                                                int totsecondcable = Model.SecondCableCuttingMarks * 2;
+
+                                                                // Use combined total for result and rating
+                                                                int finalSOPPracticalScore = averageSOPPracticalMarks2 + totsecondcable;
+
+                                                                string resultSOPPracticalTextTP2 = averageSOPPracticalMarks2 >= 42.5 ? "Pass" : "Fail";
+                                                                string resultSOPPracticalgColor2 = averageSOPPracticalMarks2 >= 42.5 ? "text-success" : "text-danger";
+
+                                                                // Consistent rating based on final score
+                                                                string Secondrating = "";
+                                                                if (finalSOPPracticalScore >= 95)
+                                                                {
+                                                                    Secondrating = "*****";
+                                                                }
+                                                                else if (finalSOPPracticalScore >= 90)
+                                                                {
+                                                                    Secondrating = "****";
+                                                                }
+                                                                else if (finalSOPPracticalScore >= 85)
+                                                                {
+                                                                    Secondrating = "***";
+                                                                }
+                                                                else if (finalSOPPracticalScore >= 75)
+                                                                {
+                                                                    Secondrating = "**";
+                                                                }
+                                                                else
+                                                                {
+                                                                    Secondrating = "-";
+                                                                }
+
+
+                                                            }
+                                                            <td class="align-middle">
+
+
+                                                                <div class="col-sm-6 mx-auto">
+                                                                    <div class="form-group d-flex flex-column align-items-center justify-content-center">
+                                                                        <button type="button"
+                                                                                class="btn btn-primary"
+                                                                                onclick="navigateToCheckListAssessmentPractical()" @(averageSOPPracticalMarks2 >= 42.5 ? "disabled" : "")>
+                                                                            Exam
+                                                                        </button>
+                                                                    </div>
+                                                                </div>
+
+                                                            </td>
+
+                                                            
+
+                                                            <td class="text-center">
+
+
+
+                                                                <div class="form-control" style="text-align: Center; ">
+                                                                    @averageSOPPracticalMarks2
+                                                                </div>
+                                                            </td>
+
+                                                            <!-- Results Column -->
+                                                            <td class="text-center ">
+                                                                @if (@averageSOPPracticalMarks2 >= 5)
+                                                                {
+                                                                    <div class="form-control @resultSOPPracticalgColor2 fw-bold" style="width:auto">
+                                                                        @resultSOPPracticalTextTP2
+                                                                    </div>
+                                                                }
+                                                            </td>
+
+                                                            @*<td class="text-center">
+                                                                @if (@averageSOPPracticalMarks2 >= 5)
+                                                                {
+                                                                    <div class="form-control  fw-bold">
+                                                                        @Secondrating
+                                                                    </div>
+                                                                }
+
+                                                            </td>*@
+
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            }
+
+
+                            @*Teritory Station*@
+
+                            @if (Model.TeritorySkillEligibility == "Eligible" && Model.SecondCableCuttingMarks >= 21.25 && Model.SecondCycleAssessment >= 40 && Model.SecondWorkAssessmentMarks >= 40 && Model.SecondSOPAssessmentMarks >= 40)
+                            {
+                                <div>
+                                    <div class="form-group row justify-content-center" style="background-color: skyblue; padding: 7px; border-radius: 10px;">
+                                        <label class="col-form-label text-center" style="font-size: 18px;">
+                                            Teritory Station  Training - Assesment
+                                        </label>
+                                    </div>
+
+                                    <div class="row mb-3">
+
+                                    </div>
+
+
+
+                                    <div class=" row">
+                                        <!-- Left: Training Days 11 pb-3 m 2 7 6 -->
+                                        <div class="col-sm-4">
+                                            <div class="row mb-2">
+                                                <div class="form-group d-flex align-items-center justify-content-center w-100">
+                                                    <label class="fw-bold mb-0 text-center border borderss px-2 py-1" style="width: 380px; font-weight: 400;">
+                                                        Teritory Station
+                                                    </label>
+                                                </div>
+                                            </div>
+
+
+                                            <div class="row mb-2">
+                                                <div class="form-group d-flex align-items-center">
+                                                    <label class="fw-bold mb-0 text-nowrap me-3" style="width: 120px;">Training Days</label>
+
+
+                                                    @Html.DropDownListFor(model => model.ThirdTrainingDaysId,
+                                                             new SelectList(Model.TrainingDayss, "TrainingId", "TrainingDay", Model.ThirdTrainingDaysId),
+                                                        "--Select Training Days--",
+                                                        new
+                                                        {
+                                                            @class = "form-control select2bs4 text-nowrap me-3 border border-secondary px-2 py-1",
+                                                            style = "width: 300px;"
+                                                        })
+                                                    @Html.ValidationMessageFor(model => model.ThirdTrainingDaysId, "", new { @class = "text-danger" })
+
+                                                </div>
+                                            </div>
+
+                                            @*testing*@
+                                            <!-- SECTION -->
+
+                                            <div class="row mb-2">
+                                                <div class="form-group d-flex align-items-center">
+                                                    <label class="fw-bold mb-0 text-nowrap me-3" style="width: 120px;">Section</label>
+                                                   
+                                                    @if (Model.ThirdSectionId > 0)
+                                                    {
+                                                         @Html.HiddenFor(m => m.ThirdSectionId)
+                                                        var sectionName = Model.Sectionss.FirstOrDefault(s => s.SectionId == Model.ThirdSectionId).SectionName ?? "N/A";
+                                                        <label class="mb-0 text-nowrap me-3 border borderss px-2 py-1" style="width: 300px; font-weight: 400;">
+                                                            @sectionName
+                                                           
+                                                        </label>
+                                                    }
+                                                    else
+                                                    {
+
+                                                        @Html.DropDownListFor(x => x.ThirdSectionId,
+                                                         new SelectList(Model.Sectionss, "SectionId", "SectionName", Model.ThirdSectionId),
+                                                    "--select Section Name--",
+                                                    new
+                                                    {
+                                                        @class = "form-control select2bs4",
+                                                        style = "width: 300px;",
+                                                        onchange = "ddlModuleChangedForReport()",
+                                                        id = "SectionId2"
+                                                    })
+
+
+                                                    }
+                                                </div>
+                                            </div>
+
+                                            <!-- MODULE -->
+                                            <div class="row mb-2">
+                                                <div class="form-group d-flex align-items-center">
+                                                    <label class="fw-bold mb-0 text-nowrap me-3" style="width: 120px;">Module</label>
+                                                    
+                                                    @if (Model.ThirdModuleId > 0)
+                                                    {
+                                                        @Html.HiddenFor(m => m.ThirdModuleId)
+                                                        var moduleName = Model.Moduless.FirstOrDefault(m => m.ModuleId == Model.ThirdModuleId).ModuleName ?? "N/A";
+                                                        <label class="mb-0 text-nowrap me-3 border borderss px-2 py-1" style="width: 300px; font-weight: 400;">
+                                                            @moduleName
+                                                            
+                                                        </label>
+                                                    }
+                                                    else
+                                                    {
+
+                                                        @Html.DropDownListFor(x => x.ThirdModuleId,
+                                                             new SelectList(Model.Moduless, "ModuleId", "ModuleName", Model.ThirdModuleId),
+                                                        "--select Module Name--",
+                                                        new
+                                                        {
+                                                            @class = "form-control select2bs4",
+                                                            style = "width: 300px;",
+                                                            id = "ModuleId2",
+                                                            onchange = "ddlStationChangedForReport(); loadPdfForModule2();"
+                                                        })
+
+                                                    }
+                                                </div>
+                                            </div>
+
+                                            <!-- STATION -->
+                                            <div class="row mb-2">
+                                                <div class="form-group d-flex align-items-center">
+                                                    <label class="fw-bold mb-0 text-nowrap me-3" style="width: 120px;">Station</label>
+                                                    
+                                                    @if (Model.ThirdStationId > 0)
+                                                    {
+                                                        @Html.HiddenFor(m => m.ThirdStationId)
+                                                        var stationName = Model.Stationss.FirstOrDefault(s => s.StationId == Model.ThirdStationId).StationName ?? "N/A";
+                                                        <label class="mb-0 text-nowrap me-3 border borderss px-2 py-1" style="width: 300px; font-weight: 400;">
+                                                            @stationName
+                                                            
+                                                        </label>
+                                                    }
+                                                    else
+                                                    {
+
+
+                                                        @Html.DropDownListFor(x => x.ThirdStationId,
+                                                         new SelectList(Model.Stationss, "StationId", "StationName", Model.ThirdStationId), // preselects value
+                                                    "--select Station Name--",
+                                                    new
+                                                    {
+                                                        @class = "form-control select2bs4 text-nowrap me-3 border border-secondary px-2 py-1",
+                                                        style = "width: 300px;",
+                                                        onchange = "ddlCategoryChangedForReport()",
+                                                        id = "StationId2"
+                                                    })
+
+                                                    }
+                                                </div>
+                                            </div>
+
+                                            <!-- CATEGORY -->
+                                            <div class="row mb-2">
+                                                <div class="form-group d-flex align-items-center">
+                                                    <label class="fw-bold mb-0 text-nowrap me-3" style="width: 120px;">Category</label>
+                                                    
+                                                    @if (Model.ThirdCategoryId > 0)
+                                                    {
+                                                        @Html.HiddenFor(m => m.ThirdCategoryId)
+                                                        var categoryName = Model.Categoriess.FirstOrDefault(c => c.CategoryId == Model.ThirdCategoryId).CategoryName ?? "N/A";
+                                                        <label class="mb-0 text-nowrap me-3 border borderss px-2 py-1" style="width: 300px; font-weight: 400;">
+                                                            @categoryName
+                                                            
+                                                        </label>
+                                                    }
+                                                    else
+                                                    {
+
+
+                                                        @Html.DropDownListFor(x => x.ThirdCategoryId,
+                                                         new SelectList(Model.Categoriess, "CategoryId", "CategoryName", Model.ThirdCategoryId), // preselects if value exists
+                                                    "--select Category Name--",
+                                                    new
+                                                    {
+                                                        @class = "form-control select2bs4 text-nowrap me-3 border border-secondary px-2 py-1",
+                                                        style = "width: 300px;",
+                                                        id = "CategoryId2"
+
+                                                    })
+
+                                                    }
+                                                </div>
+                                            </div>
+
+                                            <!-- Experience -->
+                                            <div class="row mb-2">
+                                                <div class="form-group d-flex align-items-center">
+                                                    <label class="fw-bold mb-0 text-nowrap me-3" style="width: 120px;">Experience</label>
+                                                    <div class="form-control-plaintext text-nowrap border px-2 py-1" style="width: 300px; font-weight: 400;">
+                                                        @Html.DisplayFor(model => model.Experience)
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Multi Skill Eligibility -->
+                                            <div class="row mb-2">
+                                                <div class="form-group d-flex align-items-center">
+                                                    <label class="fw-bold mb-0 text-nowrap me-3" style="width: 120px; font-size: 0.75rem;">Multi Skill Eligibility</label>
+                                                    <div class="form-control-plaintext text-nowrap border px-2 py-1" style="width: 300px; font-weight: 400;">
+                                                        @Html.DisplayFor(model => model.MultiSkillEligibility)
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+
+                                        </div>
+
+
+                                        <div class="col-sm-8">
+                                            <div class="row mb-3">
+
+                                            </div>
+                                            <div class="row mb-3">
+
+                                            </div>
+                                            <div class="row mb-3">
+
+                                            </div>
+                                            <div class="row mb-3">
+
+                                            </div>
+                                            <div class="row mb-3">
+
+                                            </div>
+                                            <div class="row mb-3">
+
+                                            </div>
+                                            <div class="row mb-3">
+
+                                            </div>
+                                            <div class="container-fluid">
+                                                <div class="table-responsive">
+                                                    <table class="table table-bordered">
+                                                        <thead>
+                                                            <tr>
+                                                                <th class="text-center align-middle">Training</th>
+                                                                <th   class="text-center align-middle">Materials</th>
+                                                                <th  class="text-center align-middle">Status</th>
+                                                                <th   class="text-center align-middle">Assessment</th>
+                                                                <th  class="text-center align-middle">Score</th>
+                                                                <th  class="text-center align-middle">Results</th>
+                                                                <th colspan="2"  class="text-center align-middle">Skill</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <!-- SOP Theory Row -->
+                                                            <tr>
+                                                                <td class="text-center align-middle fw-bold">SOP Theory</td>
+
+                                                                <!-- Materials Column -->
+                                                                <td class="text-center align-middle">
+
+                                                                    <a href="#"
+                                                                       id="viewPdfBtn"
+                                                                       class="btn btn-primary btn-sm"
+                                                                       onclick="openPdfInModalForThird(); return false;"
+                                                                       style="width: 60px; font-size: 12px;">
+                                                                        View
+                                                                    </a>
+
+                                                                </td>
+
+                                                                <!-- Status Column -->
+
+                                                                <td class="align-middle">
+                                                                   @{
+                                                    int? basicValue20 = Model.ThirdSopTraining;
+                                                    var selectedStatusName20 = basicValue20.HasValue
+                                                        ? Model.Statuss.FirstOrDefault(s => s.StatusId == basicValue20.Value)
+                                                        : null;
+
+                                                    bool showLabel20 = (basicValue20.HasValue && selectedStatusName20 != null);
+
+                                                    var secondStatusIdbasic20 = (Model.Statuss != null && Model.Statuss.Count > 1)
+                                                        ? Model.Statuss[1].StatusId
+                                                        : 0;
+                                                        }
+
+                                                        @if (showLabel20 && Model.ThirdSopTraining != secondStatusIdbasic20)
+                                                        {
+                                                            <div class="form-control text-center">
+                                                                @selectedStatusName20.StatusName
+                                                            </div>
+                                                            @Html.HiddenFor(m => m.ThirdSopTraining)
+                                                        }
+                                                        else
+                                                        {
+                                                            @Html.DropDownListFor(
+                                                                          m => m.ThirdSopTraining,
+                                                                     new SelectList(Model.Statuss, "StatusId", "StatusName"),
+                                                                      "--Select Status--",
+                                                                        new { @class = "form-select form-select-sm select2bs4", style = "width: 100%; min-width: 150px;", id = "DropdownsopThird" })
+
+                                                            @Html.ValidationMessageFor(m => m.ThirdSopTraining, "", new { @class = "text-danger" })
+                                                        }
+                                                                </td>
+
+                                                                <!-- Assessment Column -->
+
+                                                                <td class="text-center">
+                                                                    <button type="button"
+                                                                            class="btn btn-primary"
+                                                                            onclick="navigateToCheckListAssessmentSOP2()" @(Model.ThirdCableCuttingMarks >= 21.25 ? "disabled" : "")>
+                                                                        Exam
+                                                                    </button>
+                                                                </td>
+
+
+
+                                                                <td class="text-center">
+                                                                    <div class="form-control" style="text-align: Center; ">
+                                                                        @Html.HiddenFor(model => model.ThirdCableCuttingMarks)
+                                                                        @(Model.ThirdCableCuttingMarks * 2)
+
+
+                                                                    </div>
+                                                                </td>
+
+                                                                @{
+
+                                                                    //double totalCableCuttingMarks3 = Model.ThirdCableCuttingMarks ;
+
+                                                                    double totalCableCuttingMarks3 = Model.ThirdCableCuttingMarks * 2.0;
+
+                                                                    string resultCableCuttingTextTP3 = totalCableCuttingMarks3 >= 42.5 ? "Pass" : "Fail";
+                                                                    string resultCableCuttingColor3 = totalCableCuttingMarks3 >= 42.5 ? "text-success" : "text-danger";
+                                                                }
+
+                                                                @{
+                                                                    @Html.HiddenFor(model => model.ThirdSOPAssessmentMarks)
+                                                                    @Html.HiddenFor(model => model.ThirdWorkAssessmentMarks)
+                                                                    @Html.HiddenFor(model => model.ThirdCycleAssessment)
+
+                                                                    int totalSOPPracticalMarksThird = Model.ThirdSOPAssessmentMarks + Model.ThirdWorkAssessmentMarks + Model.ThirdCycleAssessment;
+                                                                    int averageSOPPracticalMarksThird = totalSOPPracticalMarksThird / 3;
+                                                                    int totCableCuttingMarksThird = Model.ThirdCableCuttingMarks * 2;
+
+                                                                    // Use combined total for result and rating
+                                                                    int finalSOPPracticalScoreThird = averageSOPPracticalMarksThird + totCableCuttingMarksThird;
+
+                                                                    string resultSOPPracticalTextThird = averageSOPPracticalMarksThird >= 42.5 ? "Pass" : "Fail";
+                                                                    string resultSOPPracticalColorThird = averageSOPPracticalMarksThird >= 42.5 ? "text-success" : "text-danger";
+
+                                                                    // Consistent rating based on final score
+                                                                    string ThirdratingThird = "";
+                                                                    if (finalSOPPracticalScoreThird >= 95)
+                                                                    {
+                                                                        ThirdratingThird = "*****";
+                                                                    }
+                                                                    else if (finalSOPPracticalScoreThird >= 90)
+                                                                    {
+                                                                        ThirdratingThird = "****";
+                                                                    }
+                                                                    else if (finalSOPPracticalScoreThird >= 85)
+                                                                    {
+                                                                        ThirdratingThird = "***";
+                                                                    }
+                                                                    else if (finalSOPPracticalScoreThird >= 75)
+                                                                    {
+                                                                        ThirdratingThird = "**";
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        ThirdratingThird = "-";
+                                                                    }
+                                                                }
+
+                                                                <td class="text-center">
+
+                                                                    @if (totalCableCuttingMarks3 >= 5)
+                                                                    {
+                                                                        <div class="form-control @resultCableCuttingColor3 fw-bold">
+                                                                            @resultCableCuttingTextTP3
+                                                                        </div>
+                                                                    }
+                                                                </td>
+                                                                <td class="text-center" rowspan="2">
+                                                                    @if (averageSOPPracticalMarksThird >= 5)
+                                                                    {
+                                                                        <br />
+                                                                        <div class="form-control  fw-bold">
+                                                                            @ThirdratingThird
+                                                                        </div>
+                                                                    }
+
+                                                                </td>
+
+
+
+                                                            </tr>
+
+                                                            <!-- SOP Practical Row -->
+                                                            <tr>
+                                                                <td class="text-center align-middle fw-bold">SOP Practical</td>
+
+                                                                <!-- Materials Column -->
+                                                                <td class="text-center align-middle">
+                                                                    <span class="text-muted"><strong>Online</strong></span>
+                                                                </td>
+
+                                                                <!-- Status Column -->
+                                                                <td class="align-middle">
+                                                                    @{
+                                                                    int? basicValue253 = Model.ThirdSopTraining2;
+                                                                    var selectedStatusName253 = basicValue253.HasValue
+                                                                        ? Model.Statuss.FirstOrDefault(s => s.StatusId == basicValue253.Value)
+                                                                        : null;
+
+                                                                    bool showLabel253 = (basicValue253.HasValue && selectedStatusName253 != null);
+
+                                                                    var secondStatusIdbasic253 = (Model.Statuss != null && Model.Statuss.Count > 1)
+                                                                        ? Model.Statuss[1].StatusId
+                                                                        : 0;
+                                                                    }
+
+                                                                    @if (showLabel253 && Model.ThirdSopTraining2 != secondStatusIdbasic253)
+                                                                    {
+                                                                        <div class="form-control text-center">
+                                                                            @selectedStatusName253.StatusName
+                                                                        </div>
+                                                                        @Html.HiddenFor(m => m.ThirdSopTraining2)
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        @Html.DropDownListFor(
+                                                              m => m.ThirdSopTraining2,
+                                                    new SelectList(Model.Statuss, "StatusId", "StatusName"),
+                                                    "--Select Status--",
+                                                         new { @class = "form-select form-select-sm select2bs4", style = "width: 100%; min-width: 150px;", id = "TrainingDropdown2" })
+                                                                        @Html.ValidationMessageFor(m => m.ThirdSopTraining2, "", new { @class = "text-danger" })
+                                                                    }
+                                                                </td>
+
+                                                                <!-- Assessment Column -->
+                                                                @{
+                                                                    @Html.HiddenFor(model => model.ThirdSOPAssessmentMarks)
+                                                                    @Html.HiddenFor(model => model.ThirdWorkAssessmentMarks)
+                                                                    @Html.HiddenFor(model => model.ThirdCycleAssessment)
+
+                                                                    //int totalSOPPracticalMarks3 = Model.ThirdSOPAssessmentMarks + Model.ThirdWorkAssessmentMarks + Model.ThirdCycleAssessment;
+                                                                    //int averageSOPPracticalMarks3 = totalSOPPracticalMarks3 / 3;
+
+                                                                    //string resultSOPPracticalTextTP3 = averageSOPPracticalMarks3 >= 42.5 ? "Pass" : "Fail";
+                                                                    //string resultSOPPracticalgColor3 = averageSOPPracticalMarks3 >= 42.5 ? "text-success" : "text-danger";
+
+                                                                    int totalSOPPracticalMarks3 = Model.ThirdSOPAssessmentMarks + Model.ThirdWorkAssessmentMarks + Model.ThirdCycleAssessment;
+                                                                    int averageSOPPracticalMarks3 = totalSOPPracticalMarks3 / 3;
+                                                                    int totsecondcable3 = Model.ThirdCableCuttingMarks * 2;
+
+                                                                    // Use combined total for result and rating
+                                                                    int finalSOPPracticalScore2 = averageSOPPracticalMarks3 + totsecondcable3;
+
+                                                                    string resultSOPPracticalTextTP3 = averageSOPPracticalMarks3 >= 42.5 ? "Pass" : "Fail";
+                                                                    string resultSOPPracticalgColor3 = averageSOPPracticalMarks3 >= 42.5 ? "text-success" : "text-danger";
+
+                                                                    // Consistent rating based on final score
+                                                                    string Thirdrating = "";
+                                                                    if (finalSOPPracticalScore2 >= 95)
+                                                                    {
+                                                                        Thirdrating = "*****";
+                                                                    }
+                                                                    else if (finalSOPPracticalScore2 >= 90)
+                                                                    {
+                                                                        Thirdrating = "****";
+                                                                    }
+                                                                    else if (finalSOPPracticalScore2 >= 85)
+                                                                    {
+                                                                        Thirdrating = "***";
+                                                                    }
+                                                                    else if (finalSOPPracticalScore2 >= 75)
+                                                                    {
+                                                                        Thirdrating = "**";
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        Thirdrating = "-";
+                                                                    }
+
+                                                                }
+
+
+                                                                <td class="align-middle">
+
+
+                                                                    <div class="col-sm-6 mx-auto">
+                                                                        <div class="form-group d-flex flex-column align-items-center justify-content-center">
+                                                                            <button type="button"
+                                                                                    class="btn btn-primary"
+                                                                                    onclick="navigateToCheckListAssessmentPractical()" @( averageSOPPracticalMarks3 >= 42.5 ? "disabled" : "")>
+                                                                                Exam
+                                                                            </button>
+                                                                        </div>
+                                                                    </div>
+
+                                                                </td>
+
+                                                                
+
+                                                                <td class="text-center">
+
+                                                                    <div class="form-control" style="text-align: Center; ">
+                                                                        @averageSOPPracticalMarks3
+                                                                    </div>
+
+                                                                </td>
+
+                                                                <!-- Results Column -->
+                                                                <td class="text-center">
+                                                                    @if (totalSOPPracticalMarks3 >= 5)
+                                                                    {
+                                                                        <div class="form-control @resultSOPPracticalgColor3 fw-bold" style="width:auto">
+                                                                            @resultSOPPracticalTextTP3
+                                                                        </div>
+                                                                    }
+
+                                                                </td>
+
+                                                                @*<td  class="text-center">
+                                                                    @if (totalSOPPracticalMarks3 >= 5)
+                                                                    {
+                                                                        <div class="form-control  fw-bold">
+                                                                            @Thirdrating
+                                                                        </div>
+                                                                    }
+
+                                                                </td>*@
+
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            }
+
+
+
+
+
+
+
+
+
+                            <div class="row mb-3">
+
+                            </div>
+
+                            <div class="row mb-3">
+
+                            </div>
+
+                            <div class="row mb-3">
+
+                            </div>
+
+
+                            <div class="row mb-3">
+
+                            </div>
+                            <div class="row mb-3">
+
+                            </div>
+
+                            <div class="row">
+                                <div class="col-12">
+                                    <a href="#" class="btn btn-secondary">Cancel</a>
+                                    <input type="submit" value="Update" class="btn btn-success float-right">
+                                </div>
+                            </div>
+
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+}
+
+@section Scripts {
+    <script>
+        $(function () {
+
+            // absolute URL for the file you want to show
+            const pptUrl = '@Url.Action(
+                                "GetPPTFile",      // action
+                                "Reports",         // controller
+                                new { fileName = "BasicsESD.pptx" },
+                                Request.Url.Scheme // build absolute URL
+                             )';
+
+            $('#showPptBtn').on('click', function () {
+                // load the file into the iframe only once
+                $('#pptFrame').attr('src', pptUrl);
+
+                // reveal the viewer (pick .show() if you don t want animation)
+                $('#pptWrapper').slideDown();
+            });
+        });
+    </script>
+}
+<script>
+
+
+
+
+    function navigateToPage() {
+        const dropdown = document.getElementById('lineDropdown');
+        const selectedLine = dropdown.value;
+        const IdNo = document.getElementById('IdNo').value;
+        const examIdd = 4;                    // ? fixed ExamId
+
+        if (selectedLine && IdNo) {
+            // build shared query string once
+            const query = '?IdNo=' + encodeURIComponent(IdNo) +
+                          '&ExamIdd=' + examIdd;
+
+            switch (selectedLine) {
+                case 'Line1':
+                    window.location.href =
+                        '/TeamEmployee/CheckListExam' + query;
+                    break;
+
+                case 'Line2':
+                    window.location.href =
+                        '/TeamEmployee/UplaodImageTest' + query;
+                    break;
+
+                default:
+                    alert('Unknown selection');
+            }
+        } else {
+            alert('Please enter Employee Id and select an exam.');
+        }
+    }
+
+
+    //navigateToPageNeww
+
+    function navigateToPageNeww() {
+        const dropdown = document.getElementById('lineDropdown3');
+        const selectedLine = dropdown.value;
+        const IdNo = document.getElementById('IdNo').value;
+        const examIdd = 4;                    // ? fixed ExamId
+
+        if (selectedLine && IdNo) {
+            // build shared query string once
+            const query = '?IdNo=' + encodeURIComponent(IdNo) +
+                          '&ExamIdd=' + examIdd;
+
+            switch (selectedLine) {
+                case 'Line1':
+                    window.location.href =
+                        '/TeamEmployee/CheckListExam' + query;
+                    break;
+
+                case 'Line2':
+                    window.location.href =
+                        '/TeamEmployee/UplaodImageTest' + query;
+                    break;
+
+                default:
+                    alert('Unknown selection');
+            }
+        } else {
+            alert('Please enter Employee Id and select an exam.');
+        }
+    }
+
+    function navigateToPageNewww() {
+        const dropdown = document.getElementById('lineDropdown4');
+        const selectedLine = dropdown.value;
+        const IdNo = document.getElementById('IdNo').value;
+        const examIdd = 4;                    // ? fixed ExamId
+
+        if (selectedLine && IdNo) {
+            // build shared query string once
+            const query = '?IdNo=' + encodeURIComponent(IdNo) +
+                          '&ExamIdd=' + examIdd;
+
+            switch (selectedLine) {
+                case 'Line1':
+                    window.location.href =
+                        '/TeamEmployee/CheckListExam' + query;
+                    break;
+
+                case 'Line2':
+                    window.location.href =
+                        '/TeamEmployee/UplaodImageTest' + query;
+                    break;
+
+                default:
+                    alert('Unknown selection');
+            }
+        } else {
+            alert('Please enter Employee Id and select an exam.');
+        }
+    }
+
+    function navigateToPageNew() {
+        const dropdown = document.getElementById('lineDropdown2');
+        const selectedLine = dropdown.value;
+        const IdNo = document.getElementById('IdNo').value;
+        const examIdd = 4;                    // ? fixed ExamId
+
+        if (selectedLine && IdNo) {
+            // build shared query string once
+            const query = '?IdNo=' + encodeURIComponent(IdNo) +
+                          '&ExamIdd=' + examIdd;
+
+            switch (selectedLine) {
+                case 'Line1':
+                    window.location.href =
+                        '/TeamEmployee/CheckListExam' + query;
+                    break;
+
+                case 'Line2':
+                    window.location.href =
+                        '/TeamEmployee/UplaodImageTest' + query;
+                    break;
+
+                default:
+                    alert('Unknown selection');
+            }
+        } else {
+            alert('Please enter Employee Id and select an exam.');
+        }
+    }
+
+
+
+
+    function navigateToPage2() {
+        debugger;
+        var dropdown = document.getElementById('lineDropdown2');
+        var selectedValue = dropdown.value;
+        var IdNo = document.getElementById('IdNo').value;
+        var zoneId = document.getElementById('ZoneId').value;
+        var ModuleId = document.getElementById('ModuleId').value;
+        var StageId = document.getElementById('StageId').value;
+        var StationId = document.getElementById('Station').value;
+        if (selectedValue && selectedValue !== "") {
+            // Navigate to different controller actions that return specific views
+            switch (selectedValue) {
+                case "Line1":
+                    window.location.href = '/TeamEmployee/CheckListExam' +
+                    '?IdNo=' + encodeURIComponent(IdNo) +
+                    '&ZoneId=' + encodeURIComponent(zoneId) +
+                    '&ModuleId=' + encodeURIComponent(ModuleId) +
+                    '&StageId=' + encodeURIComponent(StageId) +
+                    '&StationId=' + encodeURIComponent(StationId);
+
+                    break;
+                case "Line2":
+                    window.location.href = '/TeamEmployee/UplaodImageTest';
+                    break;
+                    //case "Assembly1":
+                    //    window.location.href = '/Assembly/AssemblyView';
+                    //    break;
+                    //case "QualityControl":
+                    //    window.location.href = '/Quality/QualityView';
+                    //    break;
+                default:
+                    break;
+            }
+        }
+    }
+
+
+    function navigateToCheckListAssessmentPractical() {
+        // get Employee Id
+        var idNo = $.trim($('#IdNo').val());
+
+        // hard-coded here, but you can pull it from the page if you like
+        var examIdd = 31;
+
+        if (idNo === "")
+        {
+            alert("Please enter Employee Id.");
+            return;
+        }
+
+        // build the URL with both parameters
+        var url = '/TeamEmployee/CheckListMultiSkillAssessmentExam'
+                + '?IdNo=' + encodeURIComponent(idNo)
+                + '&ExamIdd=' + encodeURIComponent(examIdd);
+
+        window.location.href = url;
+    }
+
+    function navigateToCheckListAssessment()
+    {
+        // get Employee Id
+        var idNo = $.trim($('#IdNo').val());
+
+        // hard-coded here, but you can pull it from the page if you like
+        var examIdd = 31;
+
+        if (idNo === "") {
+            alert("Please enter Employee Id.");
+            return;
+        }
+
+        // build the URL with both parameters
+        var url = '/TeamEmployee/CheckListExam'
+                + '?IdNo=' + encodeURIComponent(idNo)
+                + '&ExamIdd=' + encodeURIComponent(examIdd);
+
+        window.location.href = url;
+    }
+
+    function navigateToCheckListAssessmentESD()
+    {
+        // get Employee Id
+        var idNo = $.trim($('#IdNo').val());
+
+        // hard-coded here, but you can pull it from the page if you like
+        var examIdd = 30;
+
+        if (idNo === "") {
+            alert("Please enter Employee Id.");
+            return;
+        }
+
+        // build the URL with both parameters
+        var url = '/TeamEmployee/CheckListExam'
+                + '?IdNo=' + encodeURIComponent(idNo)
+                + '&ExamIdd=' + encodeURIComponent(examIdd);
+
+        window.location.href = url;
+    }
+
+    function navigateToCheckListAssessment5S()
+    {
+        // get Employee Id
+        var idNo = $.trim($('#IdNo').val());
+
+        // hard-coded here, but you can pull it from the page if you like
+        var examIdd = 15;
+
+        if (idNo === "") {
+            alert("Please enter Employee Id.");
+            return;
+        }
+
+        // build the URL with both parameters
+        var url = '/TeamEmployee/CheckListExam'
+                + '?IdNo=' + encodeURIComponent(idNo)
+                + '&ExamIdd=' + encodeURIComponent(examIdd);
+
+        window.location.href = url;
+    }
+
+    function navigateToCheckListAssessmentShopfloor()
+    {
+        // get Employee Id
+        var idNo = $.trim($('#IdNo').val());
+
+        // hard-coded here, but you can pull it from the page if you like
+        var examIdd = 1;
+
+        if (idNo === "") {
+            alert("Please enter Employee Id.");
+            return;
+        }
+
+        // build the URL with both parameters
+        var url = '/TeamEmployee/CheckListExam'
+                + '?IdNo=' + encodeURIComponent(idNo)
+                + '&ExamIdd=' + encodeURIComponent(examIdd);
+
+        window.location.href = url;
+    }
+
+
+    function navigateToCheckListAssessmentSOP()
+    {
+
+        var idNo = $.trim($('#IdNo').val());
+
+        var SectionId = $.trim($('#SecondarySectionId').val());
+        var ModuelId = $.trim($('#SecondaryModuelId').val());
+        var SationId = $.trim($('#SecondarySationId').val());
+        var CategoryId = $.trim($('#SecondaryCategoryId').val());
+        var examIdd = 41;
+
+        if (idNo === "") {
+            alert("Please enter Employee Id.");
+            return;
+        }
+
+        var url = '/TeamEmployee/MutliskillCheckListExam'
+                + '?IdNo=' + encodeURIComponent(idNo)
+                + '&ExamIdd=' + encodeURIComponent(examIdd);
+        + '&SectionId=' + encodeURIComponent(SectionId);
+        + '&ModuelId=' + encodeURIComponent(ModuelId);
+        + '&CategoryId=' + encodeURIComponent(CategoryId);
+
+        //var url = '/TeamEmployee/CheckListAssessmentExam'
+        //        + '?IdNo=' + encodeURIComponent(idNo)
+
+        window.location.href = url;
+    }
+
+    function navigateToCheckListAssessmentSOP2() {
+
+        var idNo = $.trim($('#IdNo').val());
+
+        var SectionId = $.trim($('#TeritorySectionId').val());
+        var ModuelId = $.trim($('#TeritoryModuelId').val());
+        var SationId = $.trim($('#TeritorySationId').val());
+        var CategoryId = $.trim($('#TeritoryCategoryId').val());
+        var examIdd = 43;
+
+        if (idNo === "") {
+            alert("Please enter Employee Id.");
+            return;
+        }
+
+        var url = '/TeamEmployee/MutliskillCheckListExam2'
+                + '?IdNo=' + encodeURIComponent(idNo)
+                + '&ExamIdd=' + encodeURIComponent(examIdd);
+        + '&SectionId=' + encodeURIComponent(SectionId);
+        + '&ModuelId=' + encodeURIComponent(ModuelId);
+        + '&CategoryId=' + encodeURIComponent(CategoryId);
+
+        //var url = '/TeamEmployee/CheckListAssessmentExam'
+        //        + '?IdNo=' + encodeURIComponent(idNo)
+
+        window.location.href = url;
+    }
+
+
+    //navigateToPageNeww
+    function navigateToPageNew2() {
+        debugger;
+        //alert("Dropdown changed"); // Debug
+        var dropdown = document.getElementById('lineDropdown56');
+        var selectedValue = "Line1"
+        var IdNo = document.getElementById('IdNo').value;
+        //var Se = document.getElementById('IdNo').value;
+
+        if (IdNo && IdNo !== "") {
+            switch (selectedValue) {
+                case "Line1":
+                    window.location.href = '/TeamEmployee/CheckListAssessmentExam?IdNo=' + encodeURIComponent(IdNo);
+                    break;
+                case "Line2":
+                    window.location.href = '/TeamEmployee/UplaodImageTest';
+                    break;
+                default:
+                    alert("Unknown selection");
+            }
+        } else {
+            alert("Please enter Employee Id and select an exam.");
+        }
+    }
+
+    function navigateToPageNew21() {
+        debugger;
+        //alert("Dropdown changed"); // Debug
+        var dropdown = document.getElementById('lineDropdown');
+        var selectedValue = "Line1"
+        var IdNo = document.getElementById('IdNo').value;
+
+
+        if (IdNo && IdNo !== "") {
+            switch (selectedValue) {
+                case "Line1":
+                    window.location.href = '/TeamEmployee/CheckListARRExams?IdNo=' + encodeURIComponent(IdNo);
+                    break;
+                case "Line2":
+                    window.location.href = '/TeamEmployee/UplaodImageTest';
+                    break;
+                default:
+                    alert("Unknown selection");
+            }
+        } else {
+            alert("Please enter Employee Id and select an exam.");
+        }
+    }
+
+
+
+</script>
+<script>
+
+
+    function openPPT()
+    {
+        var fileUrl = '@Url.Action("GetPPTFile", "Reports", new { fileName = "SafetyProtocols.pdf" }, Request.Url.Scheme)';
+        window.open(fileUrl, '_blank');
+        selectSecondWhenReady('#TrainingDropdown1');
+    }
+
+    function openPPTESD()
+    {
+        var fileUrl = '@Url.Action("GetPPTFile", "Reports", new { fileName = "ESDAwareness.pdf" }, Request.Url.Scheme)';
+        window.open(fileUrl, '_blank');
+        selectSecondWhenReady('#TrainingDropdown1');
+    }
+
+    function openPPT5S()
+    {
+        var fileUrl = '@Url.Action("GetPPTFile", "Reports", new { fileName = "5SPrinciples.pdf" }, Request.Url.Scheme)';
+        window.open(fileUrl, '_blank');
+        selectSecondWhenReady('#TrainingDropdown1');
+    }
+
+    function openPPT5S()
+    {
+        var fileUrl = '@Url.Action("GetPPTFile", "Reports", new { fileName = "ShopFloorRules&Regulations.pdf" }, Request.Url.Scheme)';
+        window.open(fileUrl, '_blank');
+        selectSecondWhenReady('#TrainingDropdown1');
+    }
+
+
+    function selectSecondWhenReady(selector)
+    {
+        debugger;
+        const MAX_WAIT = 2000;   // 2?s guard?rail
+        const INTERVAL = 100;    // poll every 100?ms
+        const start = Date.now();
+        const $dd = $(selector);
+
+        if (!$dd.length)
+        {
+            console.warn('Dropdown', selector, 'not found');
+            return;
+        }
+
+        const timer = setInterval(function ()
+        {
+            const opts = $dd[0].options;
+            if (opts.length > 1 && opts[1].value !== '')
+            {
+                $dd.val(opts[1].value).trigger('change'); // only one trigger is enough
+                clearInterval(timer);
+            }
+            else if (Date.now() - start > MAX_WAIT)
+            {
+                clearInterval(timer);
+                console.warn('Second option never appeared or was empty');
+            }
+        }, INTERVAL);
+    }
+
+</script>
+
+
+@*Hemanth*@
+<script>
+    function loadPPTInModal(fileName, title) {
+        debugger;
+        $.get('/Reports/LoadPPTPartial', { fileName: fileName }, function (html) {
+            $('#modelbody').html(html);
+            $('#exampleModalLongTitle').text(title);
+            $('#exampleModalLong').modal('show');
+        }).fail(function () {
+            alert("Failed to load the file.");
+        });
+    }
+
+    function acknowledgePPT(fileName)
+    {
+        debugger;
+        if (!$('#ackCheckbox').is(':checked')) {
+            alert("Please check the acknowledgment box.");
+            return;
+        }
+
+        $.post('/Reports/AcknowledgeSafetyTraining', { fileName: fileName }, function (response) {
+            if (response.success) {
+                $('#exampleModalLong').modal('hide');
+
+                // Dynamically pick the dropdown ID based on file name
+                let dropdownId = "";
+                switch (fileName) {
+                    case "SafetyProtocols.pdf":
+                        dropdownId = "#SafetyTrainingDropdown";
+                        break;
+                    case "ESDAwareness.pdf":
+                        dropdownId = "#ESDTrainingDropdown";
+                        break;
+                    case "5SPrinciples.pdf":
+                        dropdownId = "#FiveSTrainingDropdown";
+                        break;
+                    case "ShopFloorRules&Regulations.pdf":
+                        dropdownId = "#ShopfloorTrainingDropdown";
+                        break;
+                    default:
+                        console.warn("No dropdown to update for this file.");
+                        return;
+                }
+
+                $(dropdownId).val(response.completedStatusId).trigger('change');
+            } else {
+                alert("Could not update status.");
+            }
+        });
+    }
+
+
+</script>
+
+
+<script>
+    let selectedModuleId = 0;
+    var currentPdfPath = "";
+
+    function loadPdfForModule() {
+        var selectedModuleId = $('#ModuleId').val();
+
+        if (selectedModuleId && selectedModuleId !== "0") {
+            $.ajax({
+                url: '/Reports/GetPdfByModule',
+                type: 'POST',
+                data: { ModuleId: selectedModuleId },
+                success: function (response) {
+                    if (response.filePath) {
+                        currentPdfPath = response.filePath;
+                        $('#viewPdfBtn').prop('disabled', false);
+                        console.log("PDF path loaded: " + currentPdfPath);
+                    } else {
+                        currentPdfPath = "";
+                        $('#viewPdfBtn').prop('disabled', true);
+                        //alert("PDF not found.");
+                    }
+                },
+                error: function () {
+                    alert("Error loading PDF.");
+                }
+            });
+        }
+    }
+
+    function loadPdfForModule2() {
+        debugger;
+        var selectedModuleId = $('#ModuleId2').val();
+
+        if (selectedModuleId && selectedModuleId !== "0") {
+            $.ajax({
+                url: '/Reports/GetPdfByModuleForThird',
+                type: 'POST',
+                data: { ModuleId: selectedModuleId },
+                success: function (response) {
+                    if (response.filePath) {
+                        currentPdfPath = response.filePath;
+                        $('#viewPdfBtn').prop('disabled', false);
+                        console.log("PDF path loaded: " + currentPdfPath);
+                    } else {
+                        currentPdfPath = "";
+                        $('#viewPdfBtn').prop('disabled', true);
+                        //alert("PDF not found.");
+                    }
+                },
+                error: function () {
+                    alert("Error loading PDF.");
+                }
+            });
+        }
+    }
+
+    function openPdfInModal() {
+        if (currentPdfPath !== "") {
+            // Set PDF path to iframe
+            $('#pdfFrame').attr('src', currentPdfPath);
+
+            // Show modal using jQuery (Bootstrap-compatible)
+
+            $('#fileName').val(fileName);
+            $('#trainingType').val(trainingType);
+            $('#acknowledgeChk').prop('checked', false);
+            $('#pdfModal').modal('show');
+        } else {
+            alert("No PDF available to show.");
+        }
+
+        if (!fileName || !trainingType) {
+            alert("Missing fileName or trainingType.");
+            return;
+        }
+    }
+
+    function openPdfInModalForThird() {
+        if (currentPdfPath !== "") {
+            // Set PDF path to iframe
+            $('#pdfFrameForThird').attr('src', currentPdfPath);
+
+            // Show modal using jQuery (Bootstrap-compatible)
+
+            $('#fileName').val(fileName);
+            $('#trainingType').val(trainingType);
+            $('#acknowledgeChkThird').prop('checked', false);
+            $('#pdfModalForThird').modal('show');
+        } else {
+            alert("No PDF available to show.");
+        }
+
+        if (!fileName || !trainingType) {
+            alert("Missing fileName or trainingType.");
+            return;
+        }
+    }
+
+
+    function submitAcknowledgementForThird() {
+        if (!$('#acknowledgeChkThird').is(':checked')) {
+            alert("Please check the acknowledgement box.");
+            return;
+        }
+
+        const fileName = $('#fileName').val();
+        const trainingType = $('#trainingType').val();
+        //const completedStatusId = $('#completedStatusId').val();
+        const completedStatusIdForThird = 1;
+        if (!fileName || !trainingType || !completedStatusId) {
+            alert("Missing acknowledgement dataa.");
+            return;
+        }
+
+        $.ajax({
+            url: '/Reports/AcknowledgeTrainingThird',
+            type: 'POST',
+            data: {
+                fileName: fileName,
+                trainingType: trainingType,
+                completedStatusIdForThird: completedStatusIdForThird
+            },
+            success: function (res) {
+                if (res.success) {
+                    //alert("Acknowledgement saved!");
+                    $('#pdfModalForThird').modal('hide');
+
+                    //const matchedDropdown = $("select[data-file='" + fileName + "']");
+                    //if (matchedDropdown.length > 0) {
+                    //    matchedDropdown.val(completedStatusId).trigger('change');
+                    //}
+                    $('#DropdownsopThird').val(completedStatusIdForThird).trigger('change');
+                } else {
+                    alert("Failed to save acknowledgement.");
+                }
+            },
+            error: function () {
+                alert("Server error while saving acknowledgement.");
+            }
+        });
+    }
+
+
+    function submitAcknowledgement()
+    {
+        if (!$('#acknowledgeChk').is(':checked')) {
+            alert("Please check the acknowledgement box.");
+            return;
+        }
+
+        const fileName = $('#fileName').val();
+        const trainingType = $('#trainingType').val();
+        //const completedStatusId = $('#completedStatusId').val();
+        const completedStatusId = 1;
+        if (!fileName || !trainingType || !completedStatusId) {
+            alert("Missing acknowledgement dataa.");
+            return;
+        }
+
+        $.ajax({
+            url: '/Reports/AcknowledgeTraining',
+            type: 'POST',
+            data: {
+                fileName: fileName,
+                trainingType: trainingType,
+                completedStatusId: completedStatusId
+            },
+            success: function (res) {
+                if (res.success) {
+                    //alert("Acknowledgement saved!");
+                    $('#pdfModal').modal('hide');
+
+                    //const matchedDropdown = $("select[data-file='" + fileName + "']");
+                    //if (matchedDropdown.length > 0) {
+                    //    matchedDropdown.val(completedStatusId).trigger('change');
+                    //}
+                    $('#Dropdownsop').val(completedStatusId).trigger('change');
+                } else {
+                    alert("Failed to save acknowledgement.");
+                }
+            },
+            error: function () {
+                alert("Server error while saving acknowledgement.");
+            }
+        });
+    }
+
+
+
+    function onModuleDropdownChange() {
+        $.when(runDdlStationChanged()).done(function () {
+            if ($.isFunction(loadPdfForModule)) {
+                loadPdfForModule(); // This runs only after ddlStationChanged
+            }
+        }).fail(function (err) {
+            console.error("Error in ddlStationChanged:", err);
+        });
+    }
+
+    function onModuleDropdownChange2() {
+        $.when(runDdlStationChanged()).done(function () {
+            if ($.isFunction(loadPdfForModule2)) {
+                loadPdfForModule2(); // This runs only after ddlStationChanged
+            }
+        }).fail(function (err) {
+            console.error("Error in ddlStationChanged:", err);
+        });
+    }
+
+    function runDdlStationChanged() {
+        var dfd = $.Deferred();
+
+        try {
+            if ($.isFunction(ddlStationChanged)) {
+                ddlStationChanged(); // Safely run first function
+            }
+            dfd.resolve(); // Mark as done
+        } catch (err) {
+            dfd.reject(err); // Pass error to .fail()
+        }
+
+        return dfd.promise(); // Return jQuery Promise
+    }
+
+
+</script>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $('#runExeBtn').click(function (e) {
+            e.preventDefault();
+
+            $.ajax({
+                url: '/Reports/RunExe', // ← replace with actual controller name
+                type: 'POST',
+                success: function (response) {
+                    alert(response); // shows "Application started successfully."
+                },
+                error: function (xhr, status, error) {
+                    alert("Error: " + xhr.responseText);
+                }
+            });
+        });
+    });
+</script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+@*<div class="modal fade bd-example-modal-lg" id="exampleModalLong" tabindex="-1" role="dialog" aria-labelledby="exampleModalLongTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLongTitle"></h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" id="modelbody">
+                ...
+            </div>
+
+        </div>
+    </div>
+</div>*@
+
+
+
+<div class="modal fade" id="pdfModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Secondary Sop Training</h5>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <!-- PDF Viewer -->
+                <iframe id="pdfFrame" src="" width="100%" height="600px" frameborder="0"></iframe>
+
+                <!-- Acknowledgement Section -->
+                <div class="form-check mt-3">
+                    <input type="checkbox" id="acknowledgeChk" />
+                    <label class="form-check-label" for="acknowledgeChk">
+                        I acknowledge reading and understanding the content.
+                    </label>
+
+                    <button class="btn btn-success btn-sm ms-3" onclick="submitAcknowledgement()">Acknowledge</button>
+
+                    <!-- Hidden Fields -->
+                    <input type="hidden" id="fileName" />
+                    <input type="hidden" id="trainingType" />
+                    <input type="hidden" id="completedStatusId" value="3" /> <!-- 3 = Completed -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="pdfModalForThird" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Tritory Sop Training</h5>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <!-- PDF Viewer -->
+                <iframe id="pdfFrameForThird" src="" width="100%" height="600px" frameborder="0"></iframe>
+
+                <!-- Acknowledgement Section -->
+                <div class="form-check mt-3">
+                    <input type="checkbox" id="acknowledgeChkThird" />
+                    <label class="form-check-label" for="acknowledgeChkThird">
+                        I acknowledge reading and understanding the content.
+                    </label>
+
+                    <button class="btn btn-success btn-sm ms-3" onclick="submitAcknowledgementForThird()">Acknowledge</button>
+
+                    <!-- Hidden Fields -->
+                    <input type="hidden" id="fileName" />
+                    <input type="hidden" id="trainingType" />
+                    <input type="hidden" id="completedStatusIdForThird" value="3" /> <!-- 3 = Completed -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+

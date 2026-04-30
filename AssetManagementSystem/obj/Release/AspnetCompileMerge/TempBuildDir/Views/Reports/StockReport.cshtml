@@ -1,0 +1,198 @@
+﻿@model AssetManagementSystem.Models.GetPhysicalStockHistoryModelView
+@{
+    ViewBag.Title = "StockReport";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@using (Html.BeginForm("StockReport", "Reports", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", onsubmit = "showLoader(this);" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+    <div class="card card-primary">
+        <div class="card-header">
+            <h3 class="card-title">StockReport</h3>
+            <div class="card-tools">
+                <button type="button" class="btn btn-tool" data-card-widget="collapse" title="Collapse">
+                    <i class="fas fa-minus"></i>
+                </button>
+                <button type="button" class="btn btn-tool" data-card-widget="remove" title="Remove">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+        <div class="card-body" style="display: block;">
+            @*<div class="row ">
+                    <div class="col-3">
+                        @Html.DropDownListFor(model => model.LineId, new SelectList(Model.Lines, "LineId", "LineName", 0), "--Select LineName--", new { @class = "form-control select2bs4" })
+
+                    </div>
+                    <div class="col-3">
+                        @Html.DropDownListFor(model => model.CategoryId, new SelectList(Model.Categories, "CategoryId", "CategoryName", 0), "--Select CategoryName--", new { @class = "form-control select2bs4" })
+
+                    </div>
+                    <div class="col-3">
+                        @Html.DropDownListFor(model => model.ShiftId, new SelectList(Model.Shifts, "ShiftId", "ShiftName", 0), "--Select ShiftName--", new { @class = "form-control select2bs4" })
+                    </div>
+
+                    <div class="col-3">
+                        @Html.TextBoxFor(model => model.EmployeeId, new { @class = "form-control", placeHolder = "Enter EmployeeId...." })
+                    </div>
+                </div>*@
+            @*<div class="row">
+                    <div class="col-3">
+
+                        <div class="form-group clearfix">
+                            <div class="icheck-success d-inline">
+
+                                @Html.RadioButtonFor(m => m.IsActive, "true", new { @id = "radioSuccess1" })
+
+                                <label for="radioSuccess1">
+                                    Active
+                                </label>
+                            </div>
+                            <div class="icheck-success d-inline">
+
+                                @Html.RadioButtonFor(m => m.IsActive, "false", new { @id = "radioSuccess2", })
+                                <label for="radioSuccess2">
+                                    Not Active
+                                </label>
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+                    <div class="col-3">
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-search"></i> Search</button>
+                    </div>
+                </div>*@
+        </div>
+        <div class="card-body">
+            <table id="example1" class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>SNO</th>
+
+                        <th>Material</th>
+                        <th>Vendor</th>
+                        <th>Type</th>
+                        <th>UOM</th>
+                        @*<th>PR Quantity</th>*@
+                        <th>Total Quantity</th>
+                        <th>Stock Availabilty(In Days)</th>
+
+
+                    </tr>
+                </thead>
+                <tbody>
+                    @{
+    decimal Stock = 0;
+                    }
+                    @foreach (System.Data.DataRow binRow in Model.dtReports.Rows)
+                    {
+                        decimal received = @binRow["ReceivedQuantity"] != DBNull.Value ? Convert.ToDecimal(@binRow["ReceivedQuantity"]) : 0;
+                        decimal qpa = @binRow["QPA"] != DBNull.Value ? Convert.ToDecimal(@binRow["QPA"]) : 1;
+                        Stock = received / qpa;
+
+                        <tr>
+                            <td>@binRow["SNO"].ToString()</td>
+                            @*<td><input type="button" onclick="openModel(@binRow["Id"].ToString());" class="btn fa-search" value="@binRow["EmpName"].ToString()" /></td>*@
+                            <td>@binRow["Material"].ToString()</td>
+                            <td>@binRow["Vendor"].ToString()</td>
+                            <td>@binRow["Type"].ToString()</td>
+                            <td>@binRow["UOM"].ToString()</td>
+                            @*<td>@binRow["PRQuantity"].ToString()</td>*@
+                            <td>@binRow["ReceivedQuantity"].ToString()</td>
+                            <td>@Stock.ToString("F2")</td>
+
+
+                            @*<td class="project-actions text-right">
+                                    @if (bool.Parse(Session["IsAdmin"].ToString()))
+                                    {
+                                        <a class="btn btn-info btn-sm" href="@Url.Action("EditDLTeamEmployee", "Reports", new { id = Convert.ToInt32(@binRow["Id"].ToString()) })">
+                                            <i class="fas fa-pencil-alt">
+                                            </i>
+                                            Edit
+                                        </a>
+                                    }
+
+                                </td>*@
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <th>SNO</th>
+
+                        <th>Material</th>
+                        <th>Vendor</th>
+                        <th>Type</th>
+                        <th>UOM</th>
+                        @*<th>PR Quantity</th>*@
+                        <th>Total Quantity</th>
+                        <th>Stock Availabilty(In Days)</th>
+                    </tr>
+                </tfoot>
+            </table>
+
+        </div>
+
+        @*<div class="card-footer" style="display: block;">
+                Footer
+            </div>*@
+
+    </div>
+}
+
+
+
+
+
+@*<div class="modal fade" id="UploadVideo">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title"> video File</h4>
+                    <button type="button" class="close" data-dismiss="modal">×</button>
+                </div>
+                <div class="modal-body" id="modelbody">
+
+
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>*@
+
+
+@*<script>
+
+        function openModel(id) {
+            debugger
+            $.ajax({
+                type: "POST",
+                contentType: "application/json; charset=utf-8",
+                url: "/Reports/PlayVideos",
+                data: '{id:"' + id + '" }',
+                dataType: "html",
+                success: function (response) {
+                    $("#modelbody").html(response);
+                    $('#UploadVideo').modal('show')
+                },
+                failure: function (response) {
+                    alert(response.responseText);
+                },
+                error: function (response) {
+                    alert(response.responseText);
+                }
+
+            });
+
+
+
+        }
+    </script>*@

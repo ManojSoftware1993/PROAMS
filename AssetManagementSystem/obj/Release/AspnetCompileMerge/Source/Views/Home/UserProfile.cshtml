@@ -1,0 +1,101 @@
+﻿@model AssetManagementSystem.Models.RegisterModel
+@{
+    ViewBag.Title = "UserProfile";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@{
+    Html.RenderPartial("_ErrorMessage");
+}
+@using (Html.BeginForm("UserProfile", "Home", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", onsubmit = "showLoader(this);" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+    
+      <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card card-warning">
+                    <div class="card-header">
+                        <h3 class="card-title">User Profile</h3>
+                    </div>
+
+                    <div class="card-body">
+                        <form>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>User Id</label>
+
+                                        @Html.DisplayFor(model => model.UserId)
+                                        @Html.HiddenFor(model => model.UserId)
+                                    </div>
+                                    <div class="form-group">
+                                        <label>RoleName</label>
+                                        @Html.DisplayFor(model => model.RoleName)
+                                        @Html.HiddenFor(model => model.RoleName)
+                                    </div>
+                                    <div class="form-group">
+                                        @Html.TextBoxFor(model => model.UserName, new { placeholder = "Name", @class = "form-control" })
+                                        @Html.ValidationMessageFor(model => model.UserName, "", new { @class = "text-danger" })
+                                    </div>
+                                    <div class="form-group">
+                                        @Html.PasswordFor(model => model.Password, new { placeholder = "Password", @class = "form-control" })
+                                        @Html.ValidationMessageFor(model => model.Password, "", new { @class = "text-danger" })
+                                    </div>
+                                    <div class="form-group">
+                                        @Html.PasswordFor(model => model.ConfirmPassword, new { placeholder = "Confirm Password", @class = "form-control", autocomplete = "off" })
+                                        @Html.ValidationMessageFor(model => model.ConfirmPassword, "", new { @class = "text-danger" })
+                                    </div>
+                                    <div class="form-group">
+                                        @Html.TextBoxFor(model => model.Designation, new { placeholder = "Designation", @class = "form-control" })
+                                        @Html.ValidationMessageFor(model => model.Designation, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+
+                                    <div class="form-group">
+                                        <div style="width:250px;height:200px;">
+                                            @if (Model.ProfilePicture != "")
+                                            {
+                                                <img src="@Model.ProfilePicture" style="max-height:100%;max-width:100%;" alt="User Image">
+                                                @Html.HiddenFor(model => model.ProfilePicture)
+                                            }
+                                            else
+                                            {
+                                                <img src="../AdminStyle/dist/img/avatar5.png" style="max-height:100%;max-width:100%;" alt="User Image">
+                                            }
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <input type="file" name="file" id="file" />
+                                    </div>
+                                </div>
+                           
+
+                            
+                            </div>
+                            <div class="row">
+                                <div class="col-12">
+                                    <a href="#" class="btn btn-secondary">Cancel</a>
+                                    <input type="submit" value="Update" class="btn btn-success float-right">
+                                </div>
+                            </div>
+
+                        </form>
+                    </div>
+
+                </div>
+
+
+
+
+            </div>
+
+        </div>
+
+    </div>
+    
+    
+  
+}

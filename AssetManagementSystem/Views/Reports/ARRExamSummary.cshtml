@@ -1,0 +1,129 @@
+﻿@model AssetManagementSystem.Models.RptFinalExamSummaryModelVew
+@{
+    ViewBag.Title = "ARRExamSummary";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@using (Html.BeginForm("ARRExamSummary", "Reports", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", onsubmit = "showLoader(this);" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+    <div class="card card-primary">
+        <div class="card-header">
+            <h3 class="card-title">ARR Summary Report</h3>
+            <div class="card-tools">
+                <button type="button" class="btn btn-tool" data-card-widget="collapse" title="Collapse">
+                    <i class="fas fa-minus"></i>
+                </button>
+                <button type="button" class="btn btn-tool" data-card-widget="remove" title="Remove">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+        <div class="card-body" style="display: block;">
+            @*<div class="row ">
+                    <div class="col-3">
+                        @Html.DropDownListFor(model => model.LineId, new SelectList(Model.Lines, "LineId", "LineName", 0), "--Select LineName--", new { @class = "form-control select2bs4" })
+
+                    </div>
+                    <div class="col-3">
+                        @Html.DropDownListFor(model => model.CategoryId, new SelectList(Model.Categories, "CategoryId", "CategoryName", 0), "--Select CategoryName--", new { @class = "form-control select2bs4" })
+
+                    </div>
+                    <div class="col-3">
+                        @Html.DropDownListFor(model => model.ShiftId, new SelectList(Model.Shifts, "ShiftId", "ShiftName", 0), "--Select ShiftName--", new { @class = "form-control select2bs4" })
+                    </div>
+
+                    <div class="col-3">
+                        @Html.TextBoxFor(model => model.EmployeeId, new { @class = "form-control", placeHolder = "Enter EmployeeId...." })
+                    </div>
+                </div>*@
+            <div class="row">
+                <div class="col-3">
+
+                    @*<div class="form-group clearfix">
+                            <div class="icheck-success d-inline">
+
+                                @Html.RadioButtonFor(m => m.IsActive, "true", new { @id = "radioSuccess1" })
+
+                                <label for="radioSuccess1">
+                                    Active
+                                </label>
+                            </div>
+                            <div class="icheck-success d-inline">
+
+                                @Html.RadioButtonFor(m => m.IsActive, "false", new { @id = "radioSuccess2", })
+                                <label for="radioSuccess2">
+                                    Not Active
+                                </label>
+                            </div>
+
+                        </div>*@
+
+
+                </div>
+
+                @*<div class="col-3">
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-search"></i> Search</button>
+                </div>*@
+            </div>
+        </div>
+        <div class="card-body">
+            <table id="example1" class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>SNo</th>
+                        <th>WrittenBy</th>
+                        <th>EmpName</th>
+                        <th>TheoryExam Average</th>
+                        <th>ImageExam Average</th>
+                        <th>Final Average</th>
+                        <th>Status</th>
+                        
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (System.Data.DataRow binRow in Model.dtReports.Rows)
+                    {
+                        <tr>
+                            <td>@binRow["SNo"].ToString()</td>
+                            <td>@binRow["WrittenBy"].ToString()</td>
+                            <td>@binRow["EmpName"].ToString()</td>
+                            <td>@binRow["TheoryExamAverage"].ToString()</td>
+                            <td>@binRow["ImageExamAverage"].ToString()</td>
+                            <td>@binRow["FinalAverage"].ToString()</td>
+                            <td>@binRow["FinalStatus"].ToString()</td>
+                            
+
+
+
+
+                            
+                        </tr>
+                    }
+                </tbody>
+                @*<tfoot>
+                        <tr>
+                            <th>IdNo</th>
+                            <th>EmpName</th>
+                            <th>StageName</th>
+                            <th>SectionName</th>
+                            <th>CategoryName</th>
+                            <th>Question</th>
+                            <th>Answer</th>
+                            <th>Value</th>
+                            <th>Total Score</th>
+                            <th>OverAll Score</th>
+                            <th>Percentage</th>
+                        </tr>
+                    </tfoot>*@
+            </table>
+
+        </div>
+
+        @*<div class="card-footer" style="display: block;">
+                Footer
+            </div>*@
+
+    </div>
+}

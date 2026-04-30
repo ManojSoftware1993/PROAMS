@@ -1,0 +1,35 @@
+﻿@model List<AssetManagementSystem.Models.RptExamDashboardModelView>
+
+@{
+    ViewBag.Title = "Exam Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="box box-solid box-default">
+    <div class="box-header">
+        <h3 class="box-title">Exam Dashboard</h3>
+    </div>
+    <div class="box-body">
+        <table class="table table-bordered table-hover" id="dashboardTable">
+            <thead>
+                <tr>
+                    <th>Exam Name</th>
+                    <th>Total Questions</th>
+                    <th>Correct Answers</th>
+                    <th>Score Percentage</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var exam in Model)
+                {
+                    <tr>
+                        <td>@exam.ExamName</td>
+                        <td>@exam.TotalQuestions</td>
+                        <td>@exam.CorrectAnswers</td>
+                        <td>@exam.ScorePercentage %</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

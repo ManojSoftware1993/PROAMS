@@ -1,0 +1,207 @@
+﻿@model AssetManagementSystem.Models.LoginViewModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Asset | login </title>
+    <!-- Google Font: Source Sans Pro -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="~/AdminLTE-3.2.0/plugins/fontawesome-free/css/all.min.css">
+    <!-- icheck bootstrap -->
+    <link rel="stylesheet" href="~/AdminLTE-3.2.0/plugins/icheck-bootstrap/icheck-bootstrap.min.css">
+    <!-- Theme style -->
+    <link rel="stylesheet" href="~/AdminLTE-3.2.0/dist/css/adminlte.min.css">
+    <style>
+    body {
+        font-family: 'Lato', Calibri, Arial, sans-serif;
+        font-weight: 300;
+        font-size: 15px;
+        color: #333;
+        -webkit-font-smoothing: antialiased;
+        overflow-y: scroll;
+        overflow-x: hidden;
+        background-image: url(../Images/delmia-industrial-equipment-1920x696.jpg);
+        background-size: cover; /* <------ */
+        background-repeat: no-repeat;
+        background-position: center center; /* optional, center the image */
+    }
+</style>
+</head>
+<body class="hold-transition login-page">
+
+    
+    
+    <div class="login-box">
+        <!-- /.login-logo -->
+        <div class="card card-outline card-primary">
+            <div class="card-header text-center">
+                <a href="../../index2.html" class="h3">Production-Management System</a>
+            </div>
+            <div class="card-body">
+                <p class="login-box-msg">Login For User</p>
+                @using (Html.BeginForm("Login", "Account", new { ReturnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", onsubmit = "showLoader(this);" }))
+                {
+                    
+
+                    @Html.AntiForgeryToken()
+                    @Html.HiddenFor(s => s.ReturnUrl)
+                    @Html.HiddenFor(s => s.hdrandomSeed)
+                    @Html.Partial("_ErrorMessage")
+                    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                    <div class="input-group mb-3">
+
+                        @*<input type="email" name="email" class="form-control" id="exampleInputEmail1" placeholder="Enter email">*@
+                        @Html.TextBoxFor(e => e.UserId, new { placeholder = " Enter Username", @class = "form-control" })
+                       
+                        <div class="input-group-append">
+                            <div class="input-group-text">
+                                <span class="fas fa-user-lock"></span>
+                            </div>
+                        </div>
+                       
+                    </div>
+                     @Html.ValidationMessageFor(model => model.UserId, "", new { @class = "text-danger" })
+                    <div class="input-group mb-3">
+                        @*<input type="password" name="password" class="form-control" id="exampleInputPassword1" placeholder="Password">*@
+                        @Html.PasswordFor(e => e.Password, new { placeholder = "Password", @class = "form-control" })
+                       
+                        <div class="input-group-append">
+                            <div class="input-group-text">
+                                <span class="fas fa-lock"></span>
+                            </div>
+                        </div>
+                       
+                    </div>
+                     @Html.ValidationMessageFor(model => model.Password, "", new { @class = "text-danger" })
+                    <div class="row">
+                        <div class="col-8">
+                            <div class="icheck-primary">
+                                <input type="checkbox" id="remember">
+                                <label for="remember">
+                                    Remember Me
+                                </label>
+                            </div>
+                        </div>
+                        <!-- /.col -->
+                        <div class="col-4">
+                            <button type="submit" class="btn btn-primary btn-block" id="btnLogin">Sign In</button>
+                        </div>
+                        <label class="text-danger">@ViewBag.ErrorMessage</label>
+                        <!-- /.col -->
+                    </div>
+                }
+
+                <!-- /.social-auth-links -->
+
+            </div>
+            <!-- /.card-body -->
+        </div>
+        <!-- /.card -->
+    </div>
+    <!-- /.login-box -->
+    <!-- jQuery -->
+    <script src="~/AdminLTE-3.2.0/plugins/jquery/jquery.min.js"></script>
+    <!-- Bootstrap 4 -->
+    <script src="~/AdminLTE-3.2.0/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <!-- AdminLTE App -->
+    <script src="~/AdminLTE-3.2.0/dist/js/adminlte.min.js"></script>
+    <script src="~/AdminLTE-3.2.0/plugins/jquery-validation/jquery.validate.min.js"></script>
+    <script>
+        $(function () {
+            $.validator.setDefaults({
+                submitHandler: function () {
+                    alert("Form successful submitted!");
+                }
+            });
+            $('#quickForm').validate({
+                rules: {
+                    email: {
+                        required: true,
+                        email: true,
+                    },
+                    password: {
+                        required: true,
+                        minlength: 5
+                    },
+                    terms: {
+                        required: true
+                    },
+                },
+                messages: {
+                    email: {
+                        required: "Please enter a email address",
+                        email: "Please enter a valid email address"
+                    },
+                    password: {
+                        required: "Please provide a password",
+                        minlength: "Your password must be at least 5 characters long"
+                    },
+                    terms: "Please accept our terms"
+                },
+                errorElement: 'span',
+                errorPlacement: function (error, element) {
+                    error.addClass('invalid-feedback');
+                    element.closest('.form-group').append(error);
+                },
+                highlight: function (element, errorClass, validClass) {
+                    $(element).addClass('is-invalid');
+                },
+                unhighlight: function (element, errorClass, validClass) {
+                    $(element).removeClass('is-invalid');
+                }
+            });
+        });
+    </script>
+
+    <script src="~/Scripts/md5.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('#btnLogin').click(function () {
+                debugger;
+                if ($('#Password').val() != "") {
+                    var seed = $('#hdrandomSeed');
+                    return md5auth(seed.val());
+                }
+                $("#frm").submit();
+            });
+        });
+
+        $(function () {
+            var controls = $(".disable");
+            controls.bind("paste", function () {
+                return false;
+            });
+            controls.bind("drop", function () {
+                return false;
+            });
+            controls.bind("cut", function () {
+                return false;
+            });
+            controls.bind("copy", function () {
+                return false;
+            });
+        });
+    </script>
+
+
+    <script type="text/javascript">
+        function md5auth(seed) {
+            debugger;
+            var password1 = $('#Password');
+            var password = password1.val();
+            var hash = calcMD5(seed + calcMD5(password).toUpperCase());
+            password1.val(hash.toUpperCase());
+            return true;
+        }
+    </script>
+
+
+</body>
+
+</html>

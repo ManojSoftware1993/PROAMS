@@ -1,0 +1,150 @@
+﻿@model AssetManagementSystem.Models.RptExamResultModelView
+
+@{
+    ViewBag.Title = "ExamReportByExam";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .padding {
+        padding: 10px;
+    }
+
+    #example1_wrapper {
+        overflow: auto;
+    }
+</style>
+
+@using (Html.BeginForm("ExamReportByExam", "Reports"))
+{
+    @Html.AntiForgeryToken()
+    <div class="box box-solid box-default">
+        <div class="box-header">
+            <h3 class="box-title">Exam Question Wise Report</h3>
+        </div>
+
+        @{
+    Html.RenderPartial("_ErrorMessage");
+        }
+        <div class="box-body">
+            <div class="box padding">
+                <div class="row" style="padding-top:15px">
+                    <div class="col-lg-10 col-md-12 col-sm-12 col-xs-12">
+                        <div class="form-group">
+                            <div class="row">
+
+                                <div class="col-lg-4 col-md-3 col-sm-4 col-xs-12">
+                                    @*<label> Exam</label>*@
+                                    @Html.DropDownListFor(model => model.ExamId, new SelectList(Model.Exams, "ExamId", "ExamName", 0), "--Select Exam--", new { @class = "form-control", required = "required" })
+                                </div>
+                                <div class="col-lg-4 col-md-3 col-sm-4 col-xs-12">
+                                    @*<label> WrittenBy</label>*@
+                                    @Html.TextBoxFor(x => x.WrittenBy, new { placeholder = "WrittenBy", @class = "form-control", autocomplete = "off", @required = true })
+                                </div>
+                                <div class="col-lg-2 col-md-3 col-sm-1 col-xs-12 pl-2">
+                                    <button type="submit" class="btn btn-success" name="Command" value="Search" id="btnSearch">Search</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row padding">
+                <table class="table table-bordered table-hover" role="grid" aria-describedby="example3_info" id="QuastionTable">
+                    <thead>
+                        <tr role="row">
+                            @*<th>SNo</th>*@
+                            <th>IdNo</th>
+                            <th>EmpName</th>
+                            <th>Exam</th>
+                            <th>Question</th>
+                            <th>Attempted Choice</th>
+                            <th>Correct Choice</th>
+                            <th>Total SCore</th>
+                            <th>Overall Score</th>
+                            <th>Percentage</th>
+                            <th>Status</th>
+                            @*<th>OverAll Score</th>*@
+                            @*<th>Percentage</th>*@
+
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+    int row = 1;
+    int TotalCount = 0;
+                        }
+                        @foreach (System.Data.DataRow item in Model.dtReport.Rows)
+                        {
+
+                            <tr>
+                                @{
+                            TotalCount = (Int32)@item["Count"];
+                                }
+
+                                @if (row > (Int32)item["Count"])
+                                {
+                                    row = 1;
+
+
+                                }
+                                @if (row == 1)
+                                {
+                                    <td rowspan="@TotalCount">@item["WrittenBy"].ToString()</td>
+                                    <td rowspan="@TotalCount">@item["EmpName"].ToString()</td>
+                                    <td rowspan="@TotalCount">@item["ExamName"].ToString()</td>
+                                }
+                                
+                                <td>@item["QuestionText"].ToString()</td>
+                                <td style="color:@item["color"]">@item["AttemptedChoiceText"].ToString()</td>
+                                <td>@item["CorrectChoiceText"].ToString()</td>
+                                @*<td>@item["CategoryName"]</td>*@
+                                <td>@item["TotalMark"]</td>
+                                <td>@item["OverAllMarks"]</td>
+                                <td>@item["Average"]</td>
+                                <td style="color:@item["Colour"]">@item["Status"].ToString()</td>
+                                @*<td>@item["SNo"].ToString()</td>*@
+                                @*<td>@item["QuestionText"]</td>
+                                    <td style="color:@item["color"]">@item["EmpAnswers"]</td>
+                                    <td>@item["Answer"]</td>*@
+
+                                @*<td >@item["TotalMark"]</td>*@
+                                @*<td rowspan="@Count">@item["OverAllMarks"]</td>*@
+                                @*<td rowspan="@Count">@item["Average"]</td>*@
+
+
+
+
+                                @if (row == TotalCount)
+                                {
+                                    row = 1;
+                                }
+                                else
+                                {
+                                    row += 1;
+                                }
+
+
+                            </tr>
+
+                        }
+                    </tbody>
+                    @*<tfoot>
+
+                            @foreach (System.Data.DataRow item in Model.dtReport.Rows)
+                            {
+                                <tr>
+                                    <td>@item["TotalCount"]</td>
+                                </tr>
+                            }
+                            <tr>
+                                <td colspan="2"><b>Total Score:</b> @Model.TotalCount</td>
+                            </tr>
+                        </tfoot>*@
+
+                </table>
+            </div>
+        </div>
+    </div>
+}

@@ -1,0 +1,174 @@
+﻿
+
+
+@model AssetManagementSystem.Models.ReportViewModel
+@{
+    ViewBag.Title = "DLEmpDetails";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@using (Html.BeginForm("DLEmpDetails", "Reports", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", onsubmit = "showLoader(this);" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+    <div class="card card-primary">
+        <div class="card-header">
+            <h3 class="card-title">Team Employee Reports</h3>
+            <div class="card-tools">
+                <button type="button" class="btn btn-tool" data-card-widget="collapse" title="Collapse">
+                    <i class="fas fa-minus"></i>
+                </button>
+                <button type="button" class="btn btn-tool" data-card-widget="remove" title="Remove">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+        <div class="card-body" style="display: block;">
+            <div class="row ">
+                <div class="col-3">
+                    @Html.DropDownListFor(model => model.LineId, new SelectList(Model.Lines, "LineId", "LineName", 0), "--Select LineName--", new { @class = "form-control select2bs4" })
+
+                </div>
+                <div class="col-3">
+                    @Html.DropDownListFor(model => model.CategoryId, new SelectList(Model.Categories, "CategoryId", "CategoryName", 0), "--Select CategoryName--", new { @class = "form-control select2bs4" })
+
+                </div>
+                <div class="col-3">
+                    @Html.DropDownListFor(model => model.ShiftId, new SelectList(Model.Shifts, "ShiftId", "ShiftName", 0), "--Select ShiftName--", new { @class = "form-control select2bs4" })
+                </div>
+
+                <div class="col-3">
+                    @Html.TextBoxFor(model => model.EmployeeId, new { @class = "form-control", placeHolder = "Enter EmployeeId...." })
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-3">
+
+                    <div class="form-group clearfix">
+                        <div class="icheck-success d-inline">
+                            @*<input type="radio" name="r3" checked="" id="radioSuccess1">*@
+                            @Html.RadioButtonFor(m => m.IsActive, "true", new { @id = "radioSuccess1" })
+
+                            <label for="radioSuccess1">
+                                Active
+                            </label>
+                        </div>
+                        <div class="icheck-success d-inline">
+                            @*<input type="radio" name="r3" id="radioSuccess2">*@
+                            @Html.RadioButtonFor(m => m.IsActive, "false", new { @id = "radioSuccess2", })
+                            <label for="radioSuccess2">
+                                Not Active
+                            </label>
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+                <div class="col-3">
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-search"></i> Search</button>
+                </div>
+            </div>
+        </div>
+        <div class="card-body">
+            <table id="example1" class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>EmployeeId</th>
+                        <th>EmployeeName</th>
+                        <th>MobileNumber</th>
+                        <th>BusPoint</th>
+                        <th>DateofJoin</th>
+                        <th>Qualification</th>
+                        <th>Experience</th>
+                        <th>Catogory</th>
+                        <th>Report To</th>
+                        <th>Machine</th>
+                        <th>Project</th>
+                        <th>Shift</th>
+                        <th>Line Name</th>
+                        <th>IsActive</th>
+                        <th>CreatedBy</th>
+                        <th>CreatedDate</th>
+                        <td>Resignation Date</td>
+                        <th>Active</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (System.Data.DataRow binRow in Model.dtReports.Rows)
+                    {
+                        <tr>
+                            <td>@binRow["Id"].ToString()</td>
+                            <td>@binRow["EmployeeId"].ToString()</td>
+                            <td>@binRow["EmployeeName"].ToString()</td>
+                            <td>@binRow["MobileNumber"].ToString()</td>
+                            <td>@binRow["BusPoint"].ToString()</td>
+                            <td>@binRow["DateofJoin"].ToString()</td>
+                            <td>@binRow["Qualification"].ToString()</td>
+                            <td>@binRow["Experience"].ToString()</td>
+                            <td>@binRow["Category"].ToString()</td>
+                            <td>@binRow["ReportedTo"].ToString()</td>
+                            <td>@binRow["Machine"].ToString()</td>
+                            <td>@binRow["Project"].ToString()</td>
+                            <td>@binRow["Shift"].ToString()</td>
+                            <td>@binRow["LineName"].ToString()</td>
+                            <td>@binRow["IsActive"].ToString()</td>
+                            <td>@binRow["CreatedBy"].ToString()</td>
+                            <td>@binRow["CreatedDate"].ToString()</td>
+                            <td>@binRow["ModifiedDate"].ToString()</td>
+
+
+
+                            <td class="project-actions text-right">
+                                @if (bool.Parse(Session["IsAdmin"].ToString()))
+                                {
+                                    <a class="btn btn-info btn-sm" href="@Url.Action("EditDLTeamEmployee", "TeamEmployee", new { id = Convert.ToInt32(@binRow["Id"].ToString()) })">
+                                        <i class="fas fa-pencil-alt">
+                                        </i>
+                                        Edit
+                                    </a>
+                                }
+
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <th>Id</th>
+                        <th>EmployeeId</th>
+                        <th>EmployeeName</th>
+                        <th>MobileNumber</th>
+                        <th>BusPoint</th>
+                        <th>DateofJoin</th>
+                        <th>Qualification</th>
+                        <th>Experience</th>
+                        <th>Catogory</th>
+                        <th>Report To</th>
+                        <th>Machine</th>
+                        <th>Project</th>
+                        <th>Shift</th>
+                        <th>LineName</th>
+                        <th>IsActive</th>
+                        <th>CreatedBy</th>
+                        <th>CreatedDate</th>
+                        <td>ModifiedDate</td>
+                        <th>Active</th>
+                    </tr>
+                </tfoot>
+            </table>
+
+        </div>
+
+        @*<div class="card-footer" style="display: block;">
+                Footer
+            </div>*@
+
+    </div>
+}
+
+
+
+
+

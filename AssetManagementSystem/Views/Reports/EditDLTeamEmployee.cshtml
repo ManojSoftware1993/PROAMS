@@ -1,0 +1,2414 @@
+﻿@model AssetManagementSystem.Models.TeamDLEmployeeViewModel
+
+@{
+    ViewBag.Title = "EditDLTeamEmployee";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .card-title {
+        float: none;
+        font-size: 1.1rem;
+        font-weight: 400;
+        margin: 0;
+    }
+
+    .text-sm .card-title {
+        font-size: 1.2rem;
+    }
+
+    .card-warning:not(.card-outline) > .card-header {
+        background-color: deepskyblue;
+    }
+
+    .row {
+        display: -ms-flexbox;
+        display: flex;
+        -ms-flex-wrap: wrap;
+        flex-wrap: wrap;
+        margin-right: -7.5px;
+        margin-left: -7.5px;
+    }
+
+    .form-control-plaintext {
+        display: block;
+        width: 110%;
+        padding: .375rem ;
+        margin-bottom: 0;
+        font-size: 1rem;
+        line-height: 1.5;
+        color: #212529;
+        background-color: transparent;
+        border: 1px solid #ced4da;
+        border-width: 1px;
+    }
+
+    .text-white {
+        color: #000 !important;
+    }
+
+    .bg-info {
+        background-color: #87CEEB !important;
+    }
+
+    .text-sm .card-title {
+        font-size: 1.5rem;
+    }
+    .text-sm .card-title {
+        font-size: 1.3rem;
+    }
+    /*element.style {
+        background-color: #c4c2c2;
+    }*/
+
+    /*body {
+        margin: 0;
+        font-family: "Helvetica, Arial, sans-serif";
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 1.5;
+        color: #212529;
+        text-align: left;
+        background-color: #fff;
+    }*/
+    .Forlabel 
+    {
+        font-family: Times New Roman;
+        font-size: 20px;
+    }
+</style>
+@*@Html.Partial("_ErrorMessage")*@
+@using (Html.BeginForm("UpdateDLTeamEmployee", "Reports", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", onsubmit = "showLoader(this);" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(false)
+    @Html.HiddenFor(model => model.Id)
+     <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card card-warning">
+                    <div class="card-header text-center" style="background-color: #c4c2c2;">
+                        @*<h3 class="card-title fw-bold">Employee Onboarding & Training Skills Entry Form</h3>*@
+                        <h3 class="card-title fw-bold" style="font-family: times new roman;">
+                            Employee Onboarding & Training Skills Entry Form
+                        </h3>
+
+                    </div>
+
+
+                    <div class="card-body">
+                        <form>
+                            <div class="form-group row justify-content-center" style="background-color: skyblue; padding: 10px; border-radius: 6px;">
+                                <label class="col-form-label text-center" style="font-family: times new roman;">
+                                    Employee Onboarding Details
+                                </label>
+                            </div>
+                            <div class="row mb-3">
+                                <!-- row content -->
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                   
+
+                                    @{
+                                    int? Projectt = Model.ProjectId;
+                                    var selectedProjet = Projectt.HasValue
+                                        ? Model.Projects.FirstOrDefault(s => s.ProjectId == Projectt.Value)
+                                        : null;
+
+                                    bool showProjet = (Projectt.HasValue && selectedProjet != null);
+                                    }
+
+                                    <div class="form-group row align-items-cente">
+                                        <label class="col-sm-2 col-form-label">Project</label>
+
+                                        @if (showProjet) 
+                                        {
+                                            <div class="col-sm-6">
+                                                <div class="form-control-plaintext">@selectedProjet.ProjectName</div>
+                                                @Html.HiddenFor(model => model.ProjectId)
+                                            </div>
+                                            
+                                        }
+                                        else 
+                                        {
+                                            <div class="col-sm-6">
+                                                @Html.DropDownListFor(model => model.ProjectId,
+                                                   new SelectList(Model.Lines, "ProjectId", "ProjectName", Model.ProjectId),
+                                                 "--Select Project Name---",
+                                                new { @class = "form-control select2bs4", @id = "TrainingDropdown" })
+                                                @Html.ValidationMessageFor(model => model.ProjectId, "", new { @class = "text-danger" })
+                                            </div>
+                                        }
+                                    </div>
+
+
+                                </div>
+
+                                <div class="col-md-6">
+                                    @*<div class="form-group">
+                                        <label>Line</label>
+
+                                        @Html.DropDownListFor(model => model.LineId, new SelectList(Model.Lines, "LineId", "LineName", 0), "--Select LineName--", new { @class = "form-control select2bs4" })
+                                        @Html.ValidationMessageFor(model => model.LineId, "", new { @class = "text-danger" })
+                                    </div>*@
+
+                                    @{
+                                        int? Linee = Model.LineId;
+                                        var selectedLine = Linee.HasValue
+                                            ? Model.Lines.FirstOrDefault(s => s.LineId == Linee.Value)
+                                            : null;
+
+                                        bool showLabelL = (Linee.HasValue && selectedLine != null);
+                                    }
+
+                                    <div class="form-group row align-items-cente">
+                                        <label class="col-sm-2 col-form-label">Line</label>
+
+                                        @if (showLabelL) // Show label if valid value exists
+                                        {
+                                             <div class="col-sm-6">
+                                            <div class="form-control-plaintext">@selectedLine.LineName</div>
+                                              @Html.HiddenFor(model => model.LineId)
+                                            </div>
+                                            @*@Html.HiddenFor(model => model.LineId)*@
+                                        }
+                                        else // Show dropdown if no value or invalid value
+                                        {
+                                             <div class="col-sm-6">
+                                            @Html.DropDownListFor(model => model.LineId,
+                                                new SelectList(Model.Lines, "LineId", "LineName", Model.LineId),
+                                                "--Select Line Name---",
+                                                new { @class = "form-control select2bs4", @id = "TrainingDropdown" })
+                                            @Html.ValidationMessageFor(model => model.LineId, "", new { @class = "text-danger" })
+                                        </div>
+                                        }
+                                    </div>
+
+
+                                </div>
+                               
+                            </div>
+
+                           
+
+
+                            <div class="row">
+
+                                <div class="col-sm-6">
+                                    <div class="form-group row align-items-center">
+                                        <label class="col-sm-2 col-form-label">Employee Id</label>
+
+                                        <div class="col-sm-6">
+                                            @if (Model != null && !string.IsNullOrEmpty(Model.IdNo))
+                                            {
+                                                <div class="form-control-plaintext">@Model.IdNo</div>
+                                                @Html.HiddenFor(model => model.IdNo)
+                                            }
+                                            else
+                                            {
+                                                @Html.TextBoxFor(model => model.IdNo, new { id = "IdNo", placeholder = "Enter ...", @class = "form-control" })
+                                            }
+
+                                            @Html.ValidationMessageFor(model => model.IdNo, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+
+                                  
+                                    
+                                    <div class="form-group row align-items-center">
+                                        <label class="col-sm-2 col-form-label">Employee Name</label>
+
+                                        <div class="col-sm-6">
+                                            @if (Model != null && !string.IsNullOrEmpty(Model.EmpName))
+                                            {
+                                                <div class="form-control-plaintext">@Model.EmpName</div>
+                                                @Html.HiddenFor(model => model.EmpName)
+                                            }
+                                            else
+                                            {
+                                                @Html.TextBoxFor(model => model.EmpName, new { placeholder = "Enter ...", @class = "form-control" })
+                                            }
+
+                                            @Html.ValidationMessageFor(model => model.EmpName, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+
+                                </div>
+                                
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6">
+
+
+
+                                    <div class="form-group row align-items-center">
+                                        <label class="col-sm-2 col-form-label">Date Of Join</label>
+
+                                        <div class="col-sm-6">
+                                            <div class="form-control-plaintext">
+                                                @Html.DisplayFor(model => model.DateofJoiningg)
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="col-sm-6">
+
+                                    @*<div class="form-group">
+                <label>Training</label>
+                @Html.DropDownListFor(model => model.TrainingId, new SelectList(Model.TrainingDays, "TrainingId", "TrainingDay", 0), "--Select TrainingDay--", new { @class = "form-control select2bs4", })
+                @Html.ValidationMessageFor(model => model.TrainingId, "", new { @class = "text-danger" })
+
+            </div>*@
+
+                                    @{
+                                            int? TrainingValue = Model.TrainingId;
+                                            var selectedTraining = TrainingValue.HasValue
+                                                ? Model.TrainingDays.FirstOrDefault(s => s.TrainingId == TrainingValue.Value)
+                                                : null;
+
+                                            bool showLabel8 = (TrainingValue.HasValue && selectedTraining != null);
+                                    }
+
+                                    <div class="form-group row align-items-center">
+                                        <label class="col-sm-3 col-form-label">Training</label>
+
+                                        <div class="col-sm-6">
+                                            @if (showLabel8)
+                                            {
+                                                <div class="form-control-plaintext">
+                                                    @selectedTraining.TrainingDay
+                                                </div>
+                                                @Html.HiddenFor(model => model.TrainingId)
+                                            }
+                                            else
+                                            {
+                                                @Html.DropDownListFor(model => model.TrainingId,
+                                                new SelectList(Model.TrainingDays, "TrainingId", "TrainingDay", Model.TrainingId),
+                                                "--Select TrainingDay--",
+                                                new { @class = "form-control select2bs4", @id = "TrainingDropdown" })
+
+                                                @Html.ValidationMessageFor(model => model.TrainingId, "", new { @class = "text-danger" })
+                                            }
+                                        </div>
+                                    </div>
+
+
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <!-- row content -->
+                            </div>
+
+                            <div class="form-group row justify-content-center" style="background-color: skyblue; padding: 10px; border-radius: 6px;">
+                                <label class="col-form-label text-center">
+                                   Initial Skills Training
+                                </label>
+                            </div>
+                            <div class="row mb-3">
+                                <!-- row content -->
+                            </div>
+
+
+                            
+                            <div class="row">
+
+                               
+
+                                <div class="col-sm-4">
+
+                                   
+
+                                    <div id="selectedTrainingWrapper" class="mt-2" style="display:none;">
+                                        <label id="selectedTrainingLabel" class="font-weight-bold text-success"></label>
+
+                                    </div>
+
+                                    @{
+                                    int? basicValue = Model.ShopfloorTraining;
+                                    var selectedStatusName = basicValue.HasValue
+
+                                    ? Model.Statuss.FirstOrDefault(s => s.StatusId == basicValue.Value)
+                                        : null;
+
+
+                                    bool showLabel = (basicValue.HasValue && selectedStatusName != null);
+
+                                   
+                                  }
+                                    @{
+                                     var secondStatusIdbasic = (Model.Statuss != null && Model.Statuss.Count > 1) ? Model.Statuss[1].StatusId : 0;
+                                    }
+
+                                    <div class="form-group row align-items-center">
+                                        <label class="col-sm-3 col-form-label">Shopfloor Rules & Regulations</label>
+
+                                        <div class="col-sm-6">
+                                            @if (showLabel && Model.ShopfloorTraining != secondStatusIdbasic)
+                                            {
+                                                <div class="form-control-plaintext">
+                                                    @selectedStatusName.StatusName
+                                                </div>
+                                                @Html.HiddenFor(model => model.ShopfloorTraining)
+                                            }
+                                            else
+                                            {
+                                                @Html.DropDownListFor(model => model.ShopfloorTraining,
+                                                new SelectList(Model.Statuss, "StatusId", "StatusName"),
+                                                "--Select Shopfloor rules & regulations--",
+                                                new { @class = "form-control select2bs4", @id = "TrainingDropdown" })
+
+                                                @Html.ValidationMessageFor(model => model.ShopfloorTraining, "", new { @class = "text-danger" })
+                                            }
+                                        </div>
+                                    </div>
+
+
+
+
+                                </div>
+
+                                <div class="col-sm-4">
+
+                                   
+
+                                    @{
+                                    int? sopValue = Model.FiveSTraining;
+                                    var selectedSOPname = sopValue.HasValue
+                                        ? Model.Statuss.FirstOrDefault(s => s.StatusId == sopValue.Value)
+                                        : null;
+
+                                    bool showLabel1 = (sopValue.HasValue && selectedSOPname != null);
+                                    }
+                                    @{
+                                    var secondStatusIdFS = (Model.Statuss != null && Model.Statuss.Count > 1) ? Model.Statuss[1].StatusId : 0;
+                                    }
+                                    <div class="form-group row align-items-center">
+                                        <label class="col-sm-3 col-form-label">5S</label>
+
+                                        <div class="col-sm-6">
+                                            @if (showLabel1 && Model.FiveSTraining != secondStatusIdFS)
+                                            {
+                                                <div class="form-control-plaintext">
+                                                    @selectedSOPname.StatusName
+                                                </div>
+                                                @Html.HiddenFor(model => model.FiveSTraining)
+                                            }
+                                            else
+                                            {
+                                                @Html.DropDownListFor(model => model.FiveSTraining,
+                                                new SelectList(Model.Statuss, "StatusId", "StatusName", Model.FiveSTraining),
+                                                "--Select 5S--",
+                                                new { @class = "form-control select2bs4", @id = "TrainingDropdown" })
+
+                                                @Html.ValidationMessageFor(model => model.FiveSTraining, "", new { @class = "text-danger" })
+                                            }
+                                        </div>
+                                    </div>
+
+
+
+                                </div>
+
+                                <div class="col-sm-4">
+
+                                    
+
+                                    @{
+                                        int? OnJobTrainingValue = Model.ESDTraining;
+                                        var selectedOnJobTrainingname = OnJobTrainingValue.HasValue
+                                            ? Model.Statuss.FirstOrDefault(s => s.StatusId == OnJobTrainingValue.Value)
+                                            : null;
+
+                                        bool showLabel2 = (OnJobTrainingValue.HasValue && selectedOnJobTrainingname != null);
+                                    }
+                                    @{
+                                      var secondStatusId2 = (Model.Statuss != null && Model.Statuss.Count > 1) ? Model.Statuss[1].StatusId : 0;
+                                    }
+                                    <div class="form-group row align-items-center">
+                                        <label class="col-sm-3 col-form-label">ESD</label>
+
+                                        <div class="col-sm-6">
+                                            @if (showLabel2 && Model.ESDTraining != secondStatusId2)
+                                            {
+                                                <div class="form-control-plaintext">
+                                                    @selectedOnJobTrainingname.StatusName
+                                                </div>
+                                                @Html.HiddenFor(model => model.ESDTraining)
+                                            }
+                                            else
+                                            {
+                                                @Html.DropDownListFor(model => model.ESDTraining,
+                                                new SelectList(Model.Statuss, "StatusId", "StatusName", Model.ESDTraining),
+                                                "--Select ESD--",
+                                                new { @class = "form-control select2bs4", @id = "TrainingDropdown" })
+
+                                                @Html.ValidationMessageFor(model => model.ESDTraining, "", new { @class = "text-danger" })
+                                            }
+                                        </div>
+                                    </div>
+
+
+                                </div>
+
+                            
+
+                                <div class="col-sm-4">
+                                    @*<div class="form-group">
+                <label>ARRTestResult</label>
+                @if (Model != null && Model.ARRTestResult != 0)
+                {
+                    <div class="form-group">
+
+                        <span class="form-control-static">@Model.ARRTestResult</span>
+                    </div>
+                }
+                else
+                {
+                    @Html.TextBoxFor(model => model.ARRTestResult, "", new { @class = "form-control", @required = "true", placeholder = "Enter ARR Test Result..." })
+                }
+                @Html.ValidationMessageFor(model => model.ARRTestResult, "", new { @class = "text-danger" })
+            </div>*@
+                                    @{
+                                        int? SafetyValue = Model.SafetyTraining;
+                                        var selectedSafety = SafetyValue.HasValue
+                                            ? Model.Statuss.FirstOrDefault(s => s.StatusId == SafetyValue.Value)
+                                            : null;
+
+                                        bool showLabelSafety = (SafetyValue.HasValue && selectedSafety != null);
+                                    }
+                                    @{
+                                     var secondStatusIdS = (Model.Statuss != null && Model.Statuss.Count > 1) ? Model.Statuss[1].StatusId : 0;
+                                    }
+
+
+                                    <div class="form-group row align-items-center">
+                                        <label class="col-sm-3 col-form-label">Safety</label>
+
+                                        <div class="col-sm-6">
+                                            @if (showLabelSafety && Model.SafetyTraining != secondStatusIdS)
+                                            {
+                                                <div class="form-control-plaintext">
+                                                    @selectedSafety.StatusName
+                                                </div>
+                                                @Html.HiddenFor(model => model.SafetyTraining)
+                                            }
+                                            else
+                                            {
+                                                @Html.DropDownListFor(model => model.SafetyTraining,
+                                            new SelectList(Model.Statuss, "StatusId", "StatusName", Model.SafetyTraining),
+                                            "--Select Safety--",
+                                            new { @class = "form-control select2bs4", @id = "TrainingDropdown" })
+
+                                                @Html.ValidationMessageFor(model => model.SafetyTraining, "", new { @class = "text-danger" })
+                                            }
+                                        </div>
+                                    </div>
+
+
+                                </div>
+
+                                <div class="col-sm-4" style=" display none;">
+
+
+                                    @{
+                                            int? CustomerMILValue = Model.CustomerMILTraining;
+                                            var selectedCustomerMIL = CustomerMILValue.HasValue
+                                                ? Model.Statuss.FirstOrDefault(s => s.StatusId == CustomerMILValue.Value)
+                                                : null;
+
+                                            bool CustomerMILLabel = (CustomerMILValue.HasValue && selectedCustomerMIL != null);
+                                    }
+                                    @{
+    var secondStatusIdMIL = (Model.Statuss != null && Model.Statuss.Count > 1) ? Model.Statuss[1].StatusId : 0;
+                                    }
+
+
+                                    <div class="form-group row align-items-center">
+                                        <label class="col-sm-3 col-form-label">Customer MIL</label>
+
+                                        <div class="col-sm-6">
+                                            @if (CustomerMILLabel && Model.CustomerMILTraining != secondStatusIdMIL)
+                                            {
+                                                <div class="form-control-plaintext">
+                                                    @selectedCustomerMIL.StatusName
+                                                </div>
+                                                @Html.HiddenFor(model => model.CustomerMILTraining)
+                                            }
+                                            else
+                                            {
+                                                @Html.DropDownListFor(model => model.CustomerMILTraining,
+                                            new SelectList(Model.Statuss, "StatusId", "StatusName", Model.CustomerMILTraining),
+                                            "--Select Customer MIL--",
+                                            new { @class = "form-control select2bs4", @id = "TrainingDropdown" })
+
+                                                @Html.ValidationMessageFor(model => model.CustomerMILTraining, "", new { @class = "text-danger" })
+                                            }
+                                        </div>
+                                    </div>
+
+
+                                </div>
+
+
+
+                                <div class="col-sm-4 " style="display: none;">
+
+
+
+                                    @{
+                                            int? QualityAlertValue = Model.QualityAlertTraining;
+                                            var selectedQualityAlert = QualityAlertValue.HasValue
+                                                ? Model.Statuss.FirstOrDefault(s => s.StatusId == QualityAlertValue.Value)
+                                                : null;
+
+                                            bool QualityAlertLabel = (QualityAlertValue.HasValue && selectedQualityAlert != null);
+                                    }
+                                    @{
+    var secondStatusIdQuality = (Model.Statuss != null && Model.Statuss.Count > 1) ? Model.Statuss[1].StatusId : 0;
+                                    }
+
+
+                                    <div class="form-group row align-items-center">
+                                        <label class="col-sm-3 col-form-label">Quality Alerts</label>
+
+                                        <div class="col-sm-6">
+                                            @if (QualityAlertLabel && Model.QualityAlertTraining != secondStatusIdQuality)
+                                            {
+                                                <div class="form-control-plaintext">
+                                                    @selectedQualityAlert.StatusName
+                                                </div>
+                                                @Html.HiddenFor(model => model.QualityAlertTraining)
+                                            }
+                                            else
+                                            {
+                                                @Html.DropDownListFor(model => model.QualityAlertTraining,
+                                                new SelectList(Model.Statuss, "StatusId", "StatusName", Model.QualityAlertTraining),
+                                                "--Select Quality Alert Training--",
+                                                new { @class = "form-control select2bs4", @id = "TrainingDropdown" })
+
+                                                @Html.ValidationMessageFor(model => model.QualityAlertTraining, "", new { @class = "text-danger" })
+                                            }
+                                        </div>
+                                    </div>
+
+
+                                </div>
+
+                            </div>
+                            <div class="row">
+
+                               
+
+                                
+                            </div>
+
+                            
+
+                            <div class="row">
+
+                                @*<div class="col-sm-6">*@
+                                    @*<div class="form-group">
+                                        <label>Station</label>
+                                        @Html.DropDownListFor(model => model.Station, new SelectList(Model.Stations, "StationId", "StationName", 0), "--Select StationName--", new { @class = "form-control select2bs4", })
+                                        @Html.ValidationMessageFor(model => model.Station, "", new { @class = "text-danger" })
+
+                                    </div>*@
+
+                                    @*@{
+                                        int? StationValue = Model.Station;
+                                        var selectedStation = StationValue.HasValue
+                                            ? Model.Stations.FirstOrDefault(s => s.StationId == StationValue.Value)
+                                            : null;
+
+                                        bool showLabel7 = (StationValue.HasValue && selectedStation != null);
+                                    }
+
+                                    <div class="form-group">
+                                        <label>Station</label>
+
+                                        @if (showLabel7) // Show label if valid value exists
+                                        {
+                                            <div class="form-control-plaintext">
+                                                @selectedStation.StationName
+                                            </div>
+                                            @Html.HiddenFor(model => model.Station)
+                                        }
+                                        else // Show dropdown if no value or invalid value
+                                        {
+                                            @Html.DropDownListFor(model => model.Station,
+                                                                                      new SelectList(Model.Stations, "StationId", "StationName", Model.Station),
+                                                                     "--Select Station Name--",
+                                            new { @class = "form-control select2bs4", @id = "TrainingDropdown" })
+
+                                            @Html.ValidationMessageFor(model => model.Station, "", new { @class = "text-danger" })
+                                        }
+                                    </div>*@
+
+                                @*</div>*@
+
+                                
+
+                            </div>
+
+                            
+
+
+                            <div class="row">
+                                @*<div class="col-sm-6">*@
+                                    @*<div class="form-group">
+                                        <label>Image Upload</label>
+                                        <div class="custom-file">
+                                            <input type="file" id="fileupload" name="VideoUpload" class="custom-file-input" />
+                                            <label class="custom-file-label"></label>
+                                        </div>
+
+                                    </div>*@
+                                    @*<div class="form-group">
+                                        <label>Image Upload</label>
+
+                                        @if (!string.IsNullOrEmpty(ViewBag.UploadedFileName as string))
+                                        {
+                                            <div class="form-control">
+                                                <span>@System.IO.Path.GetFileName(ViewBag.UploadedFileName)</span>
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <div class="custom-file">
+                                                <input type="file" id="fileupload" name="VideoUpload" class="custom-file-input" />
+                                                <label class="custom-file-label" for="fileupload">Choose file</label>
+                                            </div>
+                                        }
+                                    </div>*@
+
+
+                                @*</div>*@
+
+
+
+
+                                @*<div class="col-sm-6">
+                                    
+                                    <br />
+                                    <div class="form-group clearfix">
+                                       
+                                        <div class="icheck-success d-inline">
+                                            
+                                            @Html.RadioButtonFor(m => m.IsActive, "false", new { @id = "radioSuccess3" })
+
+                                            <label for="radioSuccess3">
+                                                Not Active
+                                            </label>
+                                        </div>
+                                        <div class="icheck-success d-inline">
+                                           
+                                            @Html.RadioButtonFor(m => m.IsActive, "true", new { @id = "radioSuccess4", })
+                                            <label for="radioSuccess4">
+                                                IsActive
+                                            </label>
+                                        </div>
+
+                                    </div>
+                                </div>*@
+
+
+                                <div class="row mb-3">
+
+                                </div>
+                            </div>
+
+                            
+
+                            @*<div class="row">
+                                <div class="col-sm-6">
+                                    <div class="form-group row align-items-center ">
+                                        <label class="col-sm-3 col-form-label">Initial Exam</label>
+
+                                        <div class="col-sm-6">
+                                            @{
+                                                 var manualLines = new List<SelectListItem>
+                                                {
+                                                    new SelectListItem { Value = "Line1", Text = "Theoretical Exam" },
+                                                    new SelectListItem { Value = "Line2", Text = "Practical Exam" }
+                                                };
+                                                                                }
+                                                                                @Html.DropDownListFor(model => model.LineId,
+                                                manualLines,
+                                                "--Select Exam--",
+                                        new { @class = "form-control select2bs4", @id = "lineDropdown", @onchange = "navigateToPage()" })
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>*@
+                           @if (new[] { basicValue, sopValue, OnJobTrainingValue, SafetyValue, CustomerMILValue}.All(v => v.HasValue && v.Value != 2))
+                           {
+                               if (Model.Shopfloor == 0 || Model.FivesMarks == 0 || Model.ESDMarks == 0 || Model.SafetyMarks == 0 || Model.CustomerMILMarks == 0) 
+                               //if (Model.Shopfloor == 0 || Model.FivesMarks == 0 || Model.SafetyMarks == 0 || Model.CustomerMILMarks == 0 )  
+                            {
+                                <div class="form-group row justify-content-center" style="background-color: skyblue; padding: 10px; border-radius: 6px;">
+                                <label class="col-form-label text-center">
+                                    Initial Exam
+                                </label>
+                            </div>
+                                
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        <div class="form-group row align-items-center">
+                                            <label class="col-sm-3 col-form-label">Initial Exam</label>
+
+                                            <div class="col-sm-6">
+                                                @{
+                                var manualLines = new List<SelectListItem>
+                        {
+                            new SelectListItem { Value = "Line1",  Text = "Theoretical Exam" }
+                            //,new SelectListItem { Value = "Line2",  Text = "Practical Exam"  }
+                        };
+                                                }
+
+                                                @Html.DropDownListFor(
+                        model => model.LineId,
+                        manualLines,
+                        "--Select Exam--",
+                        new
+                        {
+                            @class = "form-control select2bs4",
+                            @id = "lineDropdown",
+                            @onchange = "navigateToPage()"
+                        })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+
+                            <div class="row mb-3">
+
+                            </div>
+
+                            <div class="form-group row justify-content-center" style="background-color: skyblue; padding: 10px; border-radius: 6px;">
+                                <label class="col-form-label text-center">
+                                    Initial Training Exam score
+                                </label>
+                            </div>
+
+                            
+                            <div class="row mb-3">
+                                
+                            </div>
+                            <div class="row">
+                                
+                                <div class="col-sm-4">
+
+
+                                    <div class="form-group row align-items-center">
+                                        <label class="col-sm-3 col-form-label">Shopfloor Rules & Regulations Marks</label>
+
+                                        <div class="col-sm-6">
+                                            @if (Model != null && Model.Shopfloor != 0)
+                                            {
+                                                <div class="form-control-plaintext">
+                                                    @Model.Shopfloor
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                @Html.TextBoxFor(model => model.Shopfloor, new { @class = "form-control", @required = "true", placeholder = "0" })
+                                            }
+                                            @Html.ValidationMessageFor(model => model.Shopfloor, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="col-sm-4">
+                                    <div class="form-group row align-items-center">
+                                        <label class="col-sm-3 col-form-label">5S Marks</label>
+
+                                        <div class="col-sm-6">
+                                            @if (Model != null && Model.FivesMarks != 0)
+                                            {
+                                                <div class="form-control-plaintext">
+                                                    @Model.FivesMarks
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                @Html.TextBoxFor(model => model.FivesMarks, new { @class = "form-control", @required = "true", placeholder = "0" })
+                                            }
+                                            @Html.ValidationMessageFor(model => model.FivesMarks, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="col-sm-4">
+                                    <div class="form-group row align-items-center">
+                                        <label class="col-sm-3 col-form-label">ESD Marks</label>
+
+                                        <div class="col-sm-6">
+                                            @if (Model != null && Model.ESDMarks != 0)
+                                            {
+                                                <div class="form-control-plaintext">
+                                                    @Model.ESDMarks
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                @Html.TextBoxFor(model => model.ESDMarks, new { @class = "form-control", @required = "true", placeholder = "0" })
+                                            }
+                                            @Html.ValidationMessageFor(model => model.ESDMarks, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+
+                                </div>
+                               
+                            </div>
+
+                            <div class="row">
+
+                                <div class="col-sm-4">
+                                <div class="form-group row align-items-center">
+                                    <label class="col-sm-3 col-form-label">Safety Training Marks</label>
+
+                                    <div class="col-sm-6">
+                                        @if (Model != null && Model.SafetyMarks != 0)
+                                        {
+                                            <div class="form-control-plaintext">
+                                                @Model.SafetyMarks
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            @Html.TextBoxFor(model => model.SafetyMarks, new { @class = "form-control", @required = "true", placeholder = "0" })
+                                        }
+                                        @Html.ValidationMessageFor(model => model.SafetyMarks, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+
+                               </div>
+
+                                <div class="col-sm-4">
+                                    <div class="form-group row align-items-center">
+                                        <label class="col-sm-3 col-form-label">Customer MIL Marks</label>
+
+                                        <div class="col-sm-6">
+                                            @if (Model != null && Model.CustomerMILMarks != 0)
+                                            {
+                                                <div class="form-control-plaintext">
+                                                    @Model.CustomerMILMarks
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                @Html.TextBoxFor(model => model.CustomerMILMarks, new { @class = "form-control", @required = "true", placeholder = "0" })
+                                            }
+                                            @Html.ValidationMessageFor(model => model.CustomerMILMarks, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="col-sm-4" style="display: none;">
+                                    <div class="form-group row align-items-center">
+                                        <label class="col-sm-3 col-form-label">Quality Alerts Marks</label>
+
+                                        <div class="col-sm-6">
+                                            @if (Model != null && Model.QualityAlert != 0)
+                                            {
+                                                <div class="form-control-plaintext">
+                                                    @Model.QualityAlert
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                @Html.TextBoxFor(model => model.QualityAlert, new { @class = "form-control", @required = "true", placeholder = "0" })
+                                            }
+                                            @Html.ValidationMessageFor(model => model.QualityAlert, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+
+                                </div>
+                                 
+                            </div>
+                           }
+
+                            
+                            @{
+                           int totalMarks = (@Model.Shopfloor + @Model.FivesMarks + @Model.CustomerMILMarks + @Model.SafetyMarks + @Model.ESDMarks + @Model.QualityAlert);
+                           int avg = Convert.ToInt32(totalMarks / 3.0);
+                           string resultTextTP = totalMarks >= 20 ? "Pass" : "Fail";
+                           string resultColor = totalMarks >= 20 ? "text-success" : "text-danger"; // Bootstrap color classes
+                            }
+                            <div class="row">
+                                @if (@Model.Shopfloor + @Model.FivesMarks+@Model.CustomerMILMarks+@Model.SafetyMarks+@Model.ESDMarks + @Model.QualityAlert > 10)
+                                {
+
+                                    <div class="col-sm-4">
+                                        <div class="form-group row align-items-center">
+                                            <label class="col-sm-3 col-form-label">Total Marks</label>
+
+                                            <div class="col-sm-4">
+                                                <div class="form-control-plaintext">
+                                                    @(@Model.Shopfloor + @Model.FivesMarks + @Model.CustomerMILMarks + @Model.SafetyMarks + @Model.ESDMarks + @Model.QualityAlert)
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+
+                                    </div>
+                                    
+                                    <div class="col-sm-4">
+                                        <div class="form-group row align-items-center">
+                                            <label class="col-sm-3 col-form-label">Percentage</label>
+
+                                            <div class="col-sm-6">
+                                                <span class="form-control-plaintext fw-bold ">@avg %</span>
+                                            </div>
+                                        </div>
+
+                                   </div>
+
+                                    <div class="col-sm-4">
+                                        <div class="form-group row align-items-center">
+                                            <label class="col-sm-3 col-form-label">Result</label>
+
+                                            <div class="col-sm-4">
+                                                
+                                                <span class="form-control-plaintext fw-bold @resultColor">@resultTextTP</span>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    
+                                    
+                                    
+                                    
+
+                                    
+
+                                }
+
+                                
+                            </div>
+                            
+@if ((Model.Shopfloor + Model.FivesMarks+Model.CustomerMILMarks+Model.SafetyMarks) >= 1)
+{
+    <div class="form-group row justify-content-center" style="background-color: skyblue; padding: 10px; border-radius: 6px;">
+                                <label class="col-form-label text-center">
+                                    Work stage mapping
+                                </label>
+                            </div>
+
+    @*<label style="font-size: 18px; font-weight: bold; display: block; margin-bottom: 10px;">Work stage mapping</label>*@
+    <div class="row mb-3">
+    <!-- row content -->
+</div>
+                            <div class="row">
+
+                                <div class="col-sm-4">
+
+
+                                    @{
+                                        int? ZoneValue = Model.ZoneId;
+                                        var selectedZone = ZoneValue.HasValue
+                                            ? Model.Zones.FirstOrDefault(s => s.ZoneId == ZoneValue.Value)
+                                            : null;
+
+                                        bool showLabelZone = (ZoneValue.HasValue && selectedZone != null);
+                                    }
+
+                                    <div class="form-group row align-items-center">
+                                        <label class="col-sm-3 col-form-label">Zone</label>
+
+                                        <div class="col-sm-6">
+                                            @if (showLabelZone) // Show label if valid value exists
+                                            {
+                                                <div class="form-control-plaintext">
+                                                    @selectedZone.ZoneName
+                                                </div>
+                                                @Html.HiddenFor(model => model.ZoneId)
+                                            }
+                                            else // Show dropdown if no value or invalid value
+                                            {
+                                                @Html.DropDownListFor(model => model.ZoneId,
+                                                new SelectList(Model.Zones, "ZoneId", "ZoneName", Model.ZoneId),
+                                                "--Select Zone Name--",
+                                                new { @class = "form-control select2bs4", @id = "TrainingDropdown" })
+
+                                                @Html.ValidationMessageFor(model => model.ZoneId, "", new { @class = "text-danger" })
+                                            }
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="col-sm-4">
+
+
+                                    @{
+                                        int? ModuleValue = Model.ModuleId;
+                                        var selectedModule = ModuleValue.HasValue
+                                            ? Model.Modules.FirstOrDefault(s => s.ModuleId == ModuleValue.Value)
+                                            : null;
+
+                                        bool showLabelModule = (ModuleValue.HasValue && selectedModule != null);
+                                    }
+
+                                    <div class="form-group row align-items-center">
+                                        <label class="col-sm-3 col-form-label">Module</label>
+
+                                        <div class="col-sm-6">
+                                            @if (showLabelModule) // Show label if valid value exists
+                                            {
+                                                <div class="form-control-plaintext">
+                                                    @selectedModule.ModuleName
+                                                </div>
+                                                @Html.HiddenFor(model => model.ModuleId)
+                                            }
+                                            else // Show dropdown if no value or invalid value
+                                            {
+                                                @Html.DropDownListFor(model => model.ModuleId,
+                                                new SelectList(Model.Modules, "ModuleId", "ModuleName", Model.ModuleId),
+                                                "--Select Module Name--",
+                                                new { @class = "form-control select2bs4" })
+                                                <!-- Optional onchange if needed -->
+                                                <!-- , onchange = "ddlGetStageByModuleForReport();" -->
+
+                                                @Html.ValidationMessageFor(model => model.ModuleId, "", new { @class = "text-danger" })
+                                            }
+                                        </div>
+                                    </div>
+
+                                </div>
+
+
+
+                                <div class="col-sm-4">
+
+                                    @{
+                                        int? StageValue = Model.StageId;
+                                        var selectedStage = StageValue.HasValue
+                                            ? Model.Stages.FirstOrDefault(s => s.StageId == StageValue.Value)
+                                            : null;
+
+                                        bool showLabelStage = (StageValue.HasValue && selectedStage != null);
+                                    }
+                                    <div class="form-group row align-items-center">
+                                        <label class="col-sm-3 col-form-label">Stage</label>
+
+                                        <div class="col-sm-6">
+                                            @if (showLabelStage) // Show label if valid value exists
+                                            {
+                                                <div class="form-control-plaintext">
+                                                    @selectedStage.StageName
+                                                </div>
+                                                @Html.HiddenFor(model => model.StageId)
+                                            }
+                                            else // Show dropdown if no value or invalid value
+                                            {
+                                                @Html.DropDownListFor(model => model.StageId,
+                                                new SelectList(Model.Stages, "StageId", "StageName", Model.StageId),
+                                                "--Select Stage Name--",
+                                                new { @class = "form-control select2bs4" })
+
+                                                @Html.ValidationMessageFor(model => model.StageId, "", new { @class = "text-danger" })
+                                            }
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+    <div class="row mb-3">
+    <!-- row content -->
+</div>
+                            
+                            <div class="row">
+
+                                
+
+                                <div class="col-sm-6">
+
+
+                                    @{
+                                        int? StationValue = Model.Station;
+                                        var selectedStations = StationValue.HasValue
+                                            ? Model.Stations.FirstOrDefault(s => s.StationId == StationValue.Value)
+                                            : null;
+
+                                        bool showLabelStation = (StationValue.HasValue && selectedStations != null);
+                                    }
+
+                                    <div class="form-group row align-items-center">
+                                        <label class="col-sm-3 col-form-label">Station</label>
+
+                                        <div class="col-sm-6">
+                                            @if (showLabelStation) // Show label if valid value exists
+                                            {
+                                                <div class="form-control-plaintext">
+                                                    @selectedStations.StationName
+                                                </div>
+                                                @Html.HiddenFor(model => model.Station)
+                                            }
+                                            else // Show dropdown if no value or invalid value
+                                            {
+                                                @Html.DropDownListFor(model => model.Station,
+                                                new SelectList(Model.Stations, "StationId", "StationName", Model.Station),
+                                                "--Select Station Name--",
+                                                new { @class = "form-control select2bs4", @id = "TrainingDropdown" })
+
+                                                @Html.ValidationMessageFor(model => model.Station, "", new { @class = "text-danger" })
+                                            }
+                                        </div>
+                                    </div>
+
+                                </div>
+                                
+
+                            </div>
+                            <div class="row mb-3">
+                            <!-- row content -->
+                        </div>
+    
+                        <div class="form-group row justify-content-center" style="background-color: skyblue; padding: 10px; border-radius: 6px;">
+                                <label class="col-form-label text-center">
+                                    On Job Training
+                                </label>
+                            </div>
+
+                         @*<label style="font-size: 18px; font-weight: bold; display: block; margin-bottom: 10px;">On Job Training</label>*@
+    
+                         <div class="row mb-3">
+                            <!-- row content -->
+                        </div>
+    
+                  <div class="row">
+                      
+
+
+                      <div class="col-sm-4">
+
+                                @{
+                                    int? SopTheoryValue = Model.SopTheory;
+                                    var selectedSopTheory = SopTheoryValue.HasValue
+                                    ? Model.Statuss.FirstOrDefault(s => s.StatusId == SopTheoryValue.Value)
+                                    : null;bool showSopTheoryLabel = (SopTheoryValue.HasValue && selectedSopTheory != null);
+                                }
+                                  @{
+                                   var secondStatusIdSopTheory = (Model.Statuss != null && Model.Statuss.Count > 1) ? Model.Statuss[1].StatusId : 0;
+                                    }
+
+                          <div class="form-group row align-items-center">
+                              <label class="col-sm-3 col-form-label">SOP Theory Training Status</label>
+
+                              <div class="col-sm-6">
+                                  @if (showSopTheoryLabel && Model.SopTheory != secondStatusIdSopTheory) // Show label if valid value exists
+                                  {
+                                      <div class="form-control-plaintext">
+                                          @selectedSopTheory.StatusName
+                                      </div>
+                                      @Html.HiddenFor(model => model.SopTheory)
+                                  }
+                                  else // Show dropdown if no value or invalid value
+                                  {
+                                      @Html.DropDownListFor(model => model.SopTheory,
+                                    new SelectList(Model.Statuss, "StatusId", "StatusName", Model.SopTheory),
+                                    "--Select SOP Theory Training--",
+                                    new { @class = "form-control select2bs4", @id = "TrainingDropdown" })
+
+                                      @Html.ValidationMessageFor(model => model.SopTheory, "", new { @class = "text-danger" })
+                                  }
+                              </div>
+                          </div>
+
+
+                     </div>
+
+                      <div class="col-sm-4">
+                          <div class="form-group row align-items-center">
+                              <label class="col-sm-3 col-form-label">On-Job Training</label>
+
+                              <div class="col-sm-6">
+                                  @Html.DropDownListFor(model => model.DayId,
+                                    new SelectList(Model.Dayss, "DayId", "Days", Model.DayId),
+                                    "--Select On-Job Training--",
+                                    new { @class = "form-control select2bs4" })
+
+                                  @Html.ValidationMessageFor(model => model.DayId, "", new { @class = "text-danger" })
+                              </div>
+                          </div>
+
+
+                      </div>
+
+                      <div class="col-sm-4">
+
+                          @{
+                            int? OnJobValue = Model.OnJobTraining;
+                            var selectedSOnJob = OnJobValue.HasValue
+                            ? Model.Statuss.FirstOrDefault(s => s.StatusId == OnJobValue.Value)
+                            : null; bool showOnJobLabel = (OnJobValue.HasValue && selectedSOnJob != null);
+                          }
+                          @*@{
+                            var secondStatusIdOnJob = (Model.Statuss != null && Model.Statuss.Count > 1) ? Model.Statuss[1].StatusId : 0;
+                          }*@
+
+
+                          <div class="form-group row align-items-center">
+                              <label class="col-sm-3 col-form-label">On-Job Training Status</label>
+
+                              <div class="col-sm-6">
+                                  @Html.DropDownListFor(model => model.OnJobTraining,
+                                    new SelectList(Model.Statuss, "StatusId", "StatusName", Model.OnJobTraining),
+                                    "--Select On-Job Training status--",
+                                    new { @class = "form-control select2bs4" })
+
+                                  @Html.ValidationMessageFor(model => model.OnJobTraining, "", new { @class = "text-danger" })
+                              </div>
+                          </div>
+
+
+                      </div>
+
+                </div>
+    if (new[] { SopTheoryValue, OnJobValue }.All(v => v.HasValue && v.Value == 1)) 
+    { 
+         <div class="row mb-3">
+                            <!-- row content -->
+                        </div>
+                <div class="row">
+                    @if (Model != null &&
+    (Model.PEBagAssembly == 0 ||
+     Model.PEBagAssemblyMIL == 0 ||
+     Model.PEBagAssemblyQuality == 0))
+                  {
+                        <div class="col-sm-4">
+                        <div class="form-group row align-items-center">
+                            <label class="col-sm-3 col-form-label">SOP Theory Exam</label>
+
+                            <div class="col-sm-6">
+                                @{
+                            var manualLinesL = new List<SelectListItem>
+                                    {
+                                        new SelectListItem { Value = "Line1", Text = "Theoretical Exam" }
+                                        //,new SelectListItem { Value = "Line2", Text = "Practical Exam" }
+                                    };
+                                }
+
+                                @Html.Hidden("IdNo", Model.IdNo)
+
+                                @Html.DropDownListFor(model => model.LineId,
+                            manualLinesL,
+                            "--Select Exam--",
+                            new { @class = "form-control select2bs4", @id = "lineDropdown2", @onchange = "navigateToPage2()" })
+                            </div>
+                        </div>
+                    </div>
+                        
+                    }
+
+                    
+
+                       
+
+                    <div class="col-sm-4 d-none">
+
+                        <div class="form-group row align-items-center">
+                            <label class="col-sm-3 col-form-label">SOP Theory Exam Marks</label>
+
+                            <div class="col-sm-4">
+                                @if (Model != null && Model.SOPExamMarks != 0)
+                                {
+                                    <p class="form-control-plaintext">@Model.SOPExamMarks</p>
+                                    @Html.HiddenFor(model => model.SOPExamMarks)
+                                }
+                                else
+                                {
+                                    @Html.TextBoxFor(model => model.SOPExamMarks, new { @class = "form-control", @required = "true", placeholder = "0" })
+                                }
+                                @Html.ValidationMessageFor(model => model.SOPExamMarks, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                    </div>
+
+                    
+                   
+
+
+                    @*<div class="col-sm-4">
+
+                        <div class="form-group row align-items-center">
+                            <label class="col-sm-3 col-form-label">SOP Theory Exam Result</label>
+
+                            <div class="col-sm-6">
+                                @if (Model != null && Model.SopTheoryResult != "0")
+                        {
+                                <p class="form-control-plaintext text-success">@Model.SopTheoryResult</p>
+                                    @Html.HiddenFor(model => model.SopTheoryResult)
+                                }
+                                else
+                                {
+                                    @Html.TextBoxFor(model => model.SopTheoryResult, new { @class = "form-control", @required = "true", placeholder = "0" })
+                                }
+                                @Html.ValidationMessageFor(model => model.SopTheoryResult, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                    </div>*@
+                </div>
+
+    <div class="row">
+        <div class="col-sm-4">
+
+            <div class="form-group row align-items-center">
+                <label class="col-sm-3 col-form-label">PE bag assembly Marks</label>
+
+                <div class="col-sm-4">
+                    @if (Model != null && Model.PEBagAssembly != 0)
+                    {
+                        <p class="form-control-plaintext">@Model.PEBagAssembly</p>
+                        @Html.HiddenFor(model => model.PEBagAssembly)
+                    }
+                    else
+                    {
+                        @Html.TextBoxFor(model => model.PEBagAssembly, new { @class = "form-control", @required = "true", placeholder = "0" })
+                    }
+                    @Html.ValidationMessageFor(model => model.PEBagAssembly, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+        </div>
+
+        <div class="col-sm-4">
+
+            <div class="form-group row align-items-center">
+                <label class="col-sm-3 col-form-label">PE bag assembly MIL Marks</label>
+
+                <div class="col-sm-4">
+                    @if (Model != null && Model.PEBagAssemblyMIL != 0)
+                    {
+                        <p class="form-control-plaintext">@Model.PEBagAssemblyMIL</p>
+                        @Html.HiddenFor(model => model.PEBagAssemblyMIL)
+                    }
+                    else
+                    {
+                        @Html.TextBoxFor(model => model.PEBagAssemblyMIL, new { @class = "form-control", @required = "true", placeholder = "0" })
+                    }
+                    @Html.ValidationMessageFor(model => model.PEBagAssemblyMIL, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+        </div>
+
+        <div class="col-sm-4">
+
+            <div class="form-group row align-items-center">
+                <label class="col-sm-3 col-form-label">PE bag assembly Quality Alerts Marks</label>
+
+                <div class="col-sm-4">
+                    @if (Model != null && Model.PEBagAssemblyQuality != 0)
+                    {
+                        <p class="form-control-plaintext">@Model.PEBagAssemblyQuality</p>
+                        @Html.HiddenFor(model => model.PEBagAssemblyQuality)
+                    }
+                    else
+                    {
+                        @Html.TextBoxFor(model => model.PEBagAssemblyQuality, new { @class = "form-control", @required = "true", placeholder = "0" })
+                    }
+                    @Html.ValidationMessageFor(model => model.PEBagAssemblyQuality, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+        </div>
+    </div>
+    
+    <div class="row">
+
+        <div class="col-sm-4">
+            <div class="form-group row align-items-center">
+                <label class="col-sm-3 col-form-label">SOP theorey Exam Over all marks</label>
+
+                <div class="col-sm-4">
+                    @{
+                    int totalMarks2 = (@Model.PEBagAssembly + @Model.PEBagAssemblyMIL + @Model.PEBagAssemblyQuality);
+                    
+                    }
+                    <span class="form-control-plaintext fw-bold ">@totalMarks2</span>
+                </div>
+            </div>
+
+        </div>
+        @{
+                    int totalMarks3 = (@Model.SOPExamMarks + @Model.PEBagAssembly + @Model.PEBagAssemblyMIL + @Model.PEBagAssemblyQuality);
+                    int average = totalMarks3 / 4;
+                    string resultTextTP5 = totalMarks3 >= 20 ? "Pass" : "Fail";
+                    string resultColorTP2 = totalMarks3 >= 20 ? "text-success" : "text-danger"; // Bootstrap color classes
+        }
+@if ( @Model.PEBagAssembly + @Model.PEBagAssemblyMIL + @Model.PEBagAssemblyQuality > 10)
+            {
+    <div class="col-sm-4">
+            
+                    <div class="form-group row align-items-center">
+                    <label class="col-sm-3 col-form-label">Percentage</label>
+
+                    <div class="col-sm-4">
+                        @*@{
+                        int totalMarks3 = (@Model.SOPExamMarks + @Model.PEBagAssembly + @Model.PEBagAssemblyMIL + @Model.PEBagAssemblyQuality);
+                        int average = totalMarks3 / 4;
+                        string resultText = totalMarks3 >= 20 ? "Qualified" : "Not Qualified";
+                        string resultColor = totalMarks3 >= 20 ? "text-success" : "text-danger"; // Bootstrap color classes
+                        }*@
+                        <span class="form-control-plaintext fw-bold ">@average %</span>
+                    </div>
+                </div>
+            
+
+            </div>
+        <div class="col-sm-4">
+            
+                <div class="form-group row align-items-center">
+                <label class="col-sm-3 col-form-label">SOP theorey Exam result</label>
+
+                <div class="col-sm-4">
+                    
+                    <span class="form-control-plaintext fw-bold @resultColor">@resultTextTP5</span>
+                </div>
+            </div>
+            
+
+        </div>
+    
+        
+            }
+    </div>
+    
+    <div>
+
+    </div>
+
+
+
+
+
+    <div class="row mb-3" style="display: none;">
+
+    </div>
+
+    @*<div class="row mb-3">
+    
+</div>*@
+                          @*<div class="form-group row justify-content-center" style="background-color: skyblue; padding: 10px; border-radius: 6px;">
+                            <label class="col-form-label text-center">
+                                Assessment 
+                            </label>
+                        </div>*@
+    @*<div class="row mb-3">
+   
+</div>*@
+    <div class="row" style="display: none;">
+        <div class="col-sm-6">
+            <div class="form-group row align-items-center">
+
+
+                <label class="col-sm-3 col-form-label">Assessment Exam</label>
+
+                <div class="col-sm-6">
+                    <select class="form-control select2bs4" id="lineDropdown" onchange="navigateToPageNew()">
+                        <option value="">--Select Exam--</option>
+                        <option value="Line1">Practical Exam</option>
+                        @*<option value="Line2">Practical Exam</option>*@
+                    </select>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+    <div class="row mb-3" style="display: none;">
+        <!-- row content -->
+    </div>
+    <div class="row" style="display: none;">
+
+        <div class="col-sm-4">
+
+            <div class="form-group row align-items-center">
+                <label class="col-sm-3 col-form-label">SOP Assessment - Marks</label>
+                <div class="col-sm-6">
+                    @if (Model != null && Model.SOPAssessmentMarks != 0)
+                    {
+                        <p class="form-control-plaintext">@Model.SOPAssessmentMarks</p>
+                        @Html.HiddenFor(model => model.SOPAssessmentMarks)
+                    }
+                    else
+                    {
+                        @Html.TextBoxFor(model => model.SOPAssessmentMarks, new { @class = "form-control", @required = "true", placeholder = "0" })
+                    }
+                    @Html.ValidationMessageFor(model => model.SOPAssessmentMarks, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="col-sm-4">
+
+            <div class="form-group row align-items-center">
+                <label class="col-sm-4 col-form-label">Work Quality Assessment - Marks</label>
+                <div class="col-sm-6">
+                    @if (Model != null && Model.WorkAssessmentMarks != 0)
+                    {
+                        <p class="form-control-plaintext">@Model.WorkAssessmentMarks</p>
+                        @Html.HiddenFor(model => model.WorkAssessmentMarks)
+                    }
+                    else
+                    {
+                        @Html.TextBoxFor(model => model.WorkAssessmentMarks, new { @class = "form-control", @required = "true", placeholder = "0" })
+                    }
+                    @Html.ValidationMessageFor(model => model.WorkAssessmentMarks, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+        </div>
+
+        <div class="col-sm-4">
+
+            <div class="form-group row align-items-center">
+                <label class="col-sm-4 col-form-label">Cycle Time Assessment - Marks</label>
+                <div class="col-sm-6">
+                    @if (Model != null && Model.CycleAssessment != 0)
+                    {
+                        <p class="form-control-plaintext">@Model.CycleAssessment</p>
+                        @Html.HiddenFor(model => model.CycleAssessment)
+                    }
+                    else
+                    {
+                        @Html.TextBoxFor(model => model.CycleAssessment, new { @class = "form-control", @required = "true", placeholder = "0" })
+                    }
+                    @Html.ValidationMessageFor(model => model.CycleAssessment, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="row" style="display: none;">
+
+
+        @*<div class="col-sm-4">
+
+                <div class="form-group row align-items-center">
+                    <label class="col-sm-4 col-form-label">Common Assessment result</label>
+                    <div class="col-sm-6">
+                        @if (Model != null && Model.CommonAssessmentMarks != 0)
+                        {
+                            <p class="form-control-plaintext">@Model.CommonAssessmentMarks</p>
+                            @Html.HiddenFor(model => model.CommonAssessmentMarks)
+                        }
+                        else
+                        {
+                            @Html.TextBoxFor(model => model.CommonAssessmentMarks, new { @class = "form-control", @required = "true", placeholder = "0" })
+                        }
+                        @Html.ValidationMessageFor(model => model.CommonAssessmentMarks, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+            </div>*@
+
+
+        <div class="col-sm-4">
+
+            <div class="form-group row align-items-center">
+                <label class="col-sm-4 col-form-label">Total Marks</label>
+                <div class="col-sm-6">
+                    <p class="form-control-plaintext">
+                        @(Model.WorkAssessmentMarks + Model.SOPAssessmentMarks + Model.CycleAssessment + Model.CommonAssessmentMarks)
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        @{
+                    var totalMarksTP3 = Model.WorkAssessmentMarks + Model.SOPAssessmentMarks + Model.CycleAssessment;
+                    string rating;
+
+                    if (totalMarksTP3 >= 95)
+                    {
+                        rating = "*****";
+                    }
+                    else if (totalMarksTP3 >= 90)
+                    {
+                        rating = "****";
+                    }
+                    else if (totalMarksTP3 >= 85)
+                    {
+                        rating = "***";
+                    }
+                    else if (totalMarksTP3 >= 75)
+                    {
+                        rating = "**";
+                    }
+                    else
+                    {
+                        rating = "*";
+                    }
+        }
+
+
+
+        @{
+                    var totalMark = Model.WorkAssessmentMarks + Model.SOPAssessmentMarks + Model.CycleAssessment;
+                    var average2 = totalMark / 3;
+
+                    string result21 = totalMarks >= 20 ? "Qualified" : "Not Qualified";
+                    string resultColor21 = totalMarks >= 20 ? "text-success" : "text-danger";
+
+
+                    result21 = totalMarks >= 20 ? "Qualified" : "Not Qualified";
+        }
+
+        @if ((Model.WorkAssessmentMarks + Model.SOPAssessmentMarks + Model.CycleAssessment) >= 1)
+        {
+            <div class="col-sm-4">
+                @*@{
+                    var totalMark = Model.WorkAssessmentMarks + Model.SOPAssessmentMarks + Model.CycleAssessment;
+                    var average2 = totalMark / 3;
+
+                    string result21 = totalMarks >= 20 ? "Pass" : "Fail";
+                    string resultColor21 = totalMarks >= 20 ? "text-success" : "text-danger";
+
+
+                    result21 = totalMarks < 60 ? "Fail" : "Pass";
+                        }*@
+                <div class="form-group row align-items-center">
+                    <label class="col-sm-4 col-form-label">Percentage</label>
+                    <div class="col-sm-4">
+
+                        <span class="form-control-plaintext fw-bold">@average2 %</span>
+                        @Html.Hidden("Result", result21)
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="col-sm-4">
+
+                <div class="form-group row align-items-center">
+                    <label class="col-sm-4 col-form-label">Result</label>
+                    <div class="col-sm-4">
+
+                        <span class="form-control-plaintext fw-bold @resultColor21">@result21</span>
+                        @Html.Hidden("Result", result21)
+                    </div>
+                </div>
+
+            </div>
+
+        }
+
+    </div>
+
+    <div class="row">
+
+
+    </div>
+    <div class="row mb-3">
+    <!-- row content -->
+</div>
+    <div class="row mb-3">
+    <!-- row content -->
+</div>
+         <div class="row">
+                
+
+            </div>      
+              
+    <div class="row">
+        @{
+        var totalMarksU = Model.ARRSOPProcessMarks + Model.ARRWorkQualityMarks + Model.ARRCycleTimeMarks;
+    int avggg = Convert.ToInt32(totalMarksU) / 3;
+    var resultTextU = totalMarksU >= 20 ? "Qualified" : "Not Qualified";
+    var resultColorU = totalMarksU >= 20 ? "text-success" : "text-danger";
+}
+
+@if (Model.Station == 2)
+{
+    <div class="container" style="display: none;">
+
+        <!-- Assessment Header -->
+        <div class="row mb-4">
+            <div class="col text-center">
+                <div class="bg-info text-white fw-bold py-2 rounded">
+                    <label class="col-sm-4 col-form-label text-white fw-bold text-end">ARR Exam</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Exam Dropdown -->
+        <div class="row mb-4">
+            <div class="col-md-6 offset-md-3">
+                <div class="form-group row align-items-center bg-info p-3 rounded">
+                    <label class="col-sm-4 col-form-label text-white fw-bold text-end">ARR Exam</label>
+                    <div class="col-sm-8">
+                        <select class="form-control select2bs4" id="lineDropdown" onchange="navigateToPageNew2()">
+                            <option value="">--Select Exam--</option>
+                            <option value="Line1">Practical Exam</option>
+                            @*<option value="Line2">Practical Exam</option>*@
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Assessment Inputs -->
+        @*<div class="row mb-4">
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">SOP Assessment - Marks</label>
+                    @if (Model.ARRSOPProcessMarks != 0)
+                    {
+                        <p class="form-control-plaintext">@Model.ARRSOPProcessMarks</p>
+                        @Html.HiddenFor(model => model.ARRSOPProcessMarks)
+                    }
+                    else
+                    {
+                        @Html.TextBoxFor(model => model.ARRSOPProcessMarks, new { @class = "form-control", @required = "true", placeholder = "0" })
+                    }
+                    @Html.ValidationMessageFor(model => model.ARRSOPProcessMarks, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Work Quality Assessment - Marks</label>
+                    @if (Model.ARRWorkQualityMarks != 0)
+                    {
+                        <p class="form-control-plaintext">@Model.ARRWorkQualityMarks</p>
+                        @Html.HiddenFor(model => model.ARRWorkQualityMarks)
+                    }
+                    else
+                    {
+                        @Html.TextBoxFor(model => model.ARRWorkQualityMarks, new { @class = "form-control", @required = "true", placeholder = "0" })
+                    }
+                    @Html.ValidationMessageFor(model => model.ARRWorkQualityMarks, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Cycle Time Assessment - Marks</label>
+                    @if (Model.ARRCycleTimeMarks != 0)
+                    {
+                        <p class="form-control-plaintext">@Model.ARRCycleTimeMarks</p>
+                        @Html.HiddenFor(model => model.ARRCycleTimeMarks)
+                    }
+                    else
+                    {
+                        @Html.TextBoxFor(model => model.ARRCycleTimeMarks, new { @class = "form-control", @required = "true", placeholder = "0" })
+                    }
+                    @Html.ValidationMessageFor(model => model.ARRCycleTimeMarks, "", new { @class = "text-danger" })
+                </div>
+            </div>*@
+
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <div class="form-group">
+                    <label class="form-label fw-bold">SOP Assessment - Marks</label>
+                    @if (Model.ARRSOPProcessMarks != 0)
+                    {
+                        <p class="form-control-plaintext mb-2">@Model.ARRSOPProcessMarks</p>
+                        @Html.HiddenFor(model => model.ARRSOPProcessMarks)
+                    }
+                    else
+                    {
+                        @Html.TextBoxFor(model => model.ARRSOPProcessMarks, new { @class = "form-control", @required = "true", placeholder = "0" })
+                    }
+                    @Html.ValidationMessageFor(model => model.ARRSOPProcessMarks, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="form-group">
+                    <label class="form-label fw-bold">Work Quality Assessment - Marks</label>
+                    @if (Model.ARRWorkQualityMarks != 0)
+                    {
+                        <p class="form-control-plaintext  mb-2">@Model.ARRWorkQualityMarks</p>
+                        @Html.HiddenFor(model => model.ARRWorkQualityMarks)
+                    }
+                    else
+                    {
+                        @Html.TextBoxFor(model => model.ARRWorkQualityMarks, new { @class = "form-control", @required = "true", placeholder = "0" })
+                    }
+                    @Html.ValidationMessageFor(model => model.ARRWorkQualityMarks, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="form-group">
+                    <label class="form-label fw-bold">Cycle Time Assessment - Marks</label>
+                    @if (Model.ARRCycleTimeMarks != 0)
+                    {
+                        <p class="form-control-plaintext ">@Model.ARRCycleTimeMarks</p>
+                        @Html.HiddenFor(model => model.ARRCycleTimeMarks)
+                    }
+                    else
+                    {
+                        @Html.TextBoxFor(model => model.ARRCycleTimeMarks, new { @class = "form-control", @required = "true", placeholder = "0" })
+                    }
+                    @Html.ValidationMessageFor(model => model.ARRCycleTimeMarks, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Total and Result -->
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <label class="form-label fw-bold">Total Marks</label>
+                <input type="text" class="form-control" readonly value="@totalMarksU" />
+            </div>
+            @if (totalMarksU > 0)
+            {
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Percentage</label>
+                    <p class="form-control-plaintext fw-bold @resultColorU">@avggg %</p>
+                    @*@Html.Hidden("resultTextU", resultTextU)*@
+                </div>
+            }
+
+            @if (totalMarksU > 0)
+            {
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Result</label>
+                    <p class="form-control-plaintext fw-bold @resultColorU">@resultTextU</p>
+                    @Html.Hidden("resultTextU", resultTextU)
+                </div>
+            }
+
+
+        </div>
+
+    </div>
+}
+
+
+
+    </div>
+
+    <div class="row">
+        @*@if ((Model.Shopfloor + Model.FivesMarks + Model.SOPExamMarks + Model.PEBagAssembly + Model.PEBagAssemblyMIL + Model.PEBagAssemblyQuality + Model.ARRSOPProcessMarks + Model.ARRWorkQualityMarks + Model.ARRCycleTimeMarks) >= 1)
+        {
+            <div class="col-sm-6">
+                @{
+            var totalMark = Model.Shopfloor + Model.FivesMarks + Model.SOPExamMarks + Model.PEBagAssembly + Model.PEBagAssemblyMIL + Model.PEBagAssemblyQuality + Model.WorkAssessmentMarks + Model.SOPAssessmentMarks + Model.CycleAssessment + Model.ARRSOPProcessMarks + Model.ARRWorkQualityMarks + Model.ARRCycleTimeMarks;
+
+
+            string result = totalMarks >= 20 ? "Pass" : "Fail";
+            string resultColor2 = totalMarks >= 20 ? "text-success" : "text-danger";
+
+
+            result = totalMarks < 60 ? "Fail" : "Pass";
+                }
+                <div class="form-group row align-items-center">
+                    <label class="col-sm-4 col-form-label">Result</label>
+                    <div class="col-sm-4">
+
+                        <span class="form-control-plaintext fw-bold @resultColor2">@result</span>
+                        @Html.Hidden("Result", result)
+                    </div>
+                </div>
+
+            </div>
+        }*@
+       
+        @*@if ((Model.Shopfloor + Model.FivesMarks + Model.SOPExamMarks + Model.PEBagAssembly +
+      Model.PEBagAssemblyMIL + Model.PEBagAssemblyQuality + Model.ARRSOPProcessMarks +
+      Model.ARRWorkQualityMarks + Model.ARRCycleTimeMarks) >= 1)
+{
+    
+}*@
+        
+
+    </div>
+    <div class="row mb-3">
+    <!-- row content -->
+</div>
+     <div class="form-group row justify-content-center" style="background-color: skyblue; padding: 10px; border-radius: 6px;">
+                                <label class="col-form-label text-center">
+                                    Over All Exam Score Summary
+                                </label>
+     </div>
+
+    <div class="row mb-3">
+    <!-- row content -->
+</div>    
+    <div class="row">
+        <div class="col-sm-4">
+
+            <div class="form-group row align-items-center">
+                <label class="col-sm-3 col-form-label">Initial Exams</label>
+                <div class="col-sm-4">
+                    <p class="form-control-plaintext">@(@Model.Shopfloor+@Model.FivesMarks)</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="col-sm-4">
+
+            <div class="form-group row align-items-center">
+                <label class="col-sm-3 col-form-label">SOP Theory Exam</label>
+                <div class="col-sm-4">
+                    <p class="form-control-plaintext">@(@Model.SOPExamMarks)</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="col-sm-4">
+
+            <div class="form-group row align-items-center">
+                <label class="col-sm-3 col-form-label">ON Job Training Marks</label>
+                <div class="col-sm-4">
+                    <p class="form-control-plaintext">@(@Model.SOPExamMarks + @Model.PEBagAssembly + @Model.PEBagAssemblyMIL + @Model.PEBagAssemblyQuality)</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+    <div class="row">
+        @{
+var totalMarkMN = (Model.Shopfloor + Model.FivesMarks + Model.SOPExamMarks +
+                                 Model.PEBagAssembly + Model.PEBagAssemblyMIL + Model.PEBagAssemblyQuality +
+                                 Model.WorkAssessmentMarks + Model.SOPAssessmentMarks +
+                                 Model.CycleAssessment + Model.ARRSOPProcessMarks +
+                                 Model.ARRWorkQualityMarks + Model.ARRCycleTimeMarks);
+
+int avgg = Convert.ToInt32((totalMarkMN / 6));
+
+string result = totalMarkMN >= 10 ? "Qualified" : "Not Qualified";
+string resultColor2 = totalMarkMN >= 10 ? "text-success" : "text-danger";
+
+string rating3;
+
+if ((totalMarkMN / 3.0) >= 95)
+{
+    rating3 = "*****";
+}
+else if ((totalMarkMN / 3.0) >= 90)
+{
+    rating3 = "****";
+}
+else if ((totalMarkMN / 3.0) >= 85)
+{
+    rating3 = "***";
+}
+else if ((totalMarkMN / 3.0) >= 75)
+{
+    rating3 = "**";
+}
+else
+{
+    rating3 = "*";
+}
+
+        }
+        
+        <div class="col-sm-4">
+           
+
+            <div class="form-group row align-items-center">
+                <label class="col-sm-4 col-form-label">Overa All Marks</label>
+                <div class="col-sm-4">
+                    <span class="form-control-plaintext fw-bold">@((totalMarkMN / 3.0).ToString("0.##"))</span>
+                    @Html.Hidden("Result", result)
+                </div>
+            </div>
+
+
+        </div>
+
+        <div class="col-sm-4">
+            <div class="form-group row align-items-center">
+                <label class="col-sm-4 col-form-label">Percentage</label>
+                <div class="col-sm-4">
+                    <span class="form-control-plaintext fw-bold ">@avgg %</span>
+                    @Html.Hidden("Result", result)
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-4">
+            <div class="form-group row align-items-center">
+                <label class="col-sm-4 col-form-label">Result</label>
+                <div class="col-sm-4">
+                    <span class="form-control-plaintext fw-bold @resultColor2">@result</span>
+                    @Html.Hidden("Result", result)
+                </div>
+            </div>
+        </div>
+        
+        
+        
+
+        
+        
+        
+        
+
+    </div>
+    <div class="row">
+        <div class="col-sm-4">
+            <div class="form-group row align-items-center">
+                <label class="col-sm-4 col-form-label">Rating</label>
+                <div class="col-sm-4">
+                    <span class="form-control-plaintext fw-bold ">@rating3</span>
+                    @Html.Hidden("Result", result)
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-4">
+            <div class="form-group row align-items-center">
+                <label class="col-sm-4 col-form-label">OJT Distribution</label>
+                <div class="col-sm-6">
+                    <div class="form-check form-check-inline icheck-success">
+                        @Html.RadioButtonFor(m => m.OjtDistribution, true, new { @id = "radioSuccess1", @class = "form-check-input" })
+                        <label class="form-check-label" for="radioSuccess1">Yes</label>
+                    </div>
+                    <div class="form-check form-check-inline icheck-success">
+                        @Html.RadioButtonFor(m => m.OjtDistribution, false, new { @id = "radioSuccess2", @class = "form-check-input" })
+                        <label class="form-check-label" for="radioSuccess2">No</label>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+    <div class="row mb-3">
+    <!-- row content -->
+</div>
+                     <div class="row">
+
+                         <div class="col-sm-4">
+                             <div class="form-group row align-items-center">
+                                 <label class="col-sm-4 col-form-label">Image Upload</label>
+                                 <div class="col-sm-6">
+                                     <div class="custom-file">
+                                         <input type="file" id="fileupload" name="VideoUpload" class="custom-file-input" />
+                                         <label class="custom-file-label" for="fileupload">Choose file</label>
+                                     </div>
+                                 </div>
+                             </div>
+
+                         </div>             
+                         
+
+                         <div class="col-sm-4">
+                             @*<div class="form-group">
+                <label>Shift</label>4
+                @Html.DropDownListFor(model => model.ShiftId, new SelectList(Model.Shifts, "ShiftId", "ShiftName", 0), "--Select ShiftName--", new { @class = "form-control select2bs4" })
+                @Html.ValidationMessageFor(model => model.ShiftId, "", new { @class = "text-danger" })
+
+            </div>*@
+
+                             @{
+                    int? ShiftValue = Model.ShiftId;
+                    var selectedShift = ShiftValue.HasValue
+                        ? Model.Shifts.FirstOrDefault(s => s.ShiftId == ShiftValue.Value)
+                        : null;
+
+                    bool showLabelShift = (ShiftValue.HasValue && selectedShift != null);
+                             }
+
+                             <div class="form-group row align-items-center">
+                                 <label class="col-sm-4 col-form-label">Shift</label>
+                                 <div class="col-sm-6">
+                                     @if (showLabelShift) // Show label if valid value exists
+                                     {
+                                         <p class="form-control-plaintext">@selectedShift.ShiftName</p>
+                                         @Html.HiddenFor(model => model.ShiftId)
+                                     }
+                                     else // Show dropdown if no value or invalid value
+                                     {
+                                         @Html.DropDownListFor(model => model.ShiftId,
+                                                new SelectList(Model.Shifts, "ShiftId", "ShiftName", Model.ShiftId),
+                                                "--Select ShiftName--",
+                                                new { @class = "form-control select2bs4", @id = "TrainingDropdown" })
+                                         @Html.ValidationMessageFor(model => model.ShiftId, "", new { @class = "text-danger" })
+                                     }
+                                 </div>
+                             </div>
+
+                         </div>
+
+
+                         <div class="col-sm-4">
+
+                             @{
+                                     int? WeekoffValue = Model.WeekoffId;
+                                     var selectedWeekoff = WeekoffValue.HasValue
+                                         ? Model.Weekoffs.FirstOrDefault(s => s.WeekoffId == WeekoffValue.Value)
+                                         : null;
+
+                                     bool showLabelWeekoff = (WeekoffValue.HasValue && selectedWeekoff != null);
+                             }
+
+                             <div class="form-group row align-items-center">
+                                 <label class="col-sm-4 col-form-label">Weekoff</label>
+                                 <div class="col-sm-6">
+                                     @if (showLabelWeekoff) // Show label if valid value exists
+                                     {
+                                         <p class="form-control-plaintext">@selectedWeekoff.WeekoffName</p>
+                                         @Html.HiddenFor(model => model.WeekoffId)
+                                     }
+                                     else // Show dropdown if no value or invalid value
+                                     {
+                                         @Html.DropDownListFor(model => model.WeekoffId,
+                                  new SelectList(Model.Weekoffs, "WeekoffId", "WeekoffName", Model.WeekoffId),
+                                  "--Select Weekoff Name--",
+                                  new { @class = "form-control select2bs4", @id = "TrainingDropdown" })
+
+                                         @Html.ValidationMessageFor(model => model.WeekoffId, "", new { @class = "text-danger" })
+                                     }
+                                 </div>
+                             </div>
+
+
+                         </div>
+                               
+
+                            </div>
+    }
+               
+
+
+    @*<div class="row">
+        
+    </div>*@
+}
+
+
+                            @*<div class="row">
+
+
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label>VideoUpload</label>
+                                        <div class="custom-file">
+                                            <input type="file" id="fileupload" name="VideoUpload" class="custom-file-input" />
+                                            <label class="custom-file-label"></label>
+                                        </div>
+
+                                    </div>
+                                </div>
+                             
+                            </div>*@
+                        
+                            <div class="row">
+                                <div class="col-12">
+                                    <a href="#" class="btn btn-secondary">Cancel</a>
+                                    <input type="submit" value="Update" class="btn btn-success float-right">
+                                </div>
+                            </div>
+
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+}
+
+
+<script>
+    
+
+    function navigateToPage() {
+        //alert("Dropdown changed"); // Debug
+        var dropdown = document.getElementById('lineDropdown');
+        var selectedValue = dropdown.value;
+        var IdNo = document.getElementById('IdNo').value;
+        
+
+        if (selectedValue && selectedValue !== "" && IdNo && IdNo !== "") {
+            switch (selectedValue) {
+                case "Line1":
+                    window.location.href = '/TeamEmployee/CheckListExam?IdNo=' + encodeURIComponent(IdNo);
+                                        break;
+                case "Line2":
+                    window.location.href = '/TeamEmployee/UplaodImageTest';
+                    break;
+                default:
+                    alert("Unknown selection");
+            }
+        } else {
+            alert("Please enter Employee Id and select an exam.");
+        }
+    }
+
+    
+
+   
+
+
+    //function navigateToPageNew() {
+    //    debugger;
+    //    var dropdown = document.getElementById('lineDropdown');
+    //    var selectedValue = dropdown.value;
+    //    var IdNo = document.getElementById('IdNo').value;
+
+    //    if (selectedValue && selectedValue !== "" && IdNo && IdNo !== "") {
+    //        switch (selectedValue) {
+    //            case "Line1":
+    //                window.location.href = '/TeamEmployee/CheckListAssessmentExam?IdNo=' + encodeURIComponent(IdNo);
+    //                break;
+    //            case "Line2":
+    //                window.location.href = '/TeamEmployee/UploadImageTest';
+    //                break;
+    //            default:
+    //                alert("Unknown selection");
+    //        }
+    //    } else {
+    //        alert("Please enter Employee Id and select an exam.");
+    //    }
+    //}
+
+  
+
+
+    function navigateToPage2()
+    {
+        debugger;
+        var dropdown = document.getElementById('lineDropdown2');
+        var selectedValue = dropdown.value;
+        var IdNo = document.getElementById('IdNo').value;
+        var zoneId = document.getElementById('ZoneId').value;
+        var ModuleId = document.getElementById('ModuleId').value;
+        var StageId = document.getElementById('StageId').value;
+        var StationId = document.getElementById('Station').value;
+        if (selectedValue && selectedValue !== "") {
+            // Navigate to different controller actions that return specific views
+            switch (selectedValue) {
+                case "Line1":
+                    window.location.href = '/TeamEmployee/CheckListExam' +
+                    '?IdNo=' + encodeURIComponent(IdNo) +
+                    '&ZoneId=' + encodeURIComponent(zoneId) +
+                    '&ModuleId=' + encodeURIComponent(ModuleId) +
+                    '&StageId=' + encodeURIComponent(StageId) +
+                    '&StationId=' + encodeURIComponent(StationId);
+
+                    break;
+                case "Line2":
+                    window.location.href = '/TeamEmployee/UplaodImageTest';
+                    break;
+                    //case "Assembly1":
+                    //    window.location.href = '/Assembly/AssemblyView';
+                    //    break;
+                    //case "QualityControl":
+                    //    window.location.href = '/Quality/QualityView';
+                    //    break;
+                default:
+                    break;
+            }
+        }
+    }
+
+    function navigateToPageNew() {
+        debugger;
+        //alert("Dropdown changed"); // Debug
+        var dropdown = document.getElementById('lineDropdown');
+        var selectedValue = "Line1"
+        var IdNo = document.getElementById('IdNo').value;
+
+
+        if (IdNo && IdNo !== "") {
+            switch (selectedValue) {
+                case "Line1":
+                    window.location.href = '/TeamEmployee/CheckListAssessmentExam?IdNo=' + encodeURIComponent(IdNo);
+                    break;
+                case "Line2":
+                    window.location.href = '/TeamEmployee/UplaodImageTest';
+                    break;
+                default:
+                    alert("Unknown selection");
+            }
+        } else {
+            alert("Please enter Employee Id and select an exam.");
+        }
+    } 2
+
+    function navigateToPageNew2() {
+        debugger;
+        //alert("Dropdown changed"); // Debug
+        var dropdown = document.getElementById('lineDropdown');
+        var selectedValue = "Line1"
+        var IdNo = document.getElementById('IdNo').value;
+
+
+        if (IdNo && IdNo !== "") {
+            switch (selectedValue) {
+                case "Line1":
+                    window.location.href = '/TeamEmployee/CheckListARRExams?IdNo=' + encodeURIComponent(IdNo);
+                    break;
+                case "Line2":
+                    window.location.href = '/TeamEmployee/UplaodImageTest';
+                    break;
+                default:
+                    alert("Unknown selection");
+            }
+        } else {
+            alert("Please enter Employee Id and select an exam.");
+        }
+    }
+
+    
+
+</script>
+
+@*@section Scripts {
+    <script>
+        $(document).ready(function () {
+            function toggleDisplayBasedOnSelection() {
+                var selectedVal = $("#TrainingDropdown").val();
+                var selectedText = $("#TrainingDropdown option:selected").text();
+
+                if (selectedVal && selectedVal !== "0") {
+                    $("#selectedTrainingLabel").text(selectedText);
+                    $("#TrainingDropdown").hide(); // hide dropdown
+                    $("#selectedTrainingWrapper").show(); // show label
+                } else {
+                    $("#selectedTrainingWrapper").hide();
+                    $("#TrainingDropdown").show();
+                }
+            }
+
+            // Handle selection change
+            $("#TrainingDropdown").change(function () {
+                toggleDisplayBasedOnSelection();
+            });
+
+            // Handle "Change" link click
+            $("#changeSelection").click(function (e) {
+                e.preventDefault();
+                $("#TrainingDropdown").val("0").trigger('change'); // Reset dropdown
+                $("#TrainingDropdown").show(); // Show dropdown
+                $("#selectedTrainingWrapper").hide(); // Hide label
+            });
+
+            // Initial check (useful if editing a model with a pre-selected value)
+            toggleDisplayBasedOnSelection();
+        });
+    </script>
+}*@

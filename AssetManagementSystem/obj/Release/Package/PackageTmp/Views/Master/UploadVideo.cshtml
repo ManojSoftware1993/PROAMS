@@ -1,0 +1,68 @@
+﻿@model AssetManagementSystem.Models.ReportViewModel
+@{
+    ViewBag.Title = "UploadVideo";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@Html.Partial("_ErrorMessage")
+
+@using (Html.BeginForm("UploadVideo", "Master", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", onsubmit = "showLoader(this);" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card card-warning">
+                    <div class="card-header">
+                        <h3 class="card-title">Upload Video</h3>
+                    </div>
+
+                    <div class="card-body">
+
+
+                        <div class="row">
+                            <div class="col-sm-6">
+
+                                <div class="form-group">
+                                    @*<label>Machine Photo</label>*@
+                                    @Html.TextBoxFor(model => model.Name, "", new { @type = "Name", @class = "form-control", @required = "true" })
+                                </div>
+                            </div>
+
+
+                        </div>
+                        <div class="form-group">
+                            <label>Choose File:</label>
+                            <div class="input-group">
+                                <div class="custom-file">
+                                    <input type="file" id="fileupload" name="fileupload" class="custom-file-input" />
+                                    <label class="custom-file-label"></label>
+                                </div>
+                                <div class="input-group-append">
+                                    <input type="submit" id="btnUpload" class="btn btn-secondary" value="Upload" />
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+}
+@*<script>
+
+        function downloadTemplate() {
+            window.location.href = '/UploadVideo/AssetBulkTemplate.xlsx';
+
+        }
+    </script>*@

@@ -1,0 +1,417 @@
+﻿@model AssetManagementSystem.Models.AsseessmentExamResultModelView
+@{
+    ViewBag.Title = "RetrainingCheckListAssessmentExam";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .padding {
+        padding: 10px;
+    }
+
+    /*.table {
+        width: 50% ;
+        margin-bottom: 1rem;
+        color: #212529;
+        background-color: transparent;
+    }*/
+    .center-table {
+        display: flex;
+        justify-content: center;
+        padding: 20px 0;
+    }
+
+    .table {
+        width: 50%; /* or any width you prefer */
+        color: #212529;
+        background-color: transparent;
+        border-collapse: collapse;
+    }
+</style>
+
+<div class="card">
+    <div class="card-header">
+        <h5 style="text-align: center;">Assessment</h5>
+    </div>
+    <div class="box box-solid box-default">
+        @*<div class="box-header">
+
+                <h3 class="box-title">Theoretical ARR Exam  </h3>
+            </div>*@<!-- /.box-header -->
+        <div class="box-body">
+            @using (Html.BeginForm("RetrainingCheckListAssessmentExam", "TeamEmployee", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form" }))
+            {
+                if (!ViewData.ModelState.IsValid)
+                    {
+                        var errors = ViewData.ModelState["ERROR"].Errors;
+                        if (errors != null && errors.Count > 0)
+                        {
+                            foreach (var error in errors)
+                            {
+                                <div class="alert alert-danger">
+                                    @error.ErrorMessage
+                                </div>
+                            }
+                        }
+                    }
+                <div class="box padding">
+                    <div class="row" style="padding-top:15px">
+                        <div class="col-lg-10 col-md-12 col-sm-12 col-xs-12">
+
+                            <div class="form-group">
+                                <div class="row">
+
+                                    <div class="col-lg-4 col-md-3 col-sm-4 col-xs-12">
+                                        <label>Select Exam</label>
+                                        @Html.DropDownListFor(model => model.ExamId, new SelectList(Model.Exams, "ExamId", "ExamName", 0), "--Select Exam--", new { @class = "form-control select2", required = "required" }) @*, required = "required"*@
+                                    </div>
+                                    <div class="col-lg-4 col-md-3 col-sm-4 col-xs-12">
+                                        <label>Id No:</label>
+                                        @Html.TextBoxFor(x => x.WrittenBy, new { placeholder = "IdNo", @class = "form-control", autocomplete = "off", @required = true })
+                                    </div>
+                                    <div class="col-lg-4 col-md-3 col-sm-4 col-xs-12">
+                                        <label>Enter EmpName:</label>
+                                        @Html.TextBoxFor(x => x.EmpName, new { placeholder = "EmpName", @class = "form-control", autocomplete = "off", @required = true })
+                                    </div>
+
+
+
+
+                                    <div class="col-lg-2 col-md-3 col-sm-1 col-xs-12 pt-4">
+
+                                        <button type="submit" class="btn btn-success" name="Command" value="Search" id="btnSearch">Search</button>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+            <div class="box padding">
+                <div class="row center-table">
+                    <table class="table table-bordered table-hover table" role="grid" aria-describedby="example3_info" id="QuastionTable">
+                        <thead>
+
+                            <tr role="row">
+                                <th style="display:none">
+                                    SNoId
+                                </th>
+                                <th align="center">
+                                    SNo
+                                </th>
+                                <th align="center">
+                                    Result
+                                </th>
+
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (System.Data.DataRow item in Model.dtexam.Rows)
+                            {
+                                <tr>
+                                    <td style="display:none">
+                                        @item["SNoId"].ToString()
+                                    </td>
+                                    <td>
+                                        @item["SNo"].ToString()
+                                    </td>
+                                    <td>
+                                        @Html.DropDownListFor(model => model.Result, new SelectList(Model.Results, "ResultId", "Result", 0), "--Select Result--", new { @class = "form-control select2bs2", style = "width: 250px;" })
+                                    </td>
+                                </tr>
+                            }
+
+
+                        </tbody>
+                        <tfoot>
+
+                        </tfoot>
+
+                    </table>
+
+                </div>
+
+                <div class="row padding">
+                    <div class="col-xs-10 right">
+
+                        <button type="button" name="Command" id="btnSave" onclick="Save()" value="SUMBIT" class="btn btn-primary btn-flat">Submit</button>
+
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+@*<script src="~/Scripts/jquery-ui-1.12.1.js"></script>
+    <link href="~/Content/jquery-ui-1.12.1.css" rel="stylesheet" />*@
+
+
+
+
+
+
+
+@*<script>
+        function Save() {
+            debugger;
+            var CheckListResult = [];
+            var i = 0;
+            var J = 0;
+            var ExamId = $("#ExamId").val();
+            var WrittenBy = $("#WrittenBy").val();
+            var EmpName = $("#EmpName").val();
+
+            if (ExamId != 0 && WrittenBy != "" && EmpName != "") {
+                var isValid = true; // Flag to check overall validity
+
+                $("table tbody tr").each(function () {
+                    var $tds = $(this).find('td');
+                    var ExamId = $tds.eq(0).text().trim();
+                    var Result = $tds.eq(1).find('select').val();
+                   // var Valuee = $tds.eq(3).find('input').val();
+
+                    // Validate input
+                    if (Result != 0) {
+                        if (Result == "") {
+                            $tds.eq(1).find('input').val("");
+                            $('#' + ExamId).css("border", '1px solid red');
+                        } else {
+                            $('#' + ExamId).css("border", '1px solid green');
+                        }
+                    }
+                    if (Result != 0) {
+                        CheckListResult.push({ 'Result': Result}); // Only push if valid
+                    }
+                });
+
+                if (isValid && CheckListResult.length > 0) {
+                    var reqListObj = {
+                        AsseessmentExamResults: CheckListResult,
+                        ExamId: ExamId,
+                        WrittenBy: WrittenBy,
+                        EmpName: EmpName,
+                        Result: Result
+                    };
+
+                    $.ajax({
+                        type: "POST",
+                        contentType: "application/json; charset=utf-8",
+                        url: "/TeamEmployee/SaveCheckListAssessmentExam",
+                        data: JSON.stringify(reqListObj),
+                        success: function () {
+                            //  $("#btnSearch").click();
+                            // location.reload();
+                            $("#ExamId").val(0);
+                            $("#WrittenBy").val('');
+                            $("#EmpName").val('');
+                            $("#Result").val(0);
+
+                            window.location.reload();
+                            //window.history.go(0);
+                        },
+                        error: function () {
+                            alert('An error occurred while saving the data.');
+                        }
+                    });
+                } else {
+                    alert("Please answer all Questions.");
+                }
+            } else {
+                alert("Please select an Exam ID.");
+            }
+        }
+
+
+
+    </script>*@
+
+@*<script>
+        function Save() {
+            debugger;
+            var CheckListResult = [];
+            var ExamId = $("#ExamId").val();
+            var WrittenBy = $("#WrittenBy").val();
+            var EmpName = $("#EmpName").val();
+
+            if (ExamId != 0 && WrittenBy !== "" && EmpName !== "") {
+                $("table tbody tr").each(function () {
+                    var $tds = $(this).find('td');
+                    var SNoId = $tds.eq(0).text().trim();
+                    var Result = $tds.eq(2).find('select').val();
+
+                    if (Result && Result !== "0") {
+                        // Push only selected results (excluding "0" or empty)
+                        CheckListResult.push({ 'SNoId': SNoId, 'Result': Result });
+                        $tds.eq(2).find('select').css("border", "1px solid green");
+                    } else {
+                        $tds.eq(2).find('select').css("border", "1px solid #ccc");
+                    }
+                });
+
+                if (CheckListResult.length > 0) {
+                    var reqListObj = {
+                        AsseessmentExamResults: CheckListResult,
+                        ExamId: ExamId,
+                        WrittenBy: WrittenBy,
+                        EmpName: EmpName
+                    };
+
+                    $.ajax({
+                        type: "POST",
+                        contentType: "application/json; charset=utf-8",
+                        url: "/TeamEmployee/SaveCheckListAssessmentExam",
+                        data: JSON.stringify(reqListObj),
+                        success: function () {
+                            $("#ExamId").val(0);
+                            $("#WrittenBy").val('');
+                            $("#EmpName").val('');
+                            window.location.reload();
+                        },
+                        error: function () {
+                            alert('An error occurred while saving the data.');
+                        }
+                    });
+                } else {
+                    alert("Please answer at least one question before submitting.");
+                }
+            } else {
+                alert("Please fill in Exam ID, Written By, and Emp Name.");
+            }
+        }
+    </script>*@
+
+@*<script>
+    function Save() {
+        debugger;
+        var CheckListResult = [];
+        var ExamId = $("#ExamId").val();
+        var WrittenBy = $("#WrittenBy").val();
+        var EmpName = $("#EmpName").val();
+        var allAnswered = true;
+
+        if (ExamId != 0 && WrittenBy !== "" && EmpName !== "") {
+            $("table tbody tr").each(function () {
+                var $tds = $(this).find('td');
+                var SNoId = $tds.eq(0).text().trim();
+                var Result = $tds.eq(2).find('select').val();
+
+                if (Result && Result !== "0") {
+                    CheckListResult.push({ 'SNoId': SNoId, 'Result': Result });
+                    $tds.eq(2).find('select').css("border", "1px solid green");
+                } else {
+                    $tds.eq(2).find('select').css("border", "2px solid red");
+                    allAnswered = false;
+                }
+            });
+
+            if (!allAnswered) {
+                alert("⚠️ Please answer all required questions before submitting.");
+                return;
+            }
+
+            var reqListObj = {
+                AsseessmentExamResults: CheckListResult,
+                ExamId: ExamId,
+                WrittenBy: WrittenBy,
+                EmpName: EmpName
+            };
+
+            $.ajax({
+                type: "POST",
+                contentType: "application/json; charset=utf-8",
+                url: "/TeamEmployee/SaveRetrainingCheckListAssessmentExam",
+                data: JSON.stringify(reqListObj),
+                success: function () {
+                    $("#ExamId").val(0);
+                    $("#WrittenBy").val('');
+                    $("#EmpName").val('');
+                    window.location.reload();
+                    alert('Exam Details Saved SuccessFully.');
+                    window.location.href = "/Reports/DLRetraining";
+                },
+                error: function () {
+                    alert('An error occurred while saving the data.');
+                }
+            });
+        } else {
+            alert("Please fill in Exam ID, Written By, and Emp Name.");
+        }
+    }
+</script>*@
+
+<script>
+    function Save() {
+        debugger;
+        var CheckListResult = [];
+        var ExamId = $("#ExamId").val();
+        var WrittenBy = $("#WrittenBy").val();
+        var EmpName = $("#EmpName").val();
+        var allAnswered = true;
+
+        if (ExamId != "0" && WrittenBy.trim() !== "" && EmpName.trim() !== "") {
+
+            // Loop through all rows
+            $("#QuastionTable tbody tr").each(function () {
+                var $tds = $(this).find("td");
+                var SNoId = $tds.eq(0).text().trim(); // hidden
+                var Result = $tds.eq(2).find("select").val();
+
+                if (Result && Result !== "0") {
+                    CheckListResult.push({ SNoId: SNoId, Result: Result });
+                    $tds.eq(2).find("select").css("border", "1px solid green");
+                } else {
+                    $tds.eq(2).find("select").css("border", "2px solid red");
+                    allAnswered = false;
+                }
+            });
+
+            if (!allAnswered) {
+                alert("⚠️ Please select result for all questions before submitting.");
+                return;
+            }
+
+            var reqListObj = {
+                AsseessmentExamResults: CheckListResult,
+                ExamId: ExamId,
+                WrittenBy: WrittenBy,
+                EmpName: EmpName
+            };
+
+            // Send data using jQuery AJAX
+            $.ajax({
+                url: "/TeamEmployee/SaveRetrainingCheckListAssessmentExam",
+                type: "POST",
+                data: JSON.stringify(reqListObj),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    if (response.success) {
+                        alert(response.message); // Success message
+                        window.location.href = "/Reports/DLRetraining"; // Redirect on success
+                    } else {
+                        alert("❌ " + response.message); // Show failure message
+                    }
+                },
+                error: function (xhr, status, error) {
+                    alert("❌ Server error: " + error);
+                }
+            });
+
+        } else {
+            alert("⚠️ Please fill Exam ID, ID No, and Employee Name before submitting.");
+        }
+    }
+</script>

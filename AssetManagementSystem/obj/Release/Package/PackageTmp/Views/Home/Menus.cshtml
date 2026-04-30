@@ -1,0 +1,137 @@
+﻿@model IEnumerable<DataObjectLayer.Menus>
+@{
+    ViewBag.Title = "Menus";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@using (Html.BeginForm("AssignMenus", "Home", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", onsubmit = "showLoader(this);" }))
+{
+<div class="card card-primary">
+    <div class="card-header">
+        <h3 class="card-title">Access Menus</h3>
+        <div class="card-tools">
+            <button type="button" class="btn btn-tool" data-card-widget="collapse" title="Collapse">
+                <i class="fas fa-minus"></i>
+            </button>
+            <button type="button" class="btn btn-tool" data-card-widget="remove" title="Remove">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+   
+    
+    
+    
+    <div class="card-body" style="display: block;">
+
+        <div class="row">
+            <form action="#" method="post">
+                <div class="col-3">
+                    <div class="form-group">
+                        <div class="input-group input-group-lg">
+                            @Html.TextBox("search", "", new { placeholder = "Type UserID ...", @class = "form-control form-control-lg" })
+                          
+                            <div class="input-group-append">
+                                <button type="button" class="btn btn-lg btn-default" id="btn-search">
+                                    <i class="fa fa-search"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-4">
+                    NAME :<span id="lbl-name" class="text-red text-bold"></span>
+                </div>
+                </form>
+                <div class="col-5">
+                    <h4 id="lblResultMsg" class="text-danger">@ViewBag.ResultMessage</h4>
+                </div>
+</div>
+
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>
+                        @Html.DisplayNameFor(model => model.MenuId)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.ParentMenuId)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Menu)
+                    </th>
+                    <th>
+                        Allow Acess
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.MenuId)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.ParentMenuId)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Menu)
+                        </td>
+
+                        <td>
+                            <div class="form-group clearfix">
+                                <div class="icheck-success d-inline">
+                                    <input type="checkbox" class="ckelevel"
+                                           name="SelectedGroups" value="@item.MenuId" id="menu_@item.MenuId"
+                                           @*@{if (Model.SelectedGroups.Contains(g.SalaryGradeID)) { <text> checked='checked' </text>   } }*@ >
+                                    <label for="menu_@item.MenuId">
+                                    </label>
+                                </div>
+
+                            </div>
+                            
+                        </td>
+                    </tr>
+                }
+             
+            </tbody>
+            <tfoot>
+                <tr>
+                    <th>
+                        @Html.DisplayNameFor(model => model.MenuId)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.ParentMenuId)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Menu)
+                    </th>
+                    <th>
+                        Allow Acess
+                    </th>
+                    </tr>
+                <tr>
+
+                    <td colspan="4">
+                        <div class="text-center">
+                            <div class="btn-group-vertical">
+                                <button type="submit" id="btn-submit" class="btn btn-success">Save</button>
+                            </div>
+
+                        </div>
+                    </td>
+                </tr>
+            </tfoot>
+        </table>
+      
+    </div>
+
+    <div class="card-footer" style="display: block;">
+        Footer
+    </div>
+
+</div>
+}
+
+

@@ -1,0 +1,231 @@
+﻿@model AssetManagementSystem.Models.AssetViewModel
+@{
+    ViewBag.Title = "Asset";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@Html.Partial("_ErrorMessage")
+@using (Html.BeginForm("Asset", "Asset", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", onsubmit = "showLoader(this);" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card card-warning">
+                <div class="card-header">
+                    <h3 class="card-title">Asset Entry Form</h3>
+                </div>
+
+                <div class="card-body">
+                    <form>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Line</label>
+                                   
+                                    @Html.DropDownListFor(model => model.LineId, new SelectList(Model.Lines, "LineId", "LineName", 0), "--Select LineName--", new { @class = "form-control select2bs4" })
+                                    @Html.ValidationMessageFor(model => model.LineId, "", new { @class = "text-danger" })
+                                </div>
+                              
+                            </div>
+                            <div class="col-sm-6">
+
+                                <div class="form-group">
+                                    <label>Descrition</label>
+                                    @Html.TextBoxFor(model => model.Description, new { placeholder = "Enter ...", @class = "form-control" })
+                                    @Html.ValidationMessageFor(model => model.Description, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-sm-6">
+
+                                <div class="form-group">
+                                    <label>HSCode</label>
+                                    @Html.TextBoxFor(model => model.HSCode, new { placeholder = "Enter ...", @class = "form-control" })
+                                    @Html.ValidationMessageFor(model => model.HSCode, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                               
+                                <div class="form-group">
+                                    <label>Production Date:</label>
+                                    <div class="input-group date" id="reservationdate" data-target-input="nearest">
+                                        @Html.TextBoxFor(model => model.ProductionDate, new { placeholder = "Enter ...", @class = "form-control datetimepicker-input", id = "reservationdate" })
+                                        @Html.ValidationMessageFor(model => model.ProductionDate, "", new { @class = "text-danger" })
+                                        <div class="input-group-append" data-target="#reservationdate" data-toggle="datetimepicker">
+                                            <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+
+                                <div class="form-group">
+                                    <label>Asset No</label>
+                                    @Html.TextBoxFor(model => model.AssetNo, new { placeholder = "Enter ...", @class = "form-control" })
+                                    @Html.ValidationMessageFor(model => model.AssetNo, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label>Serial No</label>
+                                    @Html.TextBoxFor(model => model.SerialNo, new { placeholder = "Enter ...", @class = "form-control" })
+                                    @Html.ValidationMessageFor(model => model.SerialNo, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+
+                                <div class="form-group">
+                                    <label>Machine Photo</label>
+                                    @Html.TextBoxFor(model => model.MachinePhoto, "", new { @type = "file", @multiple = "multiple", @class = "form-control", @required = "true" })
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label>NamePlate Photo</label>
+                                    @Html.TextBoxFor(model => model.NamePlatePhoto, "", new { @type = "file", @multiple = "multiple", @class = "form-control", @required = "true" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+
+                                <div class="form-group">
+                                    <label>Origin</label>
+                                    @Html.TextBoxFor(model => model.Origin, new { placeholder = "Enter ...", @class = "form-control" })
+                                    @Html.ValidationMessageFor(model => model.Origin, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label>Brand</label>
+                                    @Html.TextBoxFor(model => model.Brand, new { placeholder = "Enter ...", @class = "form-control" })
+                                    @Html.ValidationMessageFor(model => model.Brand, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+
+                                <div class="form-group">
+                                    <label>Quantity</label>
+                                    @Html.TextBoxFor(model => model.Quantity, new { placeholder = "Enter ...", @class = "form-control" })
+                                    @Html.ValidationMessageFor(model => model.Quantity, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label>Unit</label>
+                                    @Html.TextBoxFor(model => model.Unit, new { placeholder = "Enter ...", @class = "form-control" })
+                                    @Html.ValidationMessageFor(model => model.Unit, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+
+                                <div class="form-group">
+                                    <label>Weight(KG)</label>
+                                    @Html.TextBoxFor(model => model.Weight, new { placeholder = "Enter ...", @class = "form-control" })
+                                    @Html.ValidationMessageFor(model => model.Weight, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label>Size(mm)</label>
+                                    @Html.TextBoxFor(model => model.Size, new { placeholder = "Enter ...", @class = "form-control" })
+                                    @Html.ValidationMessageFor(model => model.Size, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+
+                              
+                                <div class="form-group">
+                                    <label>Purchase date:</label>
+                                    <div class="input-group date" id="reservationdateTo" data-target-input="nearest">
+
+                                        @Html.TextBoxFor(model => model.PurchaseDate, new { placeholder = "Enter ...", @class = "form-control datetimepicker-input", id = "reservationdateTo" })
+                                        @Html.ValidationMessageFor(model => model.PurchaseDate, "", new { @class = "text-danger" })
+                                        <div class="input-group-append" data-target="#reservationdateTo" data-toggle="datetimepicker">
+                                            <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label>Durable Years</label>
+                                    @Html.TextBoxFor(model => model.DurableYear, new { placeholder = "Enter ...", @class = "form-control" })
+                                    @Html.ValidationMessageFor(model => model.DurableYear, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+
+                                <div class="form-group">
+                                    <label>Amount/Unit</label>
+                                    @Html.TextBoxFor(model => model.Amount, new { placeholder = "Enter ...", @class = "form-control" })
+                                    @Html.ValidationMessageFor(model => model.Amount, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label>Amount(with Tax)</label>
+                                    
+                                    @Html.TextBoxFor(model => model.AmountTax, new { placeholder = "Enter ...", @class = "form-control" })
+                                    @Html.ValidationMessageFor(model => model.AmountTax, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+
+                                <div class="form-group">
+                                    <label>Currency</label>
+                                    @Html.TextBoxFor(model => model.Currency, new { placeholder = "Enter ...", @class = "form-control" })
+                                    @Html.ValidationMessageFor(model => model.Currency, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+
+                                <div class="form-group">
+                                    <label>Location</label>
+                                    @Html.TextBoxFor(model => model.location, new { placeholder = "Enter ...", @class = "form-control" })
+                                    @Html.ValidationMessageFor(model => model.location, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+
+                           
+                        </div>
+                        <div class="row">
+                            <div class="col-12">
+                                <a href="#" class="btn btn-secondary">Cancel</a>
+                                <input type="submit" value="Create" class="btn btn-success float-right">
+                            </div>
+                        </div>
+                       
+                    </form>
+                </div>
+
+            </div>
+
+
+         
+
+        </div>
+
+    </div>
+
+</div>
+
+
+}

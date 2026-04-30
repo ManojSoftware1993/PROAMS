@@ -1,0 +1,90 @@
+﻿@model AssetManagementSystem.Models.ReportViewModel
+@{
+    ViewBag.Title = "DLRetraining";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .table-wrapper {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+
+    table {
+        white-space: nowrap;
+    }
+</style>
+@using (Html.BeginForm("DLRetraining", "Reports", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", onsubmit = "showLoader(this);" }))
+{
+
+    @Html.ValidationSummary(true)
+    <div class="card card-primary">
+
+        <div style="background-color: #c4c2c2; width: 100%; padding: 6px 0; position: relative;">
+            <div class="container text-center">
+                <!-- Perfectly Centered Heading -->
+                <h3 class="fw-bold m-0" style="font-weight: 400;">
+                    Re-Training  For DL Employee
+                </h3>
+            </div>
+
+            <!-- Top-Right Collapse & Close Buttons -->
+            <div style="position: absolute; top: 8px; right: 15px;">
+                <button type="button" class="btn btn-tool text-dark" data-card-widget="collapse" title="Collapse">
+                    <i class="fas fa-minus"></i>
+                </button>
+                <button type="button" class="btn btn-tool text-dark" data-card-widget="remove" title="Remove">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+        <div class="card-body" style="display: block;">
+        </div>
+        <div class="card-body">
+            <table id="example1" class="table table-bordered table-striped ">
+                <thead>
+                    <tr>
+                        @*<th>Id</th>*@
+                        <th>IdNo</th>
+                        <th>EmpName</th>
+                        <th>ExamName</th>
+                        <th>Score</th>
+                        <th>Status</th>
+                        <th>AttemptsUsed</th>
+                        <th>MaxAttempts</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (System.Data.DataRow binRow in Model.dtReports.Rows)
+                    {
+                        <tr>
+                            @*<td>@binRow["Id"].ToString()</td>*@
+                            <td>@binRow["IdNo"].ToString()</td>
+                            <td>@binRow["EmpName"].ToString()</td>
+                            <td>@binRow["ExamName"].ToString()</td>
+                            <td>@binRow["Score"].ToString()</td>
+                            <td>@binRow["Status"].ToString()</td>
+                            <td>@binRow["AttemptsUsed"].ToString()</td>
+                            <td>@binRow["MaxAttempts"].ToString()</td>
+
+
+
+
+
+                            <td class="project-actions text-right">
+                                @if (bool.Parse(Session["IsAdmin"].ToString()))
+                                {
+                                    <a class="btn btn-info btn-sm" href="@Url.Action("EditDLRetraining", "Reports", new { DLEmpId = Convert.ToInt32(@binRow["DLEmpId"].ToString()) })">
+                                        <i class="fas fa-pencil-alt"></i> Edit
+                                    </a>
+                                }
+                            </td>
+
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

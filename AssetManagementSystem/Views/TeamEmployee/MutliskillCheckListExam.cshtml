@@ -1,0 +1,357 @@
+﻿@model AssetManagementSystem.Models.CheckListExamResultModelView
+@{
+    ViewBag.Title = "";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@*@{
+        Html.RenderPartial("_ErrorMessage");
+    }*@
+<style>
+    .padding {
+        padding: 10px;
+    }
+</style>
+
+<div class="card">
+    <div class="card-header">
+        <h5>Theoritical  Exam</h5>
+    </div>
+    <div class="box box-solid box-default">
+
+        <div class="box-body">
+            @using (Html.BeginForm("MutliskillCheckListExam", "TeamEmployee", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form" }))
+            {
+                <div class="box padding">
+                    <div class="row" style="padding-top:15px">
+                        <div class="col-lg-10 col-md-12 col-sm-12 col-xs-12">
+
+                            <div class="form-group">
+                                <div class="row">
+
+                                    <div class="col-lg-4 col-md-3 col-sm-4 col-xs-12">
+                                        <label>Select Exam</label>
+                                        @*@Html.DropDownListFor(model => model.ExamId, new SelectList(Model.Exams, "ExamId", "ExamName", 0), "--Select Exam--", new { @class = "form-control Select2", required = "required" })*@ @*, required = "required"*@
+                                        @Html.DropDownListFor(
+                                              model => model.ExamId,
+                                            new SelectList(Model.Exams, "ExamId", "ExamName", Model.ExamId), // 4th arg = default
+                                            "--Select Exam--",
+                                            new { @class = "form-control Select2", required = "required" })
+                                    </div>
+
+                                    @if ((int)ViewData["SecondSectionId"] != 0)
+                                    {
+                                        <div class="col-lg-4 col-md-3 col-sm-4 col-xs-12">
+                                            <label>Section</label>
+                                            @Html.DropDownListFor(model => model.SectionId, new SelectList(Model.Sections, "SectionId", "SectionName", 0), "--Select Zone--", new { @class = "form-control" })
+                                        </div>
+
+                                        <div class="col-lg-4 col-md-3 col-sm-4 col-xs-12">
+                                            <label>Module</label>
+                                            @Html.DropDownListFor(model => model.ModuleId, new SelectList(Model.Moduless, "ModuleId", "ModuleName", 0), "--Select Module--", new { @class = "form-control select2bs4", onchange = "ddlModulesChanged();" })
+                                        </div>
+
+                                        <div class="col-lg-4 col-md-3 col-sm-4 col-xs-12">
+                                            <label>station</label>
+                                            @Html.DropDownListFor(model => model.StationId, new SelectList(Model.Stations, "StationId", "StationName", 0), "--Select Station--", new { @class = "form-control", required = "required" })
+                                        </div>
+
+                                        <div class="col-lg-4 col-md-3 col-sm-4 col-xs-12">
+                                            <label>Category</label>
+                                            @Html.DropDownListFor(model => model.CategoryId, new SelectList(Model.Categorys, "CategoryId", "CategoryName", 0), "--Select Category--", new { @class = "form-control" })
+                                        </div>
+
+                                    }
+                                    <div class="col-lg-4 col-md-3 col-sm-4 col-xs-12">
+                                        <label>Id No:</label>
+                                        @Html.TextBoxFor(x => x.WrittenBy, new { placeholder = "IdNo", @class = "form-control", autocomplete = "off", @required = true })
+                                    </div>
+                                    <div class="col-lg-4 col-md-3 col-sm-4 col-xs-12">
+                                        <label>Enter EmpName:</label>
+                                        @Html.TextBoxFor(x => x.EmpName, new { placeholder = "EmpName", @class = "form-control", autocomplete = "off", @required = true })
+                                    </div>
+
+
+
+
+                                    <div class="col-lg-2 col-md-3 col-sm-1 col-xs-12 pt-4">
+
+                                        <button type="submit" class="btn btn-success" name="Command" value="Search" id="btnSearch">Search</button>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+            <div class="box padding">
+                <div class="row">
+                    <table class="table table-bordered table-hover" role="grid" aria-describedby="example3_info" id="QuastionTable">
+                        <thead>
+
+                            <tr role="row">
+                                <th style="display:none">
+                                    ChoiceId
+                                </th>
+                                <th>
+                                    Question
+                                </th>
+                                <th>
+                                    Choices
+                                </th>
+                                <th>
+                                    Option
+                                </th>
+                                @*<th>
+                                        Save
+                                    </th>*@
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+                                int row = 1;
+                                int TotalCount = 0;
+                            }
+
+
+                            @foreach (System.Data.DataRow item in Model.dtexam.Rows)
+                            {
+                                <tr>
+                                    @{
+                                TotalCount = (Int32)@item["TotalCount"];
+                                    }
+
+                                    @if (row > (Int32)item["TotalCount"])
+                                    {
+                                        row = 1;
+
+
+                                    }
+
+
+
+                                    <td style="display:none">
+                                        @item["ChoiceId"].ToString()
+                                    </td>
+                                    @if (row == 1)
+                                    {
+
+
+
+
+                                        <td rowspan="@TotalCount">
+                                            @item["QuestionText"].ToString()
+                                        </td>
+
+                                    }
+
+
+
+
+
+
+
+
+                                    <td>
+                                        @item["ChoiceText"].ToString()
+                                    </td>
+
+                                    @if (row == 1)
+                                    {
+                                        <td rowspan="@TotalCount">
+                                            <input type="text" class="form-control" name="Valueess" id="@item["ChoiceId"].ToString()" />
+                                        </td>
+                                    }
+
+
+
+                                    @*<td>
+                                            <input type="text" class="form-control" name="Result" />
+                                        </td>*@
+                                        @*@if (row == 1)
+                                            {
+                                                <td rowspan="@TotalCount">
+                                                    <button type="button" name="Command" id="btnSave" onclick="Save()" value="SUMBIT" class="btn btn-primary btn-flat">Save</button>
+                                                </td>
+                                            }*@
+
+
+                                        @if (row == TotalCount)
+                                        {
+                                            row = 1;
+                                        }
+                                        else
+                                        {
+                                            row += 1;
+                                        }
+
+
+                                    </tr>
+
+
+
+                            }
+
+
+                        </tbody>
+                        <tfoot>
+
+                        </tfoot>
+
+                    </table>
+
+                </div>
+
+                <div class="row padding">
+                    <div class="col-xs-10 right">
+
+                        <button type="button" name="Command" id="btnSave" onclick="Save()" value="SUMBIT" class="btn btn-primary btn-flat">Submit</button>
+
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+@*<script src="~/Scripts/jquery-ui-1.12.1.js"></script>
+    <link href="~/Content/jquery-ui-1.12.1.css" rel="stylesheet" />*@
+
+
+
+
+
+
+
+<script>
+    function Save() {
+        debugger;
+        var CheckListResult = [];
+        var i = 0;
+        var J = 0;
+        var ExamId = $("#ExamId").val();
+        var WrittenBy = $("#WrittenBy").val();
+        var EmpName = $("#EmpName").val();
+        var SectionId = $("#SectionId").val();
+        var ModuleId = $("#ModuleId").val();
+        var StationId = $("#StationId").val();
+        var CategoryId = $("#CategoryId").val();
+
+        if (ExamId != 0 && WrittenBy != "" && EmpName != "" && SectionId != 0 && ModuleId != 0 && StationId != 0 && CategoryId != 0) {
+            var isValid = true; // Flag to check overall validity
+
+            $("table tbody tr").each(function () {
+                var $tds = $(this).find('td');
+                var ChoiceId = $tds.eq(0).text().trim();
+                var Valuee = $tds.eq(3).find('input').val();
+
+                // Validate input
+                if (Valuee === "") {
+                    $('#' + ChoiceId).css("border", '1px solid red');
+                    isValid = false; // Mark as invalid
+                } else {
+                    $('#' + ChoiceId).css("border", '1px solid green');
+
+
+                }
+                if ((ChoiceId != 0 && Valuee != null)) {
+                    CheckListResult.push({ 'ChoiceId': ChoiceId, 'Valuee': Valuee }); // Only push if valid
+                }
+            });
+
+            if (isValid && CheckListResult.length > 0) {
+                var reqListObj = {
+                    CheckListExamResults: CheckListResult,
+                    ExamId: ExamId,
+                    WrittenBy: WrittenBy,
+                    EmpName: EmpName,
+                    SectionId: SectionId,
+                    ModuleId: ModuleId,
+                    StationId: StationId,
+                    CategoryId: CategoryId,
+                };
+
+                $.ajax({
+                    type: "POST",
+                    contentType: "application/json; charset=utf-8",
+                    url: "/TeamEmployee/SaveMutliskillCheckListExam",
+                    data: JSON.stringify(reqListObj),
+                    success: function () {
+                        //  $("#btnSearch").click();
+                        // location.reload();
+                        $("#ExamId").val(0);
+                        $("#WrittenBy").val('');
+                        $("#EmpName").val('');
+                        $("#SectionId").val(0);
+                        $("#ModuleId").val(0);
+                        $("#StationId").val(0);
+                        $("#CategoryId").val(0);
+                        window.location.reload();
+                        //window.history.go(0);
+                    },
+                    error: function () {
+                        alert('Exam Details Saved SuccessFully.');
+                        window.location.href = "/Reports/MultiSkillReport";
+                    }
+                });
+            } else {
+                alert("Please answer all Questions.");
+            }
+        } else {
+            alert("Please select an Exam ID.");
+        }
+    }
+
+
+
+</script>
+
+
+
+
+
+
+@*<script>
+        function ddlModuleChanged() {
+            debugger;
+            var ModuleId = $('#Module').val();
+            // var ShiftId = $('#ShiftId').val();
+            if (ModuleId != '') {
+                $.ajax({
+                    type: "POST",
+                    contentType: "application/json; charset=utf-8",
+                    url: "/TeamEmployee/GetStagesById",
+                    data: "{'ModuleId':'" + ModuleId + "'}",
+                    success: function (data) {
+                        var $dropdown = $("#Stage");
+                        $dropdown.empty();
+                        $dropdown.eq(0).append($("<option></option>").val("").text("Select Stage"));
+                        $.each(JSON.parse(data), function () {
+                            $dropdown.append($("<option />").val(this.StageId).text(this.StageName));
+                        });
+                    },
+                    error: function () {
+                        alert('Get Locations Error');
+                    }
+
+                })
+            } else {
+                alert("Please select Module");
+            }
+
+        }
+    </script>*@
+
+
+

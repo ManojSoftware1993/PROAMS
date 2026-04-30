@@ -1,0 +1,192 @@
+﻿
+@model AssetManagementSystem.Models.MeterialDescriptionModelView
+
+@{
+    ViewBag.Title = "Meterial";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@Html.Partial("_ErrorMessage")
+
+@using (Html.BeginForm("Meterial", "Master", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", onsubmit = "showLoader(this);" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card card-warning">
+                    <div class="card-header">
+                        <h3 class="card-title">Material Description</h3>
+                    </div>
+
+                    <div class="card-body">
+
+
+                        <div class="row">
+
+                            <div class="col-sm-6">
+
+                                <div class="form-group">
+                                    <label>Project</label>
+                                    @Html.DropDownListFor(x => x.ProjectId, new SelectList(Model.Projects, "ProjectId", "ProjectName", 0), "--select Project--", new { @class = "form-control", required = "true" })
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6">
+
+                                <div class="form-group">
+                                    <label>Usage Type</label>
+                                    @Html.DropDownListFor(x => x.UsageId, new SelectList(Model.UsageTypes, "UsageId", "Type", 0), "--select Usage Type--", new { @class = "form-control", required = "true" })
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6">
+
+                                <div class="form-group">
+                                    <label>Material Description</label>
+                                    @Html.TextBoxFor(model => model.Material, "", new { @type = "Material Description", @class = "form-control", @required = "true" })
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6">
+
+                                <div class="form-group">
+                                    <label>UOM</label>
+                                    @Html.TextBoxFor(model => model.UOM, "", new { @type = "UOM", @class = "form-control", @required = "true" })
+                                </div>
+                            </div>
+
+                            @*<div class="col-sm-6">
+
+                                    <div class="form-group">
+                                        <label>Unit Price</label>
+                                        @Html.TextBoxFor(model => model.UnitPrice, "", new { @type = "Unit Price", @class = "form-control", @required = "true" })
+                                    </div>
+                                </div>*@
+
+                            @*<div class="col-sm-6">
+
+                                    <div class="form-group">
+                                        <label>GST</label>
+                                        @Html.TextBoxFor(model => model.GST, "", new { @type = "GST", @class = "form-control", @required = "true" })
+                                    </div>
+                                </div>*@
+                            <div class="col-sm-6">
+
+                                <div class="form-group">
+                                    <label>Vendor</label>
+                                    @Html.TextBoxFor(model => model.Vendor, "", new { @type = "Vendor", @class = "form-control", @required = "true" })
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6">
+
+                                <div class="form-group">
+                                    <label>Unit Price</label>
+                                    @Html.TextBoxFor(model => model.UnitPrice, "", new { @type = "Unit Price", @class = "form-control", @required = "true" })
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6">
+
+                                <div class="form-group">
+                                    <label>GST</label>
+                                    @Html.TextBoxFor(model => model.GST, "", new { @type = "GST", @class = "form-control", @required = "true" })
+                                </div>
+                            </div>
+                        </div>
+                        @*<div class="form-group">
+                                <label>Choose File:</label>
+                                <div class="input-group">
+                                    <div class="custom-file">
+                                        <input type="file" id="fileupload" name="fileupload" class="custom-file-input" />
+                                        <label class="custom-file-label"></label>
+                                    </div>
+                                    <div class="input-group-append">
+                                        <input type="submit" id="btnUpload" class="btn btn-secondary" value="Upload" />
+                                    </div>
+                                </div>
+                            </div>*@
+                        <div class="row">
+                            <div class="col-xs-4">
+
+                            </div>
+                            <div class="col-xs-4">
+                                <button type="submit" class="btn btn-primary">Submit</button>
+                                @*@btn btn-success btn-block btn-flat@*@
+                            </div>
+                            <!-- /.col -->
+                            <div class="col-xs-4">
+
+                            </div>
+                            <!-- /.col -->
+                        </div>
+                        @*<div class="row">
+                                <div class="col-xs-2">
+
+                                </div>
+                                <div class="col-xs-8">
+                                    <h3 class="text-danger">@ViewBag.ResultMessage</h3>
+                                </div>
+                                <!-- /.col -->
+                                <div class="col-xs-2">
+
+                                </div>
+                                <!-- /.col -->
+                            </div>*@
+
+                        <div class="card-body" style="display: block;">
+                            <div class="card-body">
+
+
+                                <table id="example1" class="table table-bordered table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Project</th>
+                                            <th>Material</th>
+                                            <th>UOM</th>
+                                            <th>Usage Type</th>
+                                            <th>Vendor</th>
+                                            <th>Unit Price</th>
+                                            <th>GST</th>
+                                            <th>Edit</th>
+                                            @*<th>Delete</th>*@
+
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+
+                                        @foreach (System.Data.DataRow dr in Model.dt.Rows)
+                                        {
+                                            <tr>
+                                                <td>@dr["ProjectName"]</td>
+                                                <td>@dr["Material"]</td>
+                                                <td>@dr["UOM"]</td>
+                                                <td>@dr["Type"]</td>
+                                                <td>@dr["Vendor"]</td>
+                                                <td>@dr["UnitPrice"]</td>
+                                                <td>@dr["GST"]</td>
+                                                <td><a href="@Url.Action("MeterialEdit", "Master", new { MaterialId = @dr["MaterialId"] })"><i class="fas fa-edit" style="color: #a66426;"></i></a></td>
+                                                @*<td><a href="@Url.Action("MeterialDelete", "Master", new { MaterialId = @dr["MaterialId"] })"><i class='fas fa-trash ' style='color:red'></i></a></td>*@
+                                            </tr>
+                                        }
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+}
+

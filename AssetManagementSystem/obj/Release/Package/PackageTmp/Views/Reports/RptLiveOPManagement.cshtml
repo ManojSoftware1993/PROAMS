@@ -1,0 +1,802 @@
+﻿@*@model AssetManagementSystem.Models.LiveOPManagementModelView
+@{
+    ViewBag.Title = "RptLiveOPManagement";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .padding {
+        padding: 10px;
+    }
+
+    #example1_wrapper {
+        overflow: auto;
+    }
+
+    .table-container {
+        max-height: 500px; 
+        overflow-y: auto; 
+        border: 1px solid #ccc;
+    }
+
+    .table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+        .table thead th {
+            position: sticky;
+            top: 0;
+            background-color: #f9f9f9; 
+            z-index: 10; 
+            border-bottom: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+
+        .table tbody td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+
+    .custom-date {
+        position: relative;
+        top: 100%;
+        left: 0;
+        background-color: #fff;
+        border: 1px solid #ccc;
+        padding: 5px;
+        z-index: 1000;
+    }
+</style>
+
+@using (Html.BeginForm("RptLiveOPManagement", "Reports", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", onsubmit = "showLoader(this);" }))
+{
+   
+    <div class="card card-primary">
+        <div class="box-header">
+            <h3 class="box-title">Live OP Management report</h3>
+            
+        </div>
+
+        <div class="box-body">
+            <div class="box padding">
+                <div class="row" style="padding-top:15px">
+                    <div class="col-lg-10 col-md-12 col-sm-12 col-xs-12">
+
+                        <div class="form-group">
+                            <div class="row">
+
+
+
+                                <div class="col-lg-4 col-md-3 col-sm-3 col-xs-12">
+                                    @Html.TextBoxFor(model => model.FromDate, new { @class = "form-control", @type = "date" })
+                                </div>
+
+                                <div class="col-lg-4 col-md-3 col-sm-3 col-xs-12">
+                                    @Html.TextBoxFor(model => model.ToDate, new { @class = "form-control", @type = "date" })
+                                </div>
+
+
+
+
+                                <div class="col-lg-2 col-md-3 col-sm-1 col-xs-12">
+
+                                    <button type="submit" class="btn btn-success" name="Command" value="Search" id="btnSearch">Search</button>
+                                </div>
+                                <br />
+                                
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="row padding">
+                <table class="table table-bordered table-hover" role="grid" aria-describedby="example3_info" id="QuastionTable">
+                    <thead>
+                        <tr role="row">
+                            <th>
+                                SNO
+                            </th>
+                            <th>
+                                Audit date
+                            </th>
+                            <th>
+                                Audit week
+                            </th>
+                            <th>
+                                Audit month
+                            </th>
+                            <th>
+                                Id No
+                            </th>
+                            <th>
+                                Name
+                            </th>
+                            <th>
+                                Line/Shift
+                            </th>
+                            <th>
+                                Section
+                            </th>
+                            <th>
+                                Module
+                            </th>
+                            <th>
+                                Station
+                            </th>
+                            <th>
+                                E-IPQC
+                            </th>
+                            <th>
+                                E-5S
+                            </th>
+                            <th>
+                                E-FA
+                            </th>
+                            <th>
+                                SOP/POR
+                            </th>
+                            <th>
+                                E-A2 MIL
+                            </th>
+                            <th>
+                                TOTAL
+                            </th>
+
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                        @foreach (System.Data.DataRow item in Model.dtReports.Rows)
+                        {
+                            <tr>
+                                <td>
+                                    @item["SNO"].ToString()
+                                </td>
+                                <td>
+                                    @Convert.ToDateTime(item["AuditDate"]).ToString("dd-MM-yyyy")
+                                </td>
+                                <td>
+                                    @item["AuditWeek"].ToString()
+                                </td>
+                                <td>
+                                    @item["AuditMonth"].ToString()
+                                </td>
+                                <td>
+                                    @item["EmpId2"].ToString()
+                                </td>
+                                <td>
+                                    @item["EmpName2"].ToString()
+                                </td>
+                                <td>
+                                    @item["LineShift2"].ToString()
+                                </td>
+                                <td>
+                                    @item["SectionName"].ToString()
+                                </td>
+                                <td>
+                                    @item["ModuleName"].ToString()
+                                </td>
+                                <td>
+                                    @item["StationName"].ToString()
+                                </td>
+                                <td>
+                                    @item["NGCount_TrapTest"].ToString()
+                                </td>
+                                <td>
+                                    @item["NGCount_LineLeader"].ToString()
+                                </td>
+                                <td>
+                                    0
+                                </td>
+                                <td>
+                                    @item["NGCount_QualityAudit"].ToString()
+                                </td>
+                                <td>
+                                    0
+                                </td>
+                                <td>
+                                    @item["TotalNG2"].ToString()
+                                </td>
+                            </tr>
+                        }
+
+
+                    </tbody>
+                    <tfoot>
+
+                    </tfoot>
+
+                </table>
+
+
+
+
+
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+}
+
+<script src="~/Scripts/jquery-ui-1.12.1.js"></script>
+<link href="~/Content/jquery-ui-1.12.1.css" rel="stylesheet" />*@
+
+
+@*@model AssetManagementSystem.Models.LiveOPManagementModelView
+@{
+    ViewBag.Title = "RptLiveOPManagement";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+
+<style>
+    .padding {
+        padding: 10px;
+    }
+
+    .table-container {
+        max-height: 500px; /* fixed height */
+        overflow-y: auto;
+        border: 1px solid #ccc;
+        position: relative;
+    }
+
+    .table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+        .table thead th {
+            position: sticky;
+            top: 0;
+            background-color: #f9f9f9;
+            z-index: 10;
+            border-bottom: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+
+        .table tbody td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        /* Sticky footer */
+        .table tfoot th {
+            position: sticky;
+            bottom: 0;
+            background-color: #f1f1f1;
+            border-top: 2px solid #ddd;
+            z-index: 10;
+            padding: 10px;
+        }
+</style>
+
+@using (Html.BeginForm("RptLiveOPManagement", "Reports", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", onsubmit = "showLoader(this);" }))
+{
+    <div class="card card-primary">
+        <div class="box-header">
+            <h3 class="box-title">Live OP Management report</h3>
+        </div>
+
+        <div class="box-body">
+            <div class="box padding">
+                <div class="row" style="padding-top:15px">
+                    <div class="col-lg-10 col-md-12 col-sm-12 col-xs-12">
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-lg-4 col-md-3 col-sm-3 col-xs-12">
+                                    @Html.TextBoxFor(model => model.FromDate, new { @class = "form-control", @type = "date" })
+                                </div>
+                                <div class="col-lg-4 col-md-3 col-sm-3 col-xs-12">
+                                    @Html.TextBoxFor(model => model.ToDate, new { @class = "form-control", @type = "date" })
+                                </div>
+                                <div class="col-lg-2 col-md-3 col-sm-1 col-xs-12">
+                                    <button type="submit" class="btn btn-success" name="Command" value="Search" id="btnSearch">Search</button>
+                                </div>
+                                <br />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row padding">
+                <div class="table-container">
+                    <table class="table table-bordered table-hover" id="QuastionTable">
+                        <thead>
+                            <tr>
+                                <th>SNO</th>
+                                <th>Audit date</th>
+                                <th>Audit week</th>
+                                <th>Audit month</th>
+                                <th>Id No</th>
+                                <th>Name</th>
+                                <th>Line/Shift</th>
+                                <th>Section</th>
+                                <th>Module</th>
+                                <th>Station</th>
+                                <th>E-IPQC</th>
+                                <th>E-5S</th>
+                                <th>E-FA</th>
+                                <th>SOP/POR</th>
+                                <th>E-A2 MIL</th>
+                                <th>TOTAL</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (System.Data.DataRow item in Model.dtReports.Rows)
+                            {
+                                <tr>
+                                    <td>@item["SNO"]</td>
+                                    <td>@Convert.ToDateTime(item["AuditDate"]).ToString("dd-MM-yyyy")</td>
+                                    <td>@item["AuditWeek"]</td>
+                                    <td>@item["AuditMonth"]</td>
+                                    <td>@item["EmpId2"]</td>
+                                    <td>@item["EmpName2"]</td>
+                                    <td>@item["LineShift2"]</td>
+                                    <td>@item["SectionName"]</td>
+                                    <td>@item["ModuleName"]</td>
+                                    <td>@item["StationName"]</td>
+                                    <td>@item["NGCount_TrapTest"]</td>
+                                    <td>@item["NGCount_LineLeader"]</td>
+                                    <td>0</td>
+                                    <td>@item["NGCount_QualityAudit"]</td>
+                                    <td>0</td>
+                                    <td>@item["TotalNG2"]</td>
+                                </tr>
+                            }
+                        </tbody>
+                        
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<script src="~/Scripts/jquery-ui-1.12.1.js"></script>
+<link href="~/Content/jquery-ui-1.12.1.css" rel="stylesheet" />
+
+<script>
+    $(document).ready(function () {
+        $('#QuastionTable').DataTable({
+            "paging": true,
+            "pageLength": 10,
+            "lengthMenu": [5, 10, 25, 50],
+            "ordering": true,
+            "info": true,
+            "searching": true,
+            "scrollY": "450px",
+            "scrollCollapse": true,
+            "scrollX": true,
+            "autoWidth": false,
+            "order": [[1, "desc"]],
+            "footerCallback": function (row, data, start, end, display) {
+                var api = this.api();
+                var intVal = function (i) {
+                    return typeof i === 'string' ? i.replace(/[\$,]/g, '') * 1 :
+                           typeof i === 'number' ? i : 0;
+                };
+
+                // Sum numeric columns (E-IPQC = 10, E-5S = 11, E-FA = 12, SOP/POR = 13, E-A2 MIL = 14, TOTAL = 15)
+                for (var col = 10; col <= 15; col++) {
+                    var total = api
+                        .column(col, { page: 'current' })
+                        .data()
+                        .reduce(function (a, b) {
+                            return intVal(a) + intVal(b);
+                        }, 0);
+                    $(api.column(col).footer()).html(total);
+                }
+            }
+        });
+    });
+</script>*@
+
+@*@model AssetManagementSystem.Models.LiveOPManagementModelView
+@{
+    ViewBag.Title = "RptLiveOPManagement";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+
+<style>
+    .padding {
+        padding: 10px;
+    }
+
+    .table-container {
+        max-height: 500px; /* fixed height */
+        overflow-y: auto;
+        border: 1px solid #ccc;
+        position: relative;
+    }
+
+    .table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+        .table thead th, .table tfoot th {
+            position: sticky;
+            background-color: #f9f9f9;
+            z-index: 10;
+            border-bottom: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+
+        .table thead th {
+            top: 0;
+        }
+
+        .table tfoot th {
+            bottom: 0;
+            border-top: 2px solid #ddd;
+        }
+
+        .table tbody td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+</style>
+
+@using (Html.BeginForm("RptLiveOPManagement", "Reports", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", onsubmit = "showLoader(this);" }))
+{
+    <div class="card card-primary">
+        <div class="box-header">
+            <h3 class="box-title">Live OP Data Tracking sheet</h3>
+        </div>
+
+        <div class="box-body">
+            <div class="box padding">
+                <div class="row" style="padding-top:15px">
+                    <div class="col-lg-10 col-md-12 col-sm-12 col-xs-12">
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-lg-4 col-md-3 col-sm-3 col-xs-12">
+                                    @Html.TextBoxFor(model => model.FromDate, new { @class = "form-control", @type = "date" })
+                                </div>
+                                <div class="col-lg-4 col-md-3 col-sm-3 col-xs-12">
+                                    @Html.TextBoxFor(model => model.ToDate, new { @class = "form-control", @type = "date" })
+                                </div>
+                                <div class="col-lg-2 col-md-3 col-sm-1 col-xs-12">
+                                    <button type="submit" class="btn btn-success" name="Command" value="Search" id="btnSearch">Search</button>
+                                </div>
+                                <br />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row padding">
+                <div class="table-container">
+                    <table class="table table-bordered table-hover" id="QuastionTable">
+                        <thead>
+                            <tr>
+                                <th>SNO</th>
+                                <th>Audit date</th>
+                                <th>Audit week</th>
+                                <th>Audit month</th>
+                                <th>Id No</th>
+                                <th>Name</th>
+                                <th>Line/Shift</th>
+                                <th>Section</th>
+                                <th>Module</th>
+                                <th>Station</th>
+                                <th>E-IPQC</th>
+                                <th>E-5S</th>
+                                <th>E-FA</th>
+                                <th>SOP/POR</th>
+                                <th>E-A2 MIL</th>
+                                <th>TOTAL</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (System.Data.DataRow item in Model.dtReports.Rows)
+                            {
+                                <tr>
+                                    <td>@item["SNO"]</td>
+                                    <td>@Convert.ToDateTime(item["AuditDate"]).ToString("dd-MM-yyyy")</td>
+                                    <td>@item["AuditWeek"]</td>
+                                    <td>@item["AuditMonth"]</td>
+                                    <td>@item["EmpId2"]</td>
+                                    <td>@item["EmpName2"]</td>
+                                    <td>@item["LineShift2"]</td>
+                                    <td>@item["SectionName"]</td>
+                                    <td>@item["ModuleName"]</td>
+                                    <td>@item["StationName"]</td>
+                                    <td>@item["NGCount_TrapTest"]</td>
+                                    <td>@item["NGCount_LineLeader"]</td>
+                                    <td>0</td>
+                                    <td>@item["NGCount_QualityAudit"]</td>
+                                    <td>0</td>
+                                    <td>@item["TotalNG2"]</td>
+                                </tr>
+                            }
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <th>SNO</th>
+                                <th>Audit date</th>
+                                <th>Audit week</th>
+                                <th>Audit month</th>
+                                <th>Id No</th>
+                                <th>Name</th>
+                                <th>Line/Shift</th>
+                                <th>Section</th>
+                                <th>Module</th>
+                                <th>Station</th>
+                                <th>E-IPQC</th>
+                                <th>E-5S</th>
+                                <th>E-FA</th>
+                                <th>SOP/POR</th>
+                                <th>E-A2 MIL</th>
+                                <th>TOTAL</th>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<script src="~/Scripts/jquery-ui-1.12.1.js"></script>
+<link href="~/Content/jquery-ui-1.12.1.css" rel="stylesheet" />
+
+<script>
+    $(document).ready(function () {
+        $('#QuastionTable').DataTable({
+            "paging": true,
+            "pageLength": 10,
+            "lengthMenu": [5, 10, 25, 50],
+            "ordering": true,
+            "info": true,
+            "searching": true,
+            "scrollY": "450px",
+            "scrollCollapse": true,
+            "scrollX": true,
+            "autoWidth": false,
+            "order": [[1, "desc"]],
+            "fixedHeader": true
+        });
+    });
+</script>*@
+
+@model AssetManagementSystem.Models.LiveOPManagementModelView
+@{
+    ViewBag.Title = "RptLiveOPManagement";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+<link href="~/Content/jquery-ui-1.12.1.css" rel="stylesheet" />
+
+<style>
+    .report-container {
+        padding: 15px;
+    }
+
+    .filter-section {
+        background-color: #f8f9fa;
+        border-radius: 5px;
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+
+    .table-container {
+        border: 1px solid #dee2e6;
+        border-radius: 5px;
+        overflow: hidden;
+    }
+
+    .table thead th {
+        position: sticky;
+        top: 0;
+        background-color: #f9f9f9;
+        z-index: 10;
+        border-bottom: 2px solid #dee2e6;
+        padding: 12px;
+        text-align: left;
+    }
+
+    .table tbody td {
+        padding: 10px;
+        border-bottom: 1px solid #dee2e6;
+        vertical-align: middle;
+    }
+
+    .table tfoot th {
+        background-color: #f1f1f1;
+        border-top: 2px solid #dee2e6;
+        padding: 10px;
+        font-weight: bold;
+    }
+
+    .card-header {
+        background-color: #007bff;
+        color: white;
+        padding: 12px 20px;
+        border-radius: 5px 5px 0 0 !important;
+    }
+
+    .btn-search {
+        min-width: 100px;
+    }
+
+    .date-filter {
+        margin-bottom: 15px;
+    }
+
+    /* Ensure table fits within container */
+    #LiveOPTable {
+        width: 100% !important;
+        margin: 0;
+    }
+
+    /* Remove DataTables scroll elements */
+    .dataTables_scroll {
+        display: none;
+    }
+
+    /* Custom styling for pagination and info */
+    .dataTables_info, .dataTables_paginate {
+        padding: 10px 0;
+    }
+</style>
+
+<div class="card card-primary">
+    <div class="card-header">
+        <h3 class="card-title">Live OP Data Tracking Sheet</h3>
+    </div>
+
+    <div class="card-body report-container">
+        @using (Html.BeginForm("RptLiveOPManagement", "Reports", FormMethod.Post,
+            new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", onsubmit = "showLoader(this);" }))
+        {
+            <div class="filter-section">
+                <div class="row">
+                    <div class="col-md-5 col-lg-4 date-filter">
+                        <div class="form-group">
+                            <label>From Date</label>
+                            @Html.TextBoxFor(model => model.FromDate, new { @class = "form-control", @type = "date" })
+                        </div>
+                    </div>
+
+                    <div class="col-md-5 col-lg-4 date-filter">
+                        <div class="form-group">
+                            <label>To Date</label>
+                            @Html.TextBoxFor(model => model.ToDate, new { @class = "form-control", @type = "date" })
+                        </div>
+                    </div>
+
+                    <div class="col-md-2 col-lg-2" style="padding-top: 32px">
+                        <button type="submit" class="btn btn-success btn-search" name="Command" value="Search" id="btnSearch">
+                            Search
+                        </button>
+                    </div>
+                </div>
+            </div>
+        }
+
+        <div class="table-container">
+            <table class="table table-bordered table-hover" id="LiveOPTable">
+                <thead>
+                    <tr>
+                        <th>SNO</th>
+                        <th>Audit Date</th>
+                        <th>Audit Week</th>
+                        <th>Audit Month</th>
+                        <th>ID No</th>
+                        <th>Name</th>
+                        <th>Line/Shift</th>
+                        <th>Section</th>
+                        <th>Module</th>
+                        <th>Station</th>
+                        <th>E-IPQC</th>
+                        <th>E-5S</th>
+                        <th>E-FA</th>
+                        <th>SOP/POR</th>
+                        <th>E-A2 MIL</th>
+                        <th>TOTAL</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (System.Data.DataRow item in Model.dtReports.Rows)
+                    {
+                        <tr>
+                            <td>@item["SNO"]</td>
+                            <td>@Convert.ToDateTime(item["AuditDate"]).ToString("dd-MM-yyyy")</td>
+                            <td>@item["AuditWeek"]</td>
+                            <td>@item["AuditMonth"]</td>
+                            <td>@item["EmpId2"]</td>
+                            <td>@item["EmpName2"]</td>
+                            <td>@item["LineShift2"]</td>
+                            <td>@item["SectionName"]</td>
+                            <td>@item["ModuleName"]</td>
+                            <td>@item["StationName"]</td>
+                            <td>@item["NGCount_TrapTest"]</td>
+                            <td>@item["NGCount_LineLeader"]</td>
+                            <td>0</td>
+                            <td>@item["NGCount_QualityAudit"]</td>
+                            <td>0</td>
+                            <td>@item["TotalNG2"]</td>
+                        </tr>
+                    }
+                </tbody>
+                @*<tfoot>
+                    <tr>
+                        <th colspan="10" style="text-align:right">Total:</th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                    </tr>
+                </tfoot>*@
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="~/Scripts/jquery-ui-1.12.1.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            var table = $('#LiveOPTable').DataTable({
+                "paging": true,
+                "pageLength": 10,
+                "lengthMenu": [5, 10, 25, 50],
+                "ordering": true,
+                "info": true,
+                "searching": true,
+                "autoWidth": false,
+                "order": [[1, "desc"]],
+                "dom": '<"top"lf>rt<"bottom"ip><"clear">',
+                "footerCallback": function (row, data, start, end, display) {
+                    var api = this.api();
+
+                    // Function to remove commas and convert to number
+                    var intVal = function (i) {
+                        return typeof i === 'string' ?
+                            i.replace(/[^\d.-]/g, '') * 1 :
+                            typeof i === 'number' ? i : 0;
+                    };
+
+                    // Calculate totals for numeric columns (indexes 10-15)
+                    for (var col = 10; col <= 15; col++) {
+                        var total = api
+                            .column(col, { page: 'current' })
+                            .data()
+                            .reduce(function (a, b) {
+                                return intVal(a) + intVal(b);
+                            }, 0);
+
+                        // Update footer
+                        $(api.column(col).footer()).html(total.toFixed(0));
+                    }
+                }
+            });
+        });
+    </script>
+}

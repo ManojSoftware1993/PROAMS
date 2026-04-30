@@ -1,0 +1,47 @@
+G:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\DataObjectLayer\bin\Debug\DataObjectLayer.dll
+G:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\DataObjectLayer\bin\Debug\DataObjectLayer.pdb
+G:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\DataObjectLayer\obj\Debug\DataObjectLayer.csprojResolveAssemblyReference.cache
+G:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\DataObjectLayer\obj\Debug\DataObjectLayer.dll
+G:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\DataObjectLayer\obj\Debug\DataObjectLayer.pdb
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\DataObjectLayer\bin\Debug\DataObjectLayer.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\DataObjectLayer\bin\Debug\DataObjectLayer.pdb
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\DataObjectLayer\obj\Debug\DataObjectLayer.csprojResolveAssemblyReference.cache
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\DataObjectLayer\obj\Debug\DataObjectLayer.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\DataObjectLayer\obj\Debug\DataObjectLayer.pdb
+D:\MyProject\ProductionAMS\AssetManagementSystem\DataObjectLayer\bin\Debug\DataObjectLayer.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\DataObjectLayer\bin\Debug\DataObjectLayer.pdb
+D:\MyProject\ProductionAMS\AssetManagementSystem\DataObjectLayer\obj\Debug\DataObjectLayer.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\DataObjectLayer\obj\Debug\DataObjectLayer.pdb
+E:\2063694\MyProject\ProductionAMS\AssetManagementSystem\DataObjectLayer\bin\Debug\DataObjectLayer.dll
+E:\2063694\MyProject\ProductionAMS\AssetManagementSystem\DataObjectLayer\bin\Debug\DataObjectLayer.pdb
+E:\2063694\MyProject\ProductionAMS\AssetManagementSystem\DataObjectLayer\obj\Debug\DataObjectLayer.csprojResolveAssemblyReference.cache
+E:\2063694\MyProject\ProductionAMS\AssetManagementSystem\DataObjectLayer\obj\Debug\DataObjectLayer.dll
+E:\2063694\MyProject\ProductionAMS\AssetManagementSystem\DataObjectLayer\obj\Debug\DataObjectLayer.pdb
+E:\MyProjects(203684)\ProductionAMS\AssetManagementSystem\DataObjectLayer\bin\Debug\DataObjectLayer.dll
+E:\MyProjects(203684)\ProductionAMS\AssetManagementSystem\DataObjectLayer\bin\Debug\DataObjectLayer.pdb
+E:\MyProjects(203684)\ProductionAMS\AssetManagementSystem\DataObjectLayer\obj\Debug\DataObjectLayer.dll
+E:\MyProjects(203684)\ProductionAMS\AssetManagementSystem\DataObjectLayer\obj\Debug\DataObjectLayer.pdb
+E:\MyProjects(203684)\ProductionAMS\AssetManagementSystem\DataObjectLayer\obj\Debug\DataObjectLayer.csprojResolveAssemblyReference.cache
+D:\AssetManagementSystem\AssetManagementSystem\DataObjectLayer\bin\Debug\DataObjectLayer.dll
+D:\AssetManagementSystem\AssetManagementSystem\DataObjectLayer\bin\Debug\DataObjectLayer.pdb
+D:\AssetManagementSystem\AssetManagementSystem\DataObjectLayer\obj\Debug\DataObjectLayer.dll
+D:\AssetManagementSystem\AssetManagementSystem\DataObjectLayer\obj\Debug\DataObjectLayer.pdb
+E:\MyProject\AssetManagementSystem\AssetManagementSystem\DataObjectLayer\bin\Debug\DataObjectLayer.dll
+E:\MyProject\AssetManagementSystem\AssetManagementSystem\DataObjectLayer\bin\Debug\DataObjectLayer.pdb
+E:\MyProject\AssetManagementSystem\AssetManagementSystem\DataObjectLayer\obj\Debug\DataObjectLayer.dll
+E:\MyProject\AssetManagementSystem\AssetManagementSystem\DataObjectLayer\obj\Debug\DataObjectLayer.pdb
+D:\Old Data\MyProject\AssetManagementSystem\AssetManagementSystem\DataObjectLayer\bin\Debug\DataObjectLayer.dll
+D:\Old Data\MyProject\AssetManagementSystem\AssetManagementSystem\DataObjectLayer\bin\Debug\DataObjectLayer.pdb
+D:\Old Data\MyProject\AssetManagementSystem\AssetManagementSystem\DataObjectLayer\obj\Debug\DataObjectLayer.dll
+D:\Old Data\MyProject\AssetManagementSystem\AssetManagementSystem\DataObjectLayer\obj\Debug\DataObjectLayer.pdb
+D:\Old Data\MyProject\AssetManagementSystem\AssetManagementSystem\DataObjectLayer\obj\Debug\DataObjectLayer.csprojResolveAssemblyReference.cache
+D:\New Hemanth\AssetManagementSystem\AssetManagementSystem\AssetManagementSystem\DataObjectLayer\bin\Debug\DataObjectLayer.dll
+D:\New Hemanth\AssetManagementSystem\AssetManagementSystem\AssetManagementSystem\DataObjectLayer\bin\Debug\DataObjectLayer.pdb
+D:\New Hemanth\AssetManagementSystem\AssetManagementSystem\AssetManagementSystem\DataObjectLayer\obj\Debug\DataObjectLayer.dll
+D:\New Hemanth\AssetManagementSystem\AssetManagementSystem\AssetManagementSystem\DataObjectLayer\obj\Debug\DataObjectLayer.pdb
+D:\Old Data\MyProject\AssetManagementSystem\DataObjectLayer\bin\Debug\DataObjectLayer.dll
+D:\Old Data\MyProject\AssetManagementSystem\DataObjectLayer\bin\Debug\DataObjectLayer.pdb
+D:\Old Data\MyProject\AssetManagementSystem\DataObjectLayer\obj\Debug\DataObjectLayer.csproj.AssemblyReference.cache
+D:\Old Data\MyProject\AssetManagementSystem\DataObjectLayer\obj\Debug\DataObjectLayer.csproj.CoreCompileInputs.cache
+D:\Old Data\MyProject\AssetManagementSystem\DataObjectLayer\obj\Debug\DataObjectLayer.dll
+D:\Old Data\MyProject\AssetManagementSystem\DataObjectLayer\obj\Debug\DataObjectLayer.pdb

@@ -1,0 +1,56 @@
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\DataAccessLayer\bin\Release\DataAccessLayer.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\DataAccessLayer\bin\Release\DataAccessLayer.pdb
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\DataAccessLayer\bin\Release\DataObjectLayer.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\DataAccessLayer\bin\Release\DataObjectLayer.pdb
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\DataAccessLayer\obj\Release\DataAccessLayer.csprojResolveAssemblyReference.cache
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\DataAccessLayer\obj\Release\DataAccessLayer.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\DataAccessLayer\obj\Release\DataAccessLayer.pdb
+D:\MyProject\ProductionAMS\AssetManagementSystem\DataAccessLayer\bin\Release\DataAccessLayer.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\DataAccessLayer\bin\Release\DataAccessLayer.pdb
+D:\MyProject\ProductionAMS\AssetManagementSystem\DataAccessLayer\bin\Release\DataObjectLayer.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\DataAccessLayer\bin\Release\DataObjectLayer.pdb
+D:\MyProject\ProductionAMS\AssetManagementSystem\DataAccessLayer\obj\Release\DataAccessLayer.csprojResolveAssemblyReference.cache
+D:\MyProject\ProductionAMS\AssetManagementSystem\DataAccessLayer\obj\Release\DataAccessLayer.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\DataAccessLayer\obj\Release\DataAccessLayer.pdb
+E:\MyProjects(203684)\ProductionAMS\AssetManagementSystem\DataAccessLayer\bin\Release\DataAccessLayer.dll
+E:\MyProjects(203684)\ProductionAMS\AssetManagementSystem\DataAccessLayer\bin\Release\DataAccessLayer.pdb
+E:\MyProjects(203684)\ProductionAMS\AssetManagementSystem\DataAccessLayer\bin\Release\DataObjectLayer.dll
+E:\MyProjects(203684)\ProductionAMS\AssetManagementSystem\DataAccessLayer\bin\Release\DataObjectLayer.pdb
+E:\MyProjects(203684)\ProductionAMS\AssetManagementSystem\DataAccessLayer\obj\Release\DataAccessLayer.csprojResolveAssemblyReference.cache
+E:\MyProjects(203684)\ProductionAMS\AssetManagementSystem\DataAccessLayer\obj\Release\DataAccessLayer.dll
+E:\MyProjects(203684)\ProductionAMS\AssetManagementSystem\DataAccessLayer\obj\Release\DataAccessLayer.pdb
+E:\MyProject\AssetManagementSystem\AssetManagementSystem\DataAccessLayer\bin\Release\DataAccessLayer.dll
+E:\MyProject\AssetManagementSystem\AssetManagementSystem\DataAccessLayer\bin\Release\DataAccessLayer.pdb
+E:\MyProject\AssetManagementSystem\AssetManagementSystem\DataAccessLayer\bin\Release\DataObjectLayer.dll
+E:\MyProject\AssetManagementSystem\AssetManagementSystem\DataAccessLayer\bin\Release\DataObjectLayer.pdb
+E:\MyProject\AssetManagementSystem\AssetManagementSystem\DataAccessLayer\obj\Release\DataAccessLayer.csprojResolveAssemblyReference.cache
+E:\MyProject\AssetManagementSystem\AssetManagementSystem\DataAccessLayer\obj\Release\DataAccessLayer.dll
+E:\MyProject\AssetManagementSystem\AssetManagementSystem\DataAccessLayer\obj\Release\DataAccessLayer.pdb
+D:\AssetManagementSystem\AssetManagementSystem\DataAccessLayer\bin\Release\DataAccessLayer.dll
+D:\AssetManagementSystem\AssetManagementSystem\DataAccessLayer\bin\Release\DataAccessLayer.pdb
+D:\AssetManagementSystem\AssetManagementSystem\DataAccessLayer\bin\Release\DataObjectLayer.dll
+D:\AssetManagementSystem\AssetManagementSystem\DataAccessLayer\bin\Release\DataObjectLayer.pdb
+D:\AssetManagementSystem\AssetManagementSystem\DataAccessLayer\obj\Release\DataAccessLayer.csprojResolveAssemblyReference.cache
+D:\AssetManagementSystem\AssetManagementSystem\DataAccessLayer\obj\Release\DataAccessLayer.dll
+D:\AssetManagementSystem\AssetManagementSystem\DataAccessLayer\obj\Release\DataAccessLayer.pdb
+E:\AssetManagementSystem\AssetManagementSystem\DataAccessLayer\bin\Release\DataAccessLayer.dll
+E:\AssetManagementSystem\AssetManagementSystem\DataAccessLayer\bin\Release\DataAccessLayer.pdb
+E:\AssetManagementSystem\AssetManagementSystem\DataAccessLayer\bin\Release\DataObjectLayer.dll
+E:\AssetManagementSystem\AssetManagementSystem\DataAccessLayer\bin\Release\DataObjectLayer.pdb
+E:\AssetManagementSystem\AssetManagementSystem\DataAccessLayer\obj\Release\DataAccessLayer.csprojResolveAssemblyReference.cache
+E:\AssetManagementSystem\AssetManagementSystem\DataAccessLayer\obj\Release\DataAccessLayer.dll
+E:\AssetManagementSystem\AssetManagementSystem\DataAccessLayer\obj\Release\DataAccessLayer.pdb
+D:\Old Data\MyProject\AssetManagementSystem\AssetManagementSystem\DataAccessLayer\bin\Release\DataAccessLayer.dll
+D:\Old Data\MyProject\AssetManagementSystem\AssetManagementSystem\DataAccessLayer\bin\Release\DataAccessLayer.pdb
+D:\Old Data\MyProject\AssetManagementSystem\AssetManagementSystem\DataAccessLayer\bin\Release\DataObjectLayer.dll
+D:\Old Data\MyProject\AssetManagementSystem\AssetManagementSystem\DataAccessLayer\bin\Release\DataObjectLayer.pdb
+D:\Old Data\MyProject\AssetManagementSystem\AssetManagementSystem\DataAccessLayer\obj\Release\DataAccessLayer.csprojResolveAssemblyReference.cache
+D:\Old Data\MyProject\AssetManagementSystem\AssetManagementSystem\DataAccessLayer\obj\Release\DataAccessLayer.dll
+D:\Old Data\MyProject\AssetManagementSystem\AssetManagementSystem\DataAccessLayer\obj\Release\DataAccessLayer.pdb
+D:\Old Data\MyProject\AssetManagementSystem\DataAccessLayer\bin\Release\DataAccessLayer.dll
+D:\Old Data\MyProject\AssetManagementSystem\DataAccessLayer\bin\Release\DataAccessLayer.pdb
+D:\Old Data\MyProject\AssetManagementSystem\DataAccessLayer\bin\Release\DataObjectLayer.dll
+D:\Old Data\MyProject\AssetManagementSystem\DataAccessLayer\bin\Release\DataObjectLayer.pdb
+D:\Old Data\MyProject\AssetManagementSystem\DataAccessLayer\obj\Release\DataAccessLayer.csprojResolveAssemblyReference.cache
+D:\Old Data\MyProject\AssetManagementSystem\DataAccessLayer\obj\Release\DataAccessLayer.dll
+D:\Old Data\MyProject\AssetManagementSystem\DataAccessLayer\obj\Release\DataAccessLayer.pdb

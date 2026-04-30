@@ -1,0 +1,208 @@
+﻿@model AssetManagementSystem.Models.MeterialDescriptionModelView
+@{
+    ViewBag.Title = "MeterialEdit";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .form-control2 {
+        display: block;
+        width: 100%;
+        height: calc(2.25rem + 2px);
+        padding: .375rem .75rem;
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 1.5;
+        color: #495057;
+        background-color: #FFF;
+        background-clip: padding-box;
+        border: 1px solid #ced4da;
+        border-radius: .25rem;
+        box-shadow: inset 0 0 0 transparent;
+        transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+    }
+</style>
+@using (Html.BeginForm("MeterialEdit", "Master", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+
+                <div class="card card-warning">
+                    <div class="card-header">
+                        <h3 class="card-title">Material Description Edit</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <form action=".." method="post" class="form-inline">
+                                @Html.ValidationSummary(true)
+                                @Html.HiddenFor(model => model.MaterialId)
+                                @*<div class="form-group">
+
+                                    </div>*@
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label>Project:</label><br />
+
+                                        @Html.DropDownListFor(x => x.ProjectId, new SelectList(Model.Projects, "ProjectId", "ProjectName", 0), "--Select Project--", new { @class = "form-control", required = "required" })
+
+                                        @*<br />*@
+                                        @*@Html.ValidationMessageFor(model => model.ProjectId, "", new { @class = "text-danger" })
+                                            <span class="glyphicon glyphicon-user form-control-feedback"></span>*@
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label>Usage Type:</label><br />
+
+                                        @Html.DropDownListFor(x => x.UsageId, new SelectList(Model.UsageTypes, "UsageId", "Type", 0), "--Select Usage Type--", new { @class = "form-control", required = "required" })
+
+                                        @*<br />
+                                            @Html.ValidationMessageFor(model => model.ProjectId, "", new { @class = "text-danger" })
+                                            <span class="glyphicon glyphicon-user form-control-feedback"></span>*@
+
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label>Material Description:</label><br />
+
+                                        @*@Html.LabelFor(model => model.Material, new { @class = "form-control hidden-label", })*@
+                                        @Html.TextBoxFor(model => model.Material, new { placeholder = "Material Description", @class = "form-control", autocomplete = "off", @required = "true" })
+                                        @*@Html.EditorFor(model => model.Material, new { placeholder = "Material Description", @class = "form-control2", autocomplete = "off", @required = "true" })*@
+
+                                        @*@Html.ValidationMessageFor(model => model.Material, "", new { @class = "text-danger" })
+
+                                            <span class="glyphicon glyphicon-user form-control-feedback"></span>*@
+                                    </div>
+                                </div>
+
+
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label>UOM:</label><br />
+
+                                        @*@Html.LabelFor(model => model.UOM, new { @class = "form-control hidden-label", })*@
+                                        @Html.TextBoxFor(model => model.UOM, new { placeholder = "UOM", @class = "form-control", autocomplete = "off", @required = "true" })
+
+                                        @*@Html.ValidationMessageFor(model => model.Material, "", new { @class = "form-control" })*@
+
+                                        @*<span class="glyphicon glyphicon-user form-control-feedback"></span>*@
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label>Vendor:</label><br />
+
+                                        @*@Html.LabelFor(model => model.Vendor, new { @class = "form-control hidden-label", })*@
+                                        @Html.TextBoxFor(model => model.Vendor, new { placeholder = "Vendor", @class = "form-control", autocomplete = "off", @required = "true" })
+
+                                        @*@Html.ValidationMessageFor(model => model.Material, "", new { @class = "form-control" })
+
+                                            <span class="glyphicon glyphicon-user form-control-feedback"></span>*@
+                                    </div>
+
+                                    
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label>Unit Price:</label><br />
+
+                                        @*@Html.LabelFor(model => model.Vendor, new { @class = "form-control hidden-label", })*@
+                                        @Html.TextBoxFor(model => model.UnitPrice, new { placeholder = "Unit Price", @class = "form-control", autocomplete = "off", @required = "true" })
+
+                                        @*@Html.ValidationMessageFor(model => model.Material, "", new { @class = "form-control" })
+
+                <span class="glyphicon glyphicon-user form-control-feedback"></span>*@
+                                    </div>
+                                    
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label>GST:</label><br />
+
+                                        @*@Html.LabelFor(model => model.Vendor, new { @class = "form-control hidden-label", })*@
+                                        @Html.TextBoxFor(model => model.GST, new { placeholder = "GST", @class = "form-control", autocomplete = "off", @required = "true" })
+
+                                        @*@Html.ValidationMessageFor(model => model.Material, "", new { @class = "form-control" })
+
+                <span class="glyphicon glyphicon-user form-control-feedback"></span>*@
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label>Opening Balance:</label><br />
+
+                                        @*@Html.LabelFor(model => model.Vendor, new { @class = "form-control hidden-label", })*@
+                                        @Html.TextBoxFor(model => model.OpeningBalance, new { placeholder = "Opening Balance", @class = "form-control", autocomplete = "off", @required = "true" })
+
+                                        @*@Html.ValidationMessageFor(model => model.Material, "", new { @class = "form-control" })
+
+                <span class="glyphicon glyphicon-user form-control-feedback"></span>*@
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label>QPA:</label><br />
+
+                                        @*@Html.LabelFor(model => model.Vendor, new { @class = "form-control hidden-label", })*@
+                                        @Html.TextBoxFor(model => model.QPA, new { placeholder = "QPA", @class = "form-control", autocomplete = "off", @required = "true" })
+
+                                        @*@Html.ValidationMessageFor(model => model.Material, "", new { @class = "form-control" })
+
+                <span class="glyphicon glyphicon-user form-control-feedback"></span>*@
+                                    </div>
+                                </div>
+
+                                @*<div class="row">
+                                        <div class="col-xs-2">
+
+                                        </div>
+                                        <div class="col-xs-8">
+                                            <h3 class="text-danger">@ViewBag.ResultMessage</h3>
+                                        </div>
+                                        <!-- /.col -->
+                                        <div class="col-xs-2">
+
+                                        </div>
+                                        <!-- /.col -->
+                                    </div>*@
+
+                            </form>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-4">
+
+                            </div>
+                            <div class="col-xs-4">
+                                <button type="submit" class="btn btn-primary">Update</button>
+                            </div>
+
+                            <!-- /.col -->
+                            <div class="col-xs-4">
+
+                            </div>
+                            <!-- /.col -->
+                        </div>
+                    </div>
+
+
+                </div>
+            </div><!-- /.box-body -->
+        </div>
+
+    </div>
+
+
+}
+<script>
+    $(document).ready(function () {
+        $('input[name="Material"]').addClass('form-control');
+    });
+</script>
+
+
+

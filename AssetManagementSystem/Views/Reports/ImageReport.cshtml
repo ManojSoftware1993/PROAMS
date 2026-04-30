@@ -1,0 +1,190 @@
+﻿@model AssetManagementSystem.Models.RptImageModelView
+
+@{
+    ViewBag.Title = "ImageReport";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+
+
+<style>
+    .padding {
+        padding: 10px;
+    }
+
+    #example1_wrapper {
+        overflow: auto;
+    }
+</style>
+
+@using (Html.BeginForm("ImageReport", "Reports"))
+{
+    @Html.AntiForgeryToken()
+    <div class="box box-solid box-default">
+        <div class="box-header">
+            <h3 class="box-title">ARR Report</h3>
+        </div>
+
+        @{
+    Html.RenderPartial("_ErrorMessage");
+        }
+        <div class="box-body">
+            <div class="box padding">
+                <div class="row" style="padding-top:15px">
+                    <div class="col-lg-10 col-md-12 col-sm-12 col-xs-12">
+                        <div class="form-group">
+                            <div class="row">
+                            <div class="col-lg-4 col-md-3 col-sm-3 col-xs-12">
+                                @Html.DropDownListFor(model => model.ImageExamId, new SelectList(Model.ImageExams, "ImageExamId", "ExamName", 0), "--Select Exam--", new { @class = "form-control", required = "required" })
+                            </div>
+                            <div class="col-lg-4 col-md-3 col-sm-3 col-xs-12">
+                                @Html.TextBoxFor(x => x.WrittenBy, new { placeholder = "WrittenBy", @class = "form-control", autocomplete = "off", @required = true })
+                            </div>
+
+
+                            <div class="col-lg-2 col-md-3 col-sm-1 col-xs-12 pl-2">
+                                <button type="submit" class="btn btn-success" name="Command" value="Search" id="btnSearch">Search</button>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row padding">
+                <table class="table table-bordered table-hover" role="grid" aria-describedby="example3_info" id="QuastionTable">
+                    <thead>
+                        <tr role="row">
+                            <th style="display:none">Idd </th>
+                            <th>SNo</th>
+                            <th> Image </th>
+                            <th>Stage</th>
+                            <th>Section</th>
+                            <th>Category</th>
+                            <th>EmpAnswer</th>
+                            <th>Correct Answer</th>
+                            <th>TotalMarks</th>
+                            @*<th>OverallMarks</th>*@
+                            @*<th>Percentage</th>*@
+                            @*<th>Result</th>*@
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                            int row = 1;
+                            int Count = 0;
+                        }
+                        @foreach (System.Data.DataRow item in Model.dtReport.Rows)
+                        {
+                            <tr>
+                                @{
+                            Count = (Int32)@item["Count"];
+                                }
+
+                                @if (row > (Int32)item["Count"])
+                                {
+                                    row = 1;
+
+
+                                }
+                            
+                                    
+                                        <td>
+                                            @item["SNo"].ToString()
+                                        </td>
+
+                                        <td>
+
+                                            @if (@item["Image"].ToString() != "")
+                                            {
+                                                <img src="@item["Image"].ToString()" style="max-height:50%;max-width:50%;" alt="User Image">
+                                            }
+                                            else
+                                            {
+                                                <img src="../AdminStyle/dist/img/avatar5.png" style="max-height: 50%; max-width: 50%;" alt="User Image">
+                                            }
+                                      </td>
+                                        
+                                            @if (row == 1)
+                                                {
+                                                    <td rowspan="@Count">
+                                                        @item["StageName"].ToString()
+                                                    </td>
+                                                    <td rowspan="@Count">
+                                                        @item["SectionName"].ToString()
+                                                    </td>
+                                                    <td rowspan="@Count">
+                                                        @item["CategoryName"].ToString()
+                                                    </td>
+                                                }
+                                        
+                                        <td style="color:@item["color"]">
+                                            @item["ActualAnswer"].ToString()
+                                        </td>
+                                    @*<td>
+                                        @item["Image"].ToString()
+                                    </td>*@
+                                    
+
+                                    
+                                        <td>
+                                            @item["Choices"].ToString()
+                                        </td>
+                                    @if (row == 1)
+                                    {
+                                        <td rowspan="@Count">
+                                            @item["TotalMarks"].ToString()
+                                         </td>
+                                         @*<td rowspan="@Count">
+                                            @item["OverallMarks"].ToString()
+                                         </td>*@
+                                         @*<td rowspan="@Count">
+                                            @item["Average"].ToString()
+                                         </td>*@
+                                        @*<td rowspan="@Count" style="color:@item["Colour"]">
+                                            @item["Status"].ToString()
+                                        </td>*@
+                                    }
+
+                                @if (row == Count)
+                                {
+                                    row = 1;
+                                }
+                                else
+                                {
+                                    row += 1;
+                                }
+
+
+
+
+
+                                    @*<td>
+                                        <button type="button" name="Command" id="btnSave" onclick="Save1()" value="SUMBIT" class="btn btn-primary btn-flat">Save</button>
+                                    </td>*@
+
+                                   
+                            </tr>
+                        }
+                    </tbody>
+
+                    @*<tfoot>
+
+                            @foreach (System.Data.DataRow item in Model.dtReport.Rows)
+                            {
+                                <tr>
+                                    <td>@item["TotalCount"]</td>
+                                </tr>
+                            }
+                            <tr>
+                                <td colspan="2"><b>Total Score:</b> @Model.TotalCount</td>
+                            </tr>
+                        </tfoot>*@
+
+                </table>
+            </div>
+        </div>
+    </div>
+}

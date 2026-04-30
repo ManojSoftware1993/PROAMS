@@ -1,0 +1,180 @@
+﻿@model AssetManagementSystem.Models.GetWipPhysicalStockHistoryModelView
+
+@{
+    ViewBag.Title = "WipActiveStockReport";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+@using (Html.BeginForm("WipActiveStockReport", "Reports", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", onsubmit = "showLoader(this);" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+    <div class="card card-primary">
+        <div class="card-header">
+            <h3 class="card-title">Active Stock Report</h3>
+            <div class="card-tools">
+                <button type="button" class="btn btn-tool" data-card-widget="collapse" title="Collapse">
+                    <i class="fas fa-minus"></i>
+                </button>
+                <button type="button" class="btn btn-tool" data-card-widget="remove" title="Remove">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+        <div class="card-body" style="display: block;">
+            @*<div class="row ">
+                    <div class="col-3">
+                        @Html.DropDownListFor(model => model.LineId, new SelectList(Model.Lines, "LineId", "LineName", 0), "--Select LineName--", new { @class = "form-control select2bs4" })
+
+                    </div>
+                    <div class="col-3">
+                        @Html.DropDownListFor(model => model.CategoryId, new SelectList(Model.Categories, "CategoryId", "CategoryName", 0), "--Select CategoryName--", new { @class = "form-control select2bs4" })
+
+                    </div>
+                    <div class="col-3">
+                        @Html.DropDownListFor(model => model.ShiftId, new SelectList(Model.Shifts, "ShiftId", "ShiftName", 0), "--Select ShiftName--", new { @class = "form-control select2bs4" })
+                    </div>
+
+                    <div class="col-3">
+                        @Html.TextBoxFor(model => model.EmployeeId, new { @class = "form-control", placeHolder = "Enter EmployeeId...." })
+                    </div>
+                </div>*@
+            @*<div class="row">
+                    <div class="col-3">
+
+                        <div class="form-group clearfix">
+                            <div class="icheck-success d-inline">
+
+                                @Html.RadioButtonFor(m => m.IsActive, "true", new { @id = "radioSuccess1" })
+
+                                <label for="radioSuccess1">
+                                    Active
+                                </label>
+                            </div>
+                            <div class="icheck-success d-inline">
+
+                                @Html.RadioButtonFor(m => m.IsActive, "false", new { @id = "radioSuccess2", })
+                                <label for="radioSuccess2">
+                                    Not Active
+                                </label>
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+                    <div class="col-3">
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-search"></i> Search</button>
+                    </div>
+                </div>*@
+        </div>
+        <div class="card-body">
+            <table id="example1" class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>SNO</th>
+                        <th>Inward Date And Time</th>
+                        <th>Stage</th>
+                        <th>Quantity</th>
+                        <th>Line Name</th>
+                        <th>Aging Time</th>
+                        <th>Rack</th>
+                        @*<th>SubRack</th>*@
+                        
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (System.Data.DataRow binRow in Model.dtReports.Rows)
+                    {
+                        <tr>
+                            <td>@binRow["SNO"].ToString()</td>
+                            <td>@Convert.ToDateTime(binRow["InwardDate"]).ToString("dd-MM-yyyy") @binRow["InWardTime"].ToString() </td>
+                            <td>@binRow["Stage"].ToString()</td>
+                            <td>@binRow["ReceivedQuantity"].ToString()</td>
+                            <td>@binRow["LineName"].ToString()</td>
+                            <td>@binRow["ExactHoursPassed"].ToString()</td>
+                            <td>@binRow["Rack"].ToString()</td>
+                            @*<td>@binRow["SubRack"].ToString()</td>*@
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <th>SNO</th>
+                        <th>Inward Date And Time</th>
+                        <th>Stage</th>
+                        <th>Quantity</th>
+                        <th>Line Name</th>
+                        <th>Aging Time</th>
+                        <th>Rack</th>
+                        @*<th>SubRack</th>*@
+                    </tr>
+                </tfoot>
+            </table>
+
+        </div>
+
+        @*<div class="card-footer" style="display: block;">
+                Footer
+            </div>*@
+
+    </div>
+}
+
+
+
+
+
+@*<div class="modal fade" id="UploadVideo">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title"> video File</h4>
+                    <button type="button" class="close" data-dismiss="modal">×</button>
+                </div>
+                <div class="modal-body" id="modelbody">
+
+
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>*@
+
+
+@*<script>
+
+        function openModel(id) {
+            debugger
+            $.ajax({
+                type: "POST",
+                contentType: "application/json; charset=utf-8",
+                url: "/Reports/PlayVideos",
+                data: '{id:"' + id + '" }',
+                dataType: "html",
+                success: function (response) {
+                    $("#modelbody").html(response);
+                    $('#UploadVideo').modal('show')
+                },
+                failure: function (response) {
+                    alert(response.responseText);
+                },
+                error: function (response) {
+                    alert(response.responseText);
+                }
+
+            });
+
+
+
+        }
+    </script>*@
+
+
+

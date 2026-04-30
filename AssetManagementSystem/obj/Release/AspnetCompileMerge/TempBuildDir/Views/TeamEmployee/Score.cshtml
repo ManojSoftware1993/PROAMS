@@ -1,0 +1,25 @@
+﻿@{
+    ViewBag.Title = "Score";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Score</h2>
+
+@model List<AssetManagementSystem.Models.ScoreModelView>
+@Html.ValidationSummary(true) // Display all validation errors
+
+@foreach (var item in Model)
+{
+    <div class="form-group">
+        @Html.LabelFor(m => m.AnswerId, item.QuestionText, htmlAttributes: new { @class = "control-label" })
+        @Html.DropDownListFor(m => m.AnswerId, new SelectList(ViewBag.Answers, "AnswerId", "AnswerText", item.AnswerId), "-- Select Answer --", new { @class = "form-control", required = "required" })
+        @Html.ValidationMessageFor(m => m.AnswerId, "", new { @class = "text-danger" })
+
+        @if (item.ChoiceId != 0) // Optional checkbox field for additional value input
+        {
+            <label>Optional Value:</label>
+            @Html.TextBoxFor(m => m.Value, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.Value, "", new { @class = "text-danger" })
+        }
+    </div>
+}

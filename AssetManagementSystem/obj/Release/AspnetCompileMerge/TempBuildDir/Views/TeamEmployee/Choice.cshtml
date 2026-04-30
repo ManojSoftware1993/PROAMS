@@ -1,0 +1,150 @@
+﻿@model AssetManagementSystem.Models.ChoiceViewModel
+@{
+    ViewBag.Title = "Choice";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@{
+    Html.RenderPartial("_ErrorMessage");
+}
+
+
+@using (Html.BeginForm("Choice", "TeamEmployee", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+
+    <div class="card">
+        <div class="card-header">
+            <h5>Choice</h5>
+        </div>
+        <div class="box box-solid box-warning">
+        <div class="box-header">
+           
+            @*<div class="box-tools pull-right">
+                <button type="button" class="btn btn-box-tool" data-widget="collapse" data-toggle="tooltip" title="Collapse">
+                    <i class="fa fa-minus"></i>
+                </button>
+            </div>*@
+        </div>
+        <div class="box-body">
+
+            <div class="register-box">
+                @*<div class="register-logo">
+                    <a href="#"><b>Choice</b></a>
+                </div>*@
+
+                <div class="register-box-body pl-3">
+                    @*<p class="login-box-msg">Register a new membership</p>*@
+
+                    <form action=".." method="post">
+
+                        <div class="form-group has-feedback">
+                            <br />
+                            <label>Exam:</label>
+                            @Html.DropDownListFor(x => x.ExamId, new SelectList(Model.Exams, "ExamId", "ExamName", 0), "--Select Exam--", new { @class = "form-control" ,onchange = "ddlQuestionChanged()",required = "required"})<br />
+                            @Html.ValidationMessageFor(model => model.ExamId, "", new { @class = "text-danger" })
+                            <span class="glyphicon glyphicon-user form-control-feedback"></span>
+                        </div>
+
+                        <div class="form-group has-feedback">
+                            <label>Question:</label>
+                            @Html.DropDownListFor(x => x.QuestionId, new SelectList(Model.Questions, "QuestionId", "QuestionText", 0), "--Select Question--", new { @class = "form-control", required = "required" })<br />
+                            @Html.ValidationMessageFor(model => model.QuestionId, "", new { @class = "text-danger" })
+                            <span class="glyphicon glyphicon-user form-control-feedback"></span>
+
+                        </div>
+
+                        @*<div class="form-group has-feedback">
+                            <label>Answer:</label>
+                            @Html.DropDownListFor(x => x.AnswerId, new SelectList(Model.Answers, "AnswerId", "AnswerText", 0), "--Select Answer--", new { @class = "form-control", required = "required" })<br />
+                            @Html.ValidationMessageFor(model => model.AnswerId, "", new { @class = "text-danger" })
+                            <span class="glyphicon glyphicon-user form-control-feedback"></span>
+
+                        </div>*@
+
+                        <div class="form-group has-feedback">
+                            <label>Enter Choice Text:</label>
+                            @Html.TextBoxFor(x => x.ChoiceText, new { placeholder = "Choice Text", @class = "form-control", autocomplete = "off", required = "true" })
+                            @Html.ValidationMessageFor(model => model.ChoiceText, "", new { @class = "text-danger" })
+                            <span class="glyphicon glyphicon-user form-control-feedback"></span>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-4">
+
+                            </div>
+                            <div class="col-xs-4 pl-3">
+                                <button type="submit" class="btn btn-success btn-block btn-flat rounded-4">Submit</button>
+                            </div>
+                            <!-- /.col -->
+                            <div class="col-xs-4">
+
+                            </div>
+                            <!-- /.col -->
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-2">
+
+                            </div>
+                            <div class="col-xs-8">
+                                <h3 class="text-danger">@ViewBag.ResultMessage</h3>
+                            </div>
+                            <!-- /.col -->
+                            <div class="col-xs-2">
+
+                            </div>
+                            <!-- /.col -->
+                        </div>
+
+                        
+                    </form>
+
+
+
+
+                </div>
+                <!-- /.form-box -->
+                
+                    
+
+                </div>
+            <div class="card-body" style="display: block;">
+                <div class="card-body">
+                    <table id="example1" class="table table-bordered table-striped">
+                        <thead>
+                            <tr>
+                                <th>SNo</th>
+                                <th>Exam</th>
+                                <th>Question</th>
+                                <th>Choice</th>
+                                <th>Edit</th>
+                                <th>Delete</th>
+
+                                
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                            @foreach (System.Data.DataRow dr in Model.dt.Rows)
+                            {
+                                <tr>
+                                    <td>@dr["SNO"]</td>
+                                    <td>@dr["ExamName"]</td>
+                                    <td>@dr["QuestionText"]</td>
+                                    <td>@dr["ChoiceText"]</td>
+                                    
+                                    <td><a href="@Url.Action("ChoiceEdit", "TeamEmployee", new { ChoiceId = @dr["ChoiceId"] })"><i class="fas fa-edit" style="color: #a66426;"></i></a></td>
+                                    <td><a href="@Url.Action("ChoiceDelete", "TeamEmployee", new { ChoiceId = @dr["ChoiceId"] })"><i class='fas fa-trash ' style='color:red'></i></a></td>
+                                </tr>
+
+                            }
+                        </tbody>
+
+                    </table>
+
+                </div>
+            </div>
+
+        </div><!-- /.box-body -->
+    </div>
+    </div>
+}

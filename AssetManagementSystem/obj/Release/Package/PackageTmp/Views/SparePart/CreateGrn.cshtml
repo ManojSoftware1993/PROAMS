@@ -1,0 +1,117 @@
+﻿
+@model AssetManagementSystem.Models.GRNViewModel
+@{
+    ViewBag.Title = "CreateGrn";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@Html.Partial("_ErrorMessage")
+@using (Html.BeginForm("CreateGrn", "SparePart", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", onsubmit = "showLoader(this);" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card card-warning">
+                    <div class="card-header">
+                        <h3 class="card-title">Inward Material</h3>
+                    </div>
+
+                    <div class="card-body">
+                        <form>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>MaterialType</label>
+
+                                        @Html.DropDownListFor(model => model.PartId, new SelectList(Model.part, "PartId", "PartNumber", 0), "--Select MaterialType--", new { @class = "form-control select2bs4" })
+                                        @Html.ValidationMessageFor(model => model.PartId, "", new { @class = "text-danger" })
+                                    </div>
+
+                                </div>
+                                <div class="col-sm-6">
+
+                                    <div class="form-group">
+                                        <label>Recieved Quantity</label>
+                                        @Html.TextBoxFor(model => model.Quantity, "", new { @class = "form-control", @required = "true", placeholder = "Enter ..." })
+                                        @Html.ValidationMessageFor(model => model.Quantity, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-sm-6">
+
+                                    <div class="form-group">
+                                        <label>Invoice</label>
+                                        @Html.TextBoxFor(model => model.Invoice, "", new { @class = "form-control", @required = "true", placeholder = "Enter ..." })
+                                        @Html.ValidationMessageFor(model => model.Invoice, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+
+                                    <div class="form-group">
+                                        <label>PO Number:</label>
+                                        @Html.TextBoxFor(model => model.PoNumber, "", new { @class = "form-control", @required = "true", placeholder = "Enter ..." })
+                                        @Html.ValidationMessageFor(model => model.PoNumber, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6">
+
+                                    <div class="form-group">
+                                        <label>Recieved Description</label>
+                                        @Html.TextBoxFor(model => model.Description, "", new { @class = "form-control", @required = "true", placeholder = "Enter ..." })
+                                        @Html.ValidationMessageFor(model => model.Description, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Bin</label>
+
+                                        @Html.DropDownListFor(model => model.BinId, new SelectList(Model.Bins, "BinId", "BinName", 0), "--Select MaterialType--", new { @class = "form-control select2bs4" })
+                                        @Html.ValidationMessageFor(model => model.BinId, "", new { @class = "text-danger" })
+                                    </div>
+
+                                </div>
+                              
+                            </div>
+                            <div class="row">
+                              
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label>Remarks if any:</label>
+                                        @Html.TextBoxFor(model => model.Remark, "", new { @class = "form-control", placeholder = "Enter ..." })
+                                       
+                                    </div>
+                                </div>
+                            </div>
+                           
+
+                            <div class="row">
+                                <div class="col-12">
+                                    <a href="#" class="btn btn-secondary">Cancel</a>
+                                    <input type="submit" value="Create" class="btn btn-success float-right">
+                                </div>
+                            </div>
+
+                        </form>
+                    </div>
+
+                </div>
+
+
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+}
+
+

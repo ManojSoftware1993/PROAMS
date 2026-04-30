@@ -1,0 +1,109 @@
+﻿@model AssetManagementSystem.Models.PickingViewModal
+@{
+    ViewBag.Title = "Tos";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+
+
+
+@using (Html.BeginForm("Tos", "SparePart", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", onsubmit = "showLoader(this);" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+    <div class="card card-primary">
+        <div class="card-header">
+            <h3 class="card-title">Tos</h3>
+            <div class="card-tools">
+                <button type="button" class="btn btn-tool" data-card-widget="collapse" title="Collapse">
+                    <i class="fas fa-minus"></i>
+                </button>
+                <button type="button" class="btn btn-tool" data-card-widget="remove" title="Remove">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+        <div class="card-body" style="display: block;">
+            <div class="row ">
+                <div class="col-3">
+                    @Html.DropDownListFor(model => model.LineId, new SelectList(Model.Lines, "LineId", "LineName", 0), "--Select LineName--", new { @class = "form-control select2bs4" })
+
+                </div>
+
+
+                <div class="col-3">
+                    @Html.TextBoxFor(model => model.PartNo, new { @class = "form-control", placeHolder = "Enter PartNumber...." })
+                </div>
+            </div>
+            <div class="row">
+
+
+                <div class="col-3">
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-search"></i> Search</button>
+                </div>
+            </div>
+        </div>
+        <div class="card-body">
+            <table id="example1" class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+
+                        <th>Id</th>
+                        <th>TrackNumber</th>
+                        <th>PartNumber</th>
+                        <th>Description</th>
+
+                        <th>Request Qty</th>
+                        <th>From Loaction</th>
+                        <th>To Loaction</th>
+                        <th>Created By</th>
+                        <th>Date</th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (System.Data.DataRow binRow in Model.PickingList.Rows)
+                    {
+                        <tr>
+
+                            <td>@binRow["RequistId"].ToString()</td>
+                            <td>@binRow["TrackNumber"].ToString()</td>
+                            <td>@binRow["PartNumber"].ToString()</td>
+                            <td>@binRow["Description"].ToString()</td>
+                            <td>@binRow["RequistQty"].ToString()</td>
+
+                            <td>@binRow["FromLoaction"].ToString()</td>
+                            <td>@binRow["ToLoaction"].ToString()</td>
+                            <td>@binRow["CreatedBy"].ToString()</td>
+                            <td>@binRow["CreatedDate"].ToString()</td>
+
+
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <th>Id</th>
+                        <th>TrackNumber</th>
+                        <th>PartNumber</th>
+                        <th>Description</th>
+
+                        <th>Request Qty</th>
+                        <th>From Loaction</th>
+                        <th>To Loaction</th>
+                        <th>Created By</th>
+                        <th>Date</th>
+                    </tr>
+                </tfoot>
+            </table>
+
+        </div>
+
+        <div class="card-footer" style="display: block;">
+           
+        </div>
+
+    </div>
+}

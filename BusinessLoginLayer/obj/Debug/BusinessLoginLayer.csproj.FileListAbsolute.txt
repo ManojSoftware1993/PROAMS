@@ -1,0 +1,92 @@
+G:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\BusinessLoginLayer\bin\Debug\BusinessLoginLayer.dll
+G:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\BusinessLoginLayer\bin\Debug\BusinessLoginLayer.pdb
+G:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\BusinessLoginLayer\bin\Debug\DataAccessLayer.dll
+G:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\BusinessLoginLayer\bin\Debug\DataObjectLayer.dll
+G:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\BusinessLoginLayer\bin\Debug\DataAccessLayer.pdb
+G:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\BusinessLoginLayer\bin\Debug\DataObjectLayer.pdb
+G:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\BusinessLoginLayer\obj\Debug\BusinessLoginLayer.csprojResolveAssemblyReference.cache
+G:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\BusinessLoginLayer\obj\Debug\BusinessLoginLayer.dll
+G:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\BusinessLoginLayer\obj\Debug\BusinessLoginLayer.pdb
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\BusinessLoginLayer\bin\Debug\BusinessLoginLayer.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\BusinessLoginLayer\bin\Debug\BusinessLoginLayer.pdb
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\BusinessLoginLayer\bin\Debug\DataAccessLayer.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\BusinessLoginLayer\bin\Debug\DataObjectLayer.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\BusinessLoginLayer\bin\Debug\DataAccessLayer.pdb
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\BusinessLoginLayer\bin\Debug\DataObjectLayer.pdb
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\BusinessLoginLayer\obj\Debug\BusinessLoginLayer.csprojResolveAssemblyReference.cache
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\BusinessLoginLayer\obj\Debug\BusinessLoginLayer.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\BusinessLoginLayer\obj\Debug\BusinessLoginLayer.pdb
+D:\MyProject\ProductionAMS\AssetManagementSystem\BusinessLoginLayer\bin\Debug\BusinessLoginLayer.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\BusinessLoginLayer\bin\Debug\BusinessLoginLayer.pdb
+D:\MyProject\ProductionAMS\AssetManagementSystem\BusinessLoginLayer\bin\Debug\DataAccessLayer.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\BusinessLoginLayer\bin\Debug\DataObjectLayer.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\BusinessLoginLayer\bin\Debug\DataAccessLayer.pdb
+D:\MyProject\ProductionAMS\AssetManagementSystem\BusinessLoginLayer\bin\Debug\DataObjectLayer.pdb
+D:\MyProject\ProductionAMS\AssetManagementSystem\BusinessLoginLayer\obj\Debug\BusinessLoginLayer.csprojResolveAssemblyReference.cache
+D:\MyProject\ProductionAMS\AssetManagementSystem\BusinessLoginLayer\obj\Debug\BusinessLoginLayer.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\BusinessLoginLayer\obj\Debug\BusinessLoginLayer.pdb
+E:\2063694\MyProject\ProductionAMS\AssetManagementSystem\BusinessLoginLayer\bin\Debug\BusinessLoginLayer.dll
+E:\2063694\MyProject\ProductionAMS\AssetManagementSystem\BusinessLoginLayer\bin\Debug\BusinessLoginLayer.pdb
+E:\2063694\MyProject\ProductionAMS\AssetManagementSystem\BusinessLoginLayer\bin\Debug\DataAccessLayer.dll
+E:\2063694\MyProject\ProductionAMS\AssetManagementSystem\BusinessLoginLayer\bin\Debug\DataObjectLayer.dll
+E:\2063694\MyProject\ProductionAMS\AssetManagementSystem\BusinessLoginLayer\bin\Debug\DataAccessLayer.pdb
+E:\2063694\MyProject\ProductionAMS\AssetManagementSystem\BusinessLoginLayer\bin\Debug\DataObjectLayer.pdb
+E:\2063694\MyProject\ProductionAMS\AssetManagementSystem\BusinessLoginLayer\obj\Debug\BusinessLoginLayer.csprojResolveAssemblyReference.cache
+E:\2063694\MyProject\ProductionAMS\AssetManagementSystem\BusinessLoginLayer\obj\Debug\BusinessLoginLayer.dll
+E:\2063694\MyProject\ProductionAMS\AssetManagementSystem\BusinessLoginLayer\obj\Debug\BusinessLoginLayer.pdb
+E:\MyProjects(203684)\ProductionAMS\AssetManagementSystem\BusinessLoginLayer\bin\Debug\BusinessLoginLayer.dll
+E:\MyProjects(203684)\ProductionAMS\AssetManagementSystem\BusinessLoginLayer\bin\Debug\BusinessLoginLayer.pdb
+E:\MyProjects(203684)\ProductionAMS\AssetManagementSystem\BusinessLoginLayer\bin\Debug\DataAccessLayer.dll
+E:\MyProjects(203684)\ProductionAMS\AssetManagementSystem\BusinessLoginLayer\bin\Debug\DataObjectLayer.dll
+E:\MyProjects(203684)\ProductionAMS\AssetManagementSystem\BusinessLoginLayer\bin\Debug\DataAccessLayer.pdb
+E:\MyProjects(203684)\ProductionAMS\AssetManagementSystem\BusinessLoginLayer\bin\Debug\DataObjectLayer.pdb
+E:\MyProjects(203684)\ProductionAMS\AssetManagementSystem\BusinessLoginLayer\obj\Debug\BusinessLoginLayer.csprojResolveAssemblyReference.cache
+E:\MyProjects(203684)\ProductionAMS\AssetManagementSystem\BusinessLoginLayer\obj\Debug\BusinessLoginLayer.dll
+E:\MyProjects(203684)\ProductionAMS\AssetManagementSystem\BusinessLoginLayer\obj\Debug\BusinessLoginLayer.pdb
+D:\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\bin\Debug\BusinessLoginLayer.dll
+D:\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\bin\Debug\BusinessLoginLayer.pdb
+D:\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\bin\Debug\DataAccessLayer.dll
+D:\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\bin\Debug\DataObjectLayer.dll
+D:\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\bin\Debug\DataAccessLayer.pdb
+D:\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\bin\Debug\DataObjectLayer.pdb
+D:\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\obj\Debug\BusinessLoginLayer.csprojResolveAssemblyReference.cache
+D:\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\obj\Debug\BusinessLoginLayer.dll
+D:\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\obj\Debug\BusinessLoginLayer.pdb
+E:\MyProject\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\bin\Debug\BusinessLoginLayer.dll
+E:\MyProject\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\bin\Debug\BusinessLoginLayer.pdb
+E:\MyProject\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\bin\Debug\DataAccessLayer.dll
+E:\MyProject\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\bin\Debug\DataObjectLayer.dll
+E:\MyProject\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\bin\Debug\DataAccessLayer.pdb
+E:\MyProject\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\bin\Debug\DataObjectLayer.pdb
+E:\MyProject\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\obj\Debug\BusinessLoginLayer.csprojResolveAssemblyReference.cache
+E:\MyProject\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\obj\Debug\BusinessLoginLayer.dll
+E:\MyProject\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\obj\Debug\BusinessLoginLayer.pdb
+D:\Old Data\MyProject\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\bin\Debug\BusinessLoginLayer.dll
+D:\Old Data\MyProject\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\bin\Debug\BusinessLoginLayer.pdb
+D:\Old Data\MyProject\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\bin\Debug\DataAccessLayer.dll
+D:\Old Data\MyProject\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\bin\Debug\DataObjectLayer.dll
+D:\Old Data\MyProject\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\bin\Debug\DataAccessLayer.pdb
+D:\Old Data\MyProject\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\bin\Debug\DataObjectLayer.pdb
+D:\Old Data\MyProject\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\obj\Debug\BusinessLoginLayer.csprojResolveAssemblyReference.cache
+D:\Old Data\MyProject\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\obj\Debug\BusinessLoginLayer.dll
+D:\Old Data\MyProject\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\obj\Debug\BusinessLoginLayer.pdb
+D:\New Hemanth\AssetManagementSystem\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\bin\Debug\BusinessLoginLayer.dll
+D:\New Hemanth\AssetManagementSystem\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\bin\Debug\BusinessLoginLayer.pdb
+D:\New Hemanth\AssetManagementSystem\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\bin\Debug\DataAccessLayer.dll
+D:\New Hemanth\AssetManagementSystem\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\bin\Debug\DataObjectLayer.dll
+D:\New Hemanth\AssetManagementSystem\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\bin\Debug\DataAccessLayer.pdb
+D:\New Hemanth\AssetManagementSystem\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\bin\Debug\DataObjectLayer.pdb
+D:\New Hemanth\AssetManagementSystem\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\obj\Debug\BusinessLoginLayer.csprojResolveAssemblyReference.cache
+D:\New Hemanth\AssetManagementSystem\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\obj\Debug\BusinessLoginLayer.dll
+D:\New Hemanth\AssetManagementSystem\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\obj\Debug\BusinessLoginLayer.pdb
+D:\Old Data\MyProject\AssetManagementSystem\BusinessLoginLayer\bin\Debug\BusinessLoginLayer.dll
+D:\Old Data\MyProject\AssetManagementSystem\BusinessLoginLayer\bin\Debug\BusinessLoginLayer.pdb
+D:\Old Data\MyProject\AssetManagementSystem\BusinessLoginLayer\bin\Debug\DataAccessLayer.dll
+D:\Old Data\MyProject\AssetManagementSystem\BusinessLoginLayer\bin\Debug\DataObjectLayer.dll
+D:\Old Data\MyProject\AssetManagementSystem\BusinessLoginLayer\bin\Debug\DataAccessLayer.pdb
+D:\Old Data\MyProject\AssetManagementSystem\BusinessLoginLayer\bin\Debug\DataObjectLayer.pdb
+D:\Old Data\MyProject\AssetManagementSystem\BusinessLoginLayer\obj\Debug\BusinessLoginLayer.csproj.AssemblyReference.cache
+D:\Old Data\MyProject\AssetManagementSystem\BusinessLoginLayer\obj\Debug\BusinessLoginLayer.csproj.CoreCompileInputs.cache
+D:\Old Data\MyProject\AssetManagementSystem\BusinessLoginLayer\obj\Debug\Business.44FBD3EA.Up2Date
+D:\Old Data\MyProject\AssetManagementSystem\BusinessLoginLayer\obj\Debug\BusinessLoginLayer.dll
+D:\Old Data\MyProject\AssetManagementSystem\BusinessLoginLayer\obj\Debug\BusinessLoginLayer.pdb

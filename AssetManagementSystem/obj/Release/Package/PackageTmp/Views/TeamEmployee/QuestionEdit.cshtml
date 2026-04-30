@@ -1,0 +1,143 @@
+﻿@model AssetManagementSystem.Models.QuestionViewModel
+@{
+    ViewBag.Title = "QuestionEdit";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    table {
+        border: 1px solid #ccc;
+        border-collapse: collapse;
+    }
+
+    td {
+        padding: 5px;
+        border: 1px solid #ccc;
+    }
+
+    .hidden-label {
+        display: none;
+    }
+</style>
+
+@using (Html.BeginForm("QuestionEdit", "TeamEmployee", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+
+    <div class="card">
+        <div class="card-header">
+
+        </div>
+        <div class="card-body pl-3">
+
+            <div class="row">
+                <div class="col-md-6">
+                    <form action=".." method="post" class="form-inline">
+                        @Html.ValidationSummary(true)
+                        @Html.HiddenFor(model => model.QuestionId)
+                        @*@Html.HiddenFor(model => model.ExamId)*@
+                        <div class="form-group">
+                            <div class="form-group">
+                                <label>Exam:</label><br />
+
+                                @Html.DropDownListFor(x => x.ExamId, new SelectList(Model.Exams, "ExamId", "ExamName", 0), "--Select Exam--", new { required = "required" })
+                                
+                                    <br />
+                                @Html.ValidationMessageFor(model => model.ExamId, "", new { @class = "text-danger" })
+                                <span class="glyphicon glyphicon-user form-control-feedback"></span>
+
+                            </div>
+                            <div class="form-group has-feedback">
+                                <label>Enter Question:</label><br />
+
+                                @Html.LabelFor(model => model.QuestionText, new { @class = "form-control hidden-label", })
+                                @Html.EditorFor(model => model.QuestionText, new { placeholder = "Question", @class = "text-danger", autocomplete = "off", @required = "true" })
+
+                                @Html.ValidationMessageFor(model => model.QuestionText, "", new { @class = "text-danger" })
+
+                                <span class="glyphicon glyphicon-user form-control-feedback"></span>
+                            </div>
+
+
+                            <div class="row">
+                                <div class="col-xs-4">
+
+                                </div>
+                                <div class="col-xs-4 pl-3">
+                                    <button type="submit" class="btn btn-success btn-block btn-flat">Update</button>
+                                </div>
+
+                                <!-- /.col -->
+                                <div class="col-xs-4">
+
+                                </div>
+                                <!-- /.col -->
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-2">
+
+                                </div>
+                                <div class="col-xs-8">
+                                    <h3 class="text-danger">@ViewBag.ResultMessage</h3>
+                                </div>
+                                <!-- /.col -->
+                                <div class="col-xs-2">
+
+                                </div>
+                                <!-- /.col -->
+                            </div>
+                        </div>
+
+                        <!-- /.next -->
+                        @*<div class="card-primary">
+                                <table id="example" class="table table-bordered table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>SNo</th>
+                                            <th>ExamName</th>
+                                            <th>Delete</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+
+                                        @foreach (System.Data.DataRow dr in Model.dt.Rows)
+                                        {
+                                            <tr>
+                                                <td>@dr["SNO"]</td>
+                                                <td>@dr["ExamName"]</td>
+                                                <td><a href="@Url.Action("ExamDelete", "TeamEmployee", new { ExamId = @dr["ExamId"] })">Delete</a></td>
+                                            </tr>
+
+                                        }
+                                    </tbody>
+
+                                </table>
+
+                            </div>*@
+                    </form>
+                </div>
+
+
+            </div>
+        </div><!-- /.box-body -->
+    </div>
+
+}
+<script src="~/Scripts/jquery-ui-1.12.1.js"></script>
+<link href="~/Content/jquery-ui-1.12.1.css" rel="stylesheet" />
+
+<script>
+    $(document).ready(function () {
+        $('.editable-dropdown').click(function () {
+            $(this).attr('data-toggle', 'dropdown');
+        });
+
+        $('.editable-dropdown').keypress(function (e) {
+            if (e.which == 13) {
+                var selectedText = $(this).val();
+                $(this).append($('<option></option>').text(selectedText).val(selectedText));
+            }
+        });
+    });
+</script>

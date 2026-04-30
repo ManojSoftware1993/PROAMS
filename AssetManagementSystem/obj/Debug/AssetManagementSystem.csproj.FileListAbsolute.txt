@@ -1,0 +1,188 @@
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\AssetManagementSystem.dll.config
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\AssetManagementSystem.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\AssetManagementSystem.pdb
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\Antlr3.Runtime.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\BusinessLoginLayer.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\DataObjectLayer.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\DotNetOpenAuth.AspNet.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\DotNetOpenAuth.Core.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\DotNetOpenAuth.OAuth.Consumer.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\DotNetOpenAuth.OAuth.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\DotNetOpenAuth.OpenId.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\DotNetOpenAuth.OpenId.RelyingParty.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\EntityFramework.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\Microsoft.Data.Edm.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\Microsoft.Data.OData.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\Microsoft.Web.Infrastructure.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\Microsoft.Web.Mvc.FixedDisplayModes.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\Microsoft.Web.WebPages.OAuth.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\Newtonsoft.Json.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\System.Net.Http.Formatting.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\System.Spatial.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\System.Web.Helpers.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\System.Web.Http.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\System.Web.Http.OData.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\System.Web.Http.WebHost.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\System.Web.Mvc.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\System.Web.Optimization.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\System.Web.Razor.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\System.Web.WebPages.Deployment.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\System.Web.WebPages.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\System.Web.WebPages.Razor.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\WebGrease.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\WebMatrix.Data.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\WebMatrix.WebData.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\DataAccessLayer.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\BusinessLoginLayer.pdb
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\DataObjectLayer.pdb
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\EntityFramework.xml
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\Newtonsoft.Json.xml
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\System.Net.Http.Formatting.xml
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\System.Web.Helpers.xml
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\System.Web.Http.xml
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\System.Web.Http.WebHost.xml
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\System.Web.Mvc.xml
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\System.Web.Razor.xml
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\System.Web.WebPages.xml
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\System.Web.WebPages.Deployment.xml
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\System.Web.WebPages.Razor.xml
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\WebMatrix.Data.xml
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\Microsoft.Web.WebPages.OAuth.xml
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\WebMatrix.WebData.xml
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\DotNetOpenAuth.AspNet.xml
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\DotNetOpenAuth.Core.xml
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\DotNetOpenAuth.OAuth.Consumer.xml
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\DotNetOpenAuth.OAuth.xml
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\DotNetOpenAuth.OpenId.xml
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\DotNetOpenAuth.OpenId.RelyingParty.xml
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\System.Web.Http.OData.xml
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\Microsoft.Data.Edm.xml
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\Microsoft.Data.OData.xml
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\System.Spatial.xml
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\DataAccessLayer.pdb
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\de\Microsoft.Data.Edm.resources.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\es\Microsoft.Data.Edm.resources.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\fr\Microsoft.Data.Edm.resources.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\it\Microsoft.Data.Edm.resources.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\ja\Microsoft.Data.Edm.resources.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\ko\Microsoft.Data.Edm.resources.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\ru\Microsoft.Data.Edm.resources.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\zh-Hans\Microsoft.Data.Edm.resources.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\zh-Hant\Microsoft.Data.Edm.resources.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\de\Microsoft.Data.OData.resources.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\es\Microsoft.Data.OData.resources.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\fr\Microsoft.Data.OData.resources.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\it\Microsoft.Data.OData.resources.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\ja\Microsoft.Data.OData.resources.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\ko\Microsoft.Data.OData.resources.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\ru\Microsoft.Data.OData.resources.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\zh-Hans\Microsoft.Data.OData.resources.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\zh-Hant\Microsoft.Data.OData.resources.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\de\System.Spatial.resources.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\es\System.Spatial.resources.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\fr\System.Spatial.resources.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\it\System.Spatial.resources.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\ja\System.Spatial.resources.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\ko\System.Spatial.resources.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\ru\System.Spatial.resources.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\zh-Hans\System.Spatial.resources.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\bin\zh-Hant\System.Spatial.resources.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\obj\Debug\AssetManagementSystem.csprojResolveAssemblyReference.cache
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\obj\Debug\AssetManagementSystem.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\obj\Debug\AssetManagementSystem.pdb
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\obj\Debug\RdlCompile.cache
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\AssetManagementSystem\obj\Debug\RdlCompile.compiled
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\AssetManagementSystem.dll.config
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\AssetManagementSystem.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\AssetManagementSystem.pdb
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\Antlr3.Runtime.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\BusinessLoginLayer.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\DataObjectLayer.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\DotNetOpenAuth.AspNet.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\DotNetOpenAuth.Core.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\DotNetOpenAuth.OAuth.Consumer.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\DotNetOpenAuth.OAuth.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\DotNetOpenAuth.OpenId.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\DotNetOpenAuth.OpenId.RelyingParty.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\EntityFramework.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\Microsoft.Data.Edm.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\Microsoft.Data.OData.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\Microsoft.Web.Infrastructure.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\Microsoft.Web.Mvc.FixedDisplayModes.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\Microsoft.Web.WebPages.OAuth.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\Newtonsoft.Json.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\System.Net.Http.Formatting.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\System.Spatial.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\System.Web.Helpers.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\System.Web.Http.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\System.Web.Http.OData.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\System.Web.Http.WebHost.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\System.Web.Mvc.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\System.Web.Optimization.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\System.Web.Razor.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\System.Web.WebPages.Deployment.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\System.Web.WebPages.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\System.Web.WebPages.Razor.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\WebGrease.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\WebMatrix.Data.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\WebMatrix.WebData.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\DataAccessLayer.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\BusinessLoginLayer.pdb
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\DataObjectLayer.pdb
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\EntityFramework.xml
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\Newtonsoft.Json.xml
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\System.Net.Http.Formatting.xml
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\System.Web.Helpers.xml
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\System.Web.Http.xml
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\System.Web.Http.WebHost.xml
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\System.Web.Mvc.xml
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\System.Web.Razor.xml
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\System.Web.WebPages.xml
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\System.Web.WebPages.Deployment.xml
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\System.Web.WebPages.Razor.xml
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\WebMatrix.Data.xml
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\Microsoft.Web.WebPages.OAuth.xml
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\WebMatrix.WebData.xml
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\DotNetOpenAuth.AspNet.xml
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\DotNetOpenAuth.Core.xml
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\DotNetOpenAuth.OAuth.Consumer.xml
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\DotNetOpenAuth.OAuth.xml
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\DotNetOpenAuth.OpenId.xml
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\DotNetOpenAuth.OpenId.RelyingParty.xml
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\System.Web.Http.OData.xml
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\Microsoft.Data.Edm.xml
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\Microsoft.Data.OData.xml
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\System.Spatial.xml
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\DataAccessLayer.pdb
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\de\Microsoft.Data.Edm.resources.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\es\Microsoft.Data.Edm.resources.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\fr\Microsoft.Data.Edm.resources.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\it\Microsoft.Data.Edm.resources.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\ja\Microsoft.Data.Edm.resources.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\ko\Microsoft.Data.Edm.resources.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\ru\Microsoft.Data.Edm.resources.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\zh-Hans\Microsoft.Data.Edm.resources.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\zh-Hant\Microsoft.Data.Edm.resources.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\de\Microsoft.Data.OData.resources.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\es\Microsoft.Data.OData.resources.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\fr\Microsoft.Data.OData.resources.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\it\Microsoft.Data.OData.resources.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\ja\Microsoft.Data.OData.resources.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\ko\Microsoft.Data.OData.resources.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\ru\Microsoft.Data.OData.resources.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\zh-Hans\Microsoft.Data.OData.resources.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\zh-Hant\Microsoft.Data.OData.resources.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\de\System.Spatial.resources.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\es\System.Spatial.resources.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\fr\System.Spatial.resources.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\it\System.Spatial.resources.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\ja\System.Spatial.resources.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\ko\System.Spatial.resources.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\ru\System.Spatial.resources.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\zh-Hans\System.Spatial.resources.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\bin\zh-Hant\System.Spatial.resources.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\obj\Debug\AssetManagementSystem.csprojResolveAssemblyReference.cache
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\obj\Debug\RdlCompile.cache
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\obj\Debug\RdlCompile.compiled
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\obj\Debug\AssetManagementSystem.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\AssetManagementSystem\obj\Debug\AssetManagementSystem.pdb

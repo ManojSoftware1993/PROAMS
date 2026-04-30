@@ -1,0 +1,147 @@
+﻿@model AssetManagementSystem.Models.RptImageModelView
+@{
+    ViewBag.Title = "OverAllImageReport";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@using (Html.BeginForm("OverAllImageReport", "Reports", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", onsubmit = "showLoader(this);" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+    <div class="card card-primary">
+        <div class="card-header">
+            <h3 class="card-title">ARRP Practical Report</h3>
+            <div class="card-tools">
+                <button type="button" class="btn btn-tool" data-card-widget="collapse" title="Collapse">
+                    <i class="fas fa-minus"></i>
+                </button>
+                <button type="button" class="btn btn-tool" data-card-widget="remove" title="Remove">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+        <div class="card-body" style="display: block;">
+            
+           
+                
+
+                <div class="row ">
+                    <div class="col-3">
+                        @Html.TextBoxFor(model => model.WrittenBy, new { @class = "form-control", placeHolder = "Enter Emp Number" })
+                    </div>
+                    <div class="col-3">
+                        @Html.DropDownListFor(model => model.LineId, new SelectList(Model.Lines, "LineId", "LineName", 0), "--Select LineName--", new { @class = "form-control select2bs4" })
+                    </div>
+                    <div class="col-3">
+                        @Html.DropDownListFor(model => model.StageId, new SelectList(Model.Stages, "StageId", "StageName", 0), "--Select StageName--", new { @class = "form-control select2bs4" })
+                    </div>
+                </div>
+
+                <div class="col-3">
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-search"></i> Search</button>
+                
+            </div>
+        </div>
+        <div class="card-body">
+            <table id="example1" class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>SNo</th>
+                        <th>Employee Name</th>
+                        <th>IdNo</th>
+                        @*<th>DOJ</th>*@
+                        <th>Project</th>
+                        <th>Training Days</th>
+                        <th>Training Category</th>
+                        @*<th> Image </th>*@
+                        @*<th>Description</th>*@
+                        <th>Module</th>
+                        <th>Section</th>
+                        <th>Allocated Line</th>
+                        <th>Allocated Stage</th>
+                        <th>Category</th>
+                        <th>Total Marks</th>
+                        @*<th>TotalMarks</th>*@
+                        <th>OverallMarks</th>
+                        <th>Percentage</th>
+                        <th>Result</th>
+                        @*<th>Detail Discription</th>*@
+                    </tr>
+                </thead>
+                <tbody>
+                    @{
+                    int row = 1;
+                    int Count = 0;
+                    }
+                    @foreach (System.Data.DataRow binRow in Model.dtReport.Rows)
+                    {
+                                 {
+                                  Count = (Int32)@binRow["Count"];
+                                   }
+
+                                    if (row > (Int32)binRow["Count"])
+                                    {
+                                        row = 1;
+                                    }
+                        <tr>
+                            <td>@binRow["SNo"].ToString()</td>
+                            <td>@binRow["EmpName"].ToString()</td>
+                            <td>@binRow["WrittenBy"].ToString()</td>
+                            @*<td>@Convert.ToDateTime(binRow["DateofJoinings"]).ToString("dd-MM-yyyy")</td>*@
+                            <td>@binRow["Project"].ToString()</td>
+                            <td>@binRow["TrainingDays"].ToString()</td>
+                            <td>@binRow["TrainingCategory"].ToString()</td>
+                            @*<td>@binRow["Description"].ToString()</td>*@
+                            <td>@binRow["ModuleName"].ToString()</td>
+                            <td>@binRow["SectionName"].ToString()</td>
+                            <td>@binRow["LineName"].ToString()</td>
+                            <td>@binRow["StageName"].ToString()</td>
+                            <td>@binRow["CategoryName"].ToString()</td>
+                            <td>@binRow["TotalMarks"].ToString()</td>
+                            @*<td>@binRow["TotalMarks"].ToString()</td>*@
+                            @if (row == 1)
+                            {
+                                <td rowspan="@Count">@binRow["OverallMarks"].ToString()</td>
+                            }
+                            @if (row == 1)
+                            {
+                                <td rowspan="@Count">@binRow["Average"].ToString()%</td>
+                            }
+                            
+                            <td style="color:@binRow["Colour"]">@binRow["Status"].ToString()</td>
+                            @if (row == Count)
+                            {
+                                row = 1;
+                            }
+                            else
+                            {
+                                row += 1;
+                            }
+                        </tr>
+                    }
+                </tbody>
+                @*<tfoot>
+                        <tr>
+                            <th>IdNo</th>
+                            <th>EmpName</th>
+                            <th>StageName</th>
+                            <th>SectionName</th>
+                            <th>CategoryName</th>
+                            <th>Question</th>
+                            <th>Answer</th>
+                            <th>Value</th>
+                            <th>Total Score</th>
+                            <th>OverAll Score</th>
+                            <th>Percentage</th>
+                        </tr>
+                    </tfoot>*@
+            </table>
+
+        </div>
+
+        @*<div class="card-footer" style="display: block;">
+                Footer
+            </div>*@
+
+    </div>
+}

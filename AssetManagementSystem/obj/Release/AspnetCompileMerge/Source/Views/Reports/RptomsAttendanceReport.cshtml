@@ -1,0 +1,609 @@
+﻿
+
+@*@model AssetManagementSystem.Models.LiveOPManagementModelView
+@{
+    ViewBag.Title = "RptomsAttendanceReport";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+<link href="~/Content/jquery-ui-1.12.1.css" rel="stylesheet" />
+
+<style>
+    .report-container {
+        padding: 15px;
+    }
+
+    .filter-section {
+        background-color: #f8f9fa;
+        border-radius: 5px;
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+
+    .table-container {
+        border: 1px solid #dee2e6;
+        border-radius: 5px;
+        overflow: hidden;
+        margin-top: 20px;
+    }
+
+    .table thead th {
+        position: sticky;
+        top: 0;
+        background-color: #f8f9fa !important;
+        z-index: 10;
+        border-bottom: 2px solid #dee2e6;
+        padding: 12px;
+        text-align: left;
+        font-weight: 600;
+    }
+
+    .table tbody td {
+        padding: 10px;
+        border-bottom: 1px solid #dee2e6;
+        vertical-align: middle;
+    }
+
+    .table tfoot th {
+        background-color: #f1f1f1;
+        border-top: 2px solid #dee2e6;
+        padding: 10px;
+        font-weight: bold;
+    }
+
+    .card-header {
+        background-color: #007bff;
+        color: white;
+        padding: 15px 20px;
+        border-radius: 5px 5px 0 0 !important;
+        font-weight: 600;
+    }
+
+    .btn-search {
+        min-width: 100px;
+        margin-top: 32px;
+    }
+
+    .date-filter {
+        margin-bottom: 15px;
+    }
+
+    /* Ensure table fits within container */
+    #LiveOPTable {
+        width: 100% !important;
+        margin: 0;
+    }
+
+    /* Custom styling for pagination and info */
+    .dataTables_info, .dataTables_paginate {
+        padding: 10px 0;
+    }
+
+    /* Responsive adjustments */
+    @@media (max-width: 768px) {
+        .filter-section .row > div {
+            margin-bottom: 15px;
+        }
+
+        .btn-search {
+            margin-top: 0;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+    }
+
+    /* Form control styling */
+    .form-control {
+        border-radius: 4px;
+        padding: 8px 12px;
+        border: 1px solid #ced4da;
+    }
+
+    .form-group label {
+        font-weight: 500;
+        margin-bottom: 5px;
+        display: block;
+    }
+
+    /* Select2-like styling for dropdown */
+    select.form-control {
+        height: 38px;
+        padding: 6px 12px;
+    }
+
+    /* DataTables search box styling */
+    .dataTables_filter {
+        margin-bottom: 15px;
+    }
+
+        .dataTables_filter input {
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            padding: 6px 12px;
+            margin-left: 10px;
+        }
+</style>
+
+<div class="card card-primary">
+    <div class="card-header">
+        <h3 class="card-title">OMS Attendance Data Tracking Sheet</h3>
+    </div>
+
+    <div class="card-body report-container">
+        @using (Html.BeginForm("RptomsAttendanceReport", "Reports", FormMethod.Post,
+            new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", onsubmit = "showLoader(this);" }))
+        {
+            <div class="filter-section">
+                <div class="row align-items-end">
+                    <div class="col-md-3 col-lg-3">
+                        <div class="form-group mb-0">
+                            <label class="form-label">Line</label>
+                            @Html.DropDownListFor(model => model.Line, new SelectList(Model.Lines, "LineId", "LineName", 0),
+                            "--select Line--", new { @class = "form-control" })
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 col-lg-3">
+                        <div class="form-group mb-0">
+                            <label class="form-label">From Date</label>
+                            @Html.TextBoxFor(model => model.FromDate, new { @class = "form-control", @type = "date", data_role = "from-date" })
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 col-lg-3">
+                        <div class="form-group mb-0">
+                            <label class="form-label">To Date</label>
+                            @Html.TextBoxFor(model => model.ToDate, new { @class = "form-control", @type = "date", data_role = "to-date" })
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 col-lg-3 d-flex">
+                        <button type="submit" class="btn btn-success btn-search ms-auto" name="Command" value="Search" id="btnSearch">
+                            <i class="fa fa-search mr-1"></i> Search
+                        </button>
+                    </div>
+                </div>
+            </div>
+        }
+
+        <div class="table-container">
+            <table class="table table-bordered table-hover" id="LiveOPTable">
+                <thead>
+                    <tr>
+                        <th>S.No</th>
+                        
+                        <th>Id No</th>
+                        <th>Name</th>
+                        <th>Line</th>
+                        <th>Shift</th>
+                        <th>Section</th>
+                        <th>Module</th>
+                        <th>Station</th>
+                        <th>Category</th>
+                        
+                        <th>Total Present</th>
+                        <th>Total Absent</th>
+                        <th>Absent %</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{
+                        int counter = 1;
+                    }
+                    @foreach (System.Data.DataRow item in Model.dtReports.Rows)
+                    {
+                        <tr>
+                            <td>@counter</td>
+                           
+                            <td>@item["EmpId"]</td>
+                            <td>@item["EmpName"]</td>
+                            <td>@item["Line"]</td>
+                            <td>@item["DominantShift"]</td>
+                            <td>@item["SectionName"]</td>
+                            <td>@item["ModuleName"]</td>
+                            <td>@item["StationName"]</td>
+                            <td>@item["CategoryName"]</td>
+                           
+                            <td>@item["EmployeePresentDays"]</td>
+                            <td>@item["EmployeeAbsentDays"]</td>
+                            <td>@Convert.ToInt32(item["EmployeeAbsentRate"]) %</td>
+                            <td class="project-actions text-right">
+                               
+                                @if (bool.Parse(Session["IsAdmin"].ToString()))
+                                {
+                                  
+                                    <a class="btn btn-info btn-sm" href="@Url.Action("RptomsAttendanceReportForEmployee",
+                                        new {
+                                            
+                                            EmpId = item["EmpId"].ToString(),
+
+                                            //FromDate = @item["FromDate"].ToString(),
+                                            //ToDate = @item["ToDate"].ToString(),
+                                            FromDate = Model.FromDate,
+                                            ToDate = Model.ToDate,
+                                            
+                                        })">
+                                        <i class="fas fa-pencil-alt"></i>
+                                        Details
+                                    </a>
+                                    
+                                   
+                                }
+                                
+                                
+
+                            </td>
+
+                        </tr>
+                        counter++;
+                    }
+                </tbody>
+            </table>
+        </div>
+        
+        
+    </div>
+    @if (Model.dtReports.Rows.Count > 0)
+    {
+        <div class="row padding">
+            <div class="col-md-6 text-right">
+                <button type="submit" class="btn btn-primary" name="Command" value="ALL" id="btnSubmitSalary">
+                    <i class="fa fa-download"></i> Export File
+                </button>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="~/Scripts/jquery-ui-1.12.1.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            var table = $('#LiveOPTable').DataTable({
+                "paging": true,
+                "pageLength": 10,
+                "lengthMenu": [5, 10, 25, 50],
+                "ordering": true,
+                "info": true,
+                "searching": true,
+                "autoWidth": false,
+                "order": [[0, "asc"]], 
+                "dom": '<"top"l<"dataTables_filter">f>rt<"bottom"ip><"clear">',
+                "responsive": true,
+                "language": {
+                    "emptyTable": "No data available in table",
+                    "info": "Showing _START_ to _END_ of _TOTAL_ entries",
+                    "infoEmpty": "Showing 0 to 0 of 0 entries",
+                    "lengthMenu": "Show _MENU_ entries",
+                    "search": "Search:",
+                    "paginate": {
+                        "first": "First",
+                        "last": "Last",
+                        "next": "Next",
+                        "previous": "Previous"
+                    }
+                },
+                "initComplete": function () {
+                   
+                    $('.dataTables_filter').appendTo('.top');
+                }
+            });
+
+            
+            table.on('order.dt search.dt', function () {
+                table.column(0, { search: 'applied', order: 'applied' }).nodes().each(function (cell, i) {
+                    cell.innerHTML = i + 1;
+                });
+            }).draw();
+        });
+    </script>
+}*@
+
+@model AssetManagementSystem.Models.LiveOPManagementModelView
+@{
+    ViewBag.Title = "RptomsAttendanceReport";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+<link href="~/Content/jquery-ui-1.12.1.css" rel="stylesheet" />
+
+<style>
+    .report-container {
+        padding: 15px;
+    }
+
+    .filter-section {
+        background-color: #f8f9fa;
+        border-radius: 5px;
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+
+    .table-container {
+        border: 1px solid #dee2e6;
+        border-radius: 5px;
+        overflow: hidden;
+        margin-top: 20px;
+    }
+
+    .table thead th {
+        position: sticky;
+        top: 0;
+        background-color: #f8f9fa !important;
+        z-index: 10;
+        border-bottom: 2px solid #dee2e6;
+        padding: 12px;
+        text-align: left;
+        font-weight: 600;
+    }
+
+    .table tbody td {
+        padding: 10px;
+        border-bottom: 1px solid #dee2e6;
+        vertical-align: middle;
+    }
+
+    .table tfoot th {
+        background-color: #f1f1f1;
+        border-top: 2px solid #dee2e6;
+        padding: 10px;
+        font-weight: bold;
+    }
+
+    .card-header {
+        background-color: #007bff;
+        color: white;
+        padding: 15px 20px;
+        border-radius: 5px 5px 0 0 !important;
+        font-weight: 600;
+    }
+
+    .btn-search {
+        min-width: 100px;
+        margin-top: 32px;
+    }
+
+    .date-filter {
+        margin-bottom: 15px;
+    }
+
+    /* Ensure table fits within container */
+    #LiveOPTable {
+        width: 100% !important;
+        margin: 0;
+    }
+
+    /* Custom styling for pagination and info */
+    .dataTables_info, .dataTables_paginate {
+        padding: 10px 0;
+    }
+
+    /* Responsive adjustments */
+    @@media (max-width: 768px) {
+        .filter-section .row > div {
+            margin-bottom: 15px;
+        }
+
+        .btn-search {
+            margin-top: 0;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+    }
+
+    /* Form control styling */
+    .form-control {
+        border-radius: 4px;
+        padding: 8px 12px;
+        border: 1px solid #ced4da;
+    }
+
+    .form-group label {
+        font-weight: 500;
+        margin-bottom: 5px;
+        display: block;
+    }
+
+    /* Select2-like styling for dropdown */
+    select.form-control {
+        height: 38px;
+        padding: 6px 12px;
+    }
+
+    /* DataTables search box styling */
+    .dataTables_filter {
+        margin-bottom: 15px;
+    }
+
+        .dataTables_filter input {
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            padding: 6px 12px;
+            margin-left: 10px;
+        }
+
+    .export-container {
+        padding: 15px 20px;
+        background-color: #f8f9fa;
+        border-top: 1px solid #dee2e6;
+        border-radius: 0 0 5px 5px;
+    }
+</style>
+
+<div class="card card-primary">
+    <div class="card-header">
+        <h3 class="card-title">OMS Attendance Data Tracking Sheet</h3>
+    </div>
+
+    <div class="card-body report-container">
+        @using (Html.BeginForm("RptomsAttendanceReport", "Reports", FormMethod.Post,
+            new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", id = "reportForm", onsubmit = "showLoader(this);" }))
+        {
+            <div class="filter-section">
+                <div class="row align-items-end">
+                    <div class="col-md-3 col-lg-3">
+                        <div class="form-group mb-0">
+                            <label class="form-label">Line</label>
+                            @Html.DropDownListFor(model => model.Line, new SelectList(Model.Lines, "LineId", "LineName", 0),
+                            "--select Line--", new { @class = "form-control" })
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 col-lg-3">
+                        <div class="form-group mb-0">
+                            <label class="form-label">From Date</label>
+                            @Html.TextBoxFor(model => model.FromDate, new { @class = "form-control", @type = "date", data_role = "from-date" })
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 col-lg-3">
+                        <div class="form-group mb-0">
+                            <label class="form-label">To Date</label>
+                            @Html.TextBoxFor(model => model.ToDate, new { @class = "form-control", @type = "date", data_role = "to-date" })
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 col-lg-3 d-flex">
+                        <button type="submit" class="btn btn-success btn-search ms-auto" name="Command" value="Search" id="btnSearch">
+                            <i class="fa fa-search mr-1"></i> Search
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            if (Model.dtReports != null && Model.dtReports.Rows.Count > 0)
+            {
+                <div class="table-container">
+                    <table class="table table-bordered table-hover" id="LiveOPTable">
+                        <thead>
+                            <tr>
+                                <th>S.No</th>
+                                <th>Id No</th>
+                                <th>Name</th>
+                                <th>Line</th>
+                                <th>Shift</th>
+                                <th>Section</th>
+                                <th>Module</th>
+                                <th>Station</th>
+                                <th>Category</th>
+                                <th>Total Present</th>
+                                <th>Total Absent</th>
+                                <th>Absent %</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+                int counter = 1;
+                            }
+                            @foreach (System.Data.DataRow item in Model.dtReports.Rows)
+                            {
+                                <tr>
+                                    <td>@counter</td>
+                                    <td>@item["EmpId"]</td>
+                                    <td>@item["EmpName"]</td>
+                                    <td>@item["Line"]</td>
+                                    <td>@item["DominantShift"]</td>
+                                    <td>@item["SectionName"]</td>
+                                    <td>@item["ModuleName"]</td>
+                                    <td>@item["StationName"]</td>
+                                    <td>@item["CategoryName"]</td>
+                                    <td>@item["EmployeePresentDays"]</td>
+                                    <td>@item["EmployeeAbsentDays"]</td>
+                                    <td>@Convert.ToInt32(item["EmployeeAbsentRate"]) %</td>
+                                    <td class="project-actions text-right">
+                                        @if (bool.Parse(Session["IsAdmin"].ToString()))
+                                        {
+                                            <a class="btn btn-info btn-sm" href="@Url.Action("RptomsAttendanceReportForEmployee",
+                                                new {
+                                                    EmpId = item["EmpId"].ToString(),
+                                                    FromDate = Model.FromDate,
+                                                    ToDate = Model.ToDate,
+                                                })">
+                                                <i class="fas fa-pencil-alt"></i>
+                                                Details
+                                            </a>
+                                        }
+                                    </td>
+                                </tr>
+                                        counter++;
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="row padding export-container">
+                    <div class="col-md-12 text-right">
+                        <button type="submit" class="btn btn-primary" name="Command" value="ALL" id="btnExport">
+                            <i class="fa fa-download"></i> Export File
+                        </button>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="~/Scripts/jquery-ui-1.12.1.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            // Initialize DataTable only if table exists
+            if ($('#LiveOPTable').length) {
+                var table = $('#LiveOPTable').DataTable({
+                    "paging": true,
+                    "pageLength": 10,
+                    "lengthMenu": [5, 10, 25, 50],
+                    "ordering": true,
+                    "info": true,
+                    "searching": true,
+                    "autoWidth": false,
+                    "order": [[0, "asc"]],
+                    "dom": '<"top"l<"dataTables_filter">f>rt<"bottom"ip><"clear">',
+                    "responsive": true,
+                    "language": {
+                        "emptyTable": "No data available in table",
+                        "info": "Showing _START_ to _END_ of _TOTAL_ entries",
+                        "infoEmpty": "Showing 0 to 0 of 0 entries",
+                        "lengthMenu": "Show _MENU_ entries",
+                        "search": "Search:",
+                        "paginate": {
+                            "first": "First",
+                            "last": "Last",
+                            "next": "Next",
+                            "previous": "Previous"
+                        }
+                    },
+                    "initComplete": function () {
+                        // Move the search box to our custom location
+                        $('.dataTables_filter').appendTo('.top');
+                    }
+                });
+
+                // Ensure SNO column maintains proper order after filtering
+                table.on('order.dt search.dt', function () {
+                    table.column(0, { search: 'applied', order: 'applied' }).nodes().each(function (cell, i) {
+                        cell.innerHTML = i + 1;
+                    });
+                }).draw();
+            }
+
+            // Set up export button handler
+            $('#btnExport').on('click', function () {
+                // Show loader when exporting
+                showLoader(document.getElementById('reportForm'));
+            });
+        });
+    </script>
+}

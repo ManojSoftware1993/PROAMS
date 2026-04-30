@@ -1,0 +1,157 @@
+﻿@{
+    ViewBag.Title = "Finish";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@Html.AntiForgeryToken()
+@Html.ValidationSummary(true)
+<div class="card card-primary">
+    <div class="card-header">
+        <h3 class="card-title">Finish</h3>
+        <div class="card-tools">
+            <button type="button" class="btn btn-tool" data-card-widget="collapse" title="Collapse">
+                <i class="fas fa-minus"></i>
+            </button>
+            <button type="button" class="btn btn-tool" data-card-widget="remove" title="Remove">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="card-body">
+        <table id="example1" class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th style="display:none">Id</th>
+                    <th>PID</th>
+                    <th>Line Name</th>
+                    <th>AssetNo</th>
+                    <th>Description</th>
+                    <th>Applicant</th>
+                    <th>ApplicantName</th>
+                    <th>Created Date</th>
+                    <th>TaskId</th>
+                    <th>Status</th>
+                    <th>ApproveDate</th>
+
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (System.Data.DataRow binRow in Model.dtWork.Rows)
+                {
+                    <tr>
+                        <td style="display:none">
+                            @binRow["Id"].ToString()
+                        </td>
+                        <td>@binRow["LineName"].ToString()</td>
+                        <td>
+                            @binRow["Pid"].ToString()
+                        </td>
+                        <td><input type="button" onclick="openModel(@binRow["Id"].ToString());" class="btn fa-search" value="@binRow["AssetNo"].ToString()" /></td>
+                        <td>@binRow["Description"].ToString()</td>
+                       
+                        <td>@binRow["Applicant"].ToString()</td>
+                        <td>@binRow["ApplicantName"].ToString()</td>
+                        <td>@binRow["CreatedDate"].ToString()</td>
+                        <td><input type="button" onclick="openModelTask(@binRow["Id"].ToString());" class="btn fa-search" value="@binRow["TaskId"].ToString()" /></td>
+                        <td>@binRow["Status"].ToString()</td>
+                        <td>@binRow["ModifiedDate"].ToString()</td>
+
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr>
+                    <th style="display:none">Id</th>
+                    <th>PID</th>
+                    <th>Line Name</th>
+                    <th>AssetNo</th>
+                    <th>Description</th>
+                    <th>Applicant</th>
+                    <th>ApplicantName</th>
+                    <th>Created Date</th>
+                    <th>TaskId</th>
+                    <th>Status</th>
+                    <th>ApproveDate</th>
+                </tr>
+            </tfoot>
+        </table>
+
+    </div>
+
+   
+
+</div>
+
+
+<div class="modal fade" id="modal-xl">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Asset Details</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" id="modelbody">
+                @*@Html.Partial("_ShowsAsset")*@
+            </div>
+            <div class="modal-footer justify-content-between">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+               
+            </div>
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+
+<script>
+
+    function openModel(id) {
+        debugger
+        $.ajax({
+            type: "POST",
+            contentType: "application/json; charset=utf-8",
+            url: "/Reports/ShowAsset",
+            data: '{id:"' + id + '" }',
+            dataType: "html",
+            success: function (response) {
+                $("#modelbody").html(response);
+                $('#modal-xl').modal('show')
+            },
+            failure: function (response) {
+                alert(response.responseText);
+            },
+            error: function (response) {
+                alert(response.responseText);
+            }
+
+        });
+
+
+
+    }
+    function openModelTask(id)
+    {
+        debugger
+        $.ajax({
+            type: "POST",
+            contentType: "application/json; charset=utf-8",
+            url: "/WorkFlow/FlowTask",
+            data: '{id:"' + id + '" }',
+            dataType: "html",
+            success: function (response) {
+                $("#modelbody").html(response);
+                $('#modal-xl').modal('show')
+            },
+            failure: function (response) {
+                alert(response.responseText);
+            },
+            error: function (response) {
+                alert(response.responseText);
+            }
+
+        });
+    }
+</script>
+

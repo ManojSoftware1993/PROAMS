@@ -1,0 +1,35 @@
+﻿
+
+@model string
+<div class="modal fade" id="pdfModal" tabindex="-1" aria-labelledby="pdfModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                @*<h5 class="modal-title">Training Material</h5>*@
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            
+            <div class="modal-body" style="overflow-y: auto;">
+                <!-- PDF Viewer -->
+                <iframe id="pdfFrame" src="" width="100%" height="500px" frameborder="0"></iframe>
+
+               
+                <div class="mt-4">
+                    <input type="checkbox" id="acknowledgeChk" />
+                    <label for="acknowledgeChk">I acknowledge I have read this document.</label>
+
+                    <button class="btn btn-success btn-sm ms-3" onclick="submitAcknowledgement('@Model')">Submit</button>
+
+                    <!-- Hidden Fields -->
+                    <input type="hidden" id="fileName" />
+                    <input type="hidden" id="trainingType" />
+                    <input type="hidden" id="completedStatusId" value="3" />
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+

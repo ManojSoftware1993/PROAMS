@@ -1,0 +1,15 @@
+﻿@model AssetManagementSystem.Models.ReportViewModel
+
+
+                <div class="form-group">
+                    <div class="col-sm-12 col-md-12 col-xs-12">
+                        <div class="title"></div>
+                        <div class="video-frame">
+                            <video style="width:100%; height:auto;" controls>
+                                <source src="@Url.Content(@Model.dtReports.Rows[0]["VideoFilePath"].ToString())" type="video/mp4" />
+                            </video>
+                        </div>
+                    </div>
+                </div>
+
+         

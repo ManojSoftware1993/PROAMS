@@ -1,0 +1,191 @@
+﻿@model AssetManagementSystem.Models.PickingViewModal
+@{
+    ViewBag.Title = "AvailableStock";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@using (Html.BeginForm("AvailableStock", "SparePart", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", onsubmit = "showLoader(this);" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+    <div class="card card-primary">
+        <div class="card-header">
+            <h3 class="card-title">Pick Request</h3>
+            <div class="card-tools">
+                <button type="button" class="btn btn-tool" data-card-widget="collapse" title="Collapse">
+                    <i class="fas fa-minus"></i>
+                </button>
+                <button type="button" class="btn btn-tool" data-card-widget="remove" title="Remove">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+        <div class="card-body" style="display: block;">
+            <div class="row ">
+                <div class="col-3">
+                    @Html.DropDownListFor(model => model.LineId, new SelectList(Model.Lines, "LineId", "LineName", 0), "--Select LineName--", new { @class = "form-control select2bs4" })
+
+                </div>
+
+
+                <div class="col-3">
+                    @Html.TextBoxFor(model => model.PartNo, new { @class = "form-control", placeHolder = "Enter PartNumber...." })
+                </div>
+            </div>
+            <div class="row">
+
+
+                <div class="col-3">
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-search"></i> Search</button>
+                </div>
+              
+            </div>
+        </div>
+        <div class="card-body">
+            <table id="example2" class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        
+                        <th>LineName</th>
+                        <th style="display:none;">PartId</th>
+                        <th>PartNumber</th>
+                        <th>Description</th>
+                       
+                        <th>FoxlinkPart</th>
+                        <th>Quantity</th>
+                        <th>ReqQty</th>
+                        
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (System.Data.DataRow binRow in Model.PickingList.Rows)
+                    {
+                        <tr>
+                            
+                            <td>@binRow["LineName"].ToString()</td>
+                            <td style="display:none;">@binRow["PartId"].ToString()</td>
+                            <td>@binRow["PartNumber"].ToString()</td>
+                            <td>@binRow["Description"].ToString()</td>
+                            <td>@binRow["FoxlinkPart"].ToString()</td>
+                          
+                            <td>@binRow["Quantity"].ToString()</td>
+                            <td><input type="text" id="txt_@binRow["RowNumber"].ToString()" onchange="checkQty(this,@binRow["Quantity"].ToString());"/></td>
+                            
+
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <th>LineName</th>
+                        <th style="display:none;">PartId</th>
+                        <th>PartNumber</th>
+                        <th>Description</th>
+
+                        <th>FoxlinkPart</th>
+                        <th>Quantity</th>
+                        <th>ReqQty</th>
+                    </tr>
+                </tfoot>
+            </table>
+
+        </div>
+
+        <div class="card-footer" style="display: block;">
+            <button type="button" class="btn btn-primary" onclick="save()"><i class="fas fa-save"></i>Create TO Request</button>
+            </div>
+
+    </div>
+}
+
+
+<script>
+    function save()
+    {
+        debugger;
+        var table = $('#example2').DataTable();
+        var PickingRequest = [];
+        var i = 0;
+        var J = 0;
+       
+        table.rows().every(function (n, item) {
+            var PartId = table.cell(i, 1).data();
+           
+            var PenTOQty = table.cell(i, 5).data();
+            var PickRequestQty = table.cell(i, 6).nodes().to$().find('input').val();
+      
+            //   alert(PartId+'--'+PartNo+'--'+HQty+'--'+SQty+'--'+PenTOQty+'--'+PickRequestQty);   
+            //   alert(PickRequestQty);   
+            if (PickRequestQty > 0) {
+                PickingRequest[J] = {
+                    'PartId': PartId, 'PickRequestQty': PickRequestQty
+                };
+                J++;
+            }
+            i++;
+        });
+
+        var LineId=$("#LineId").val();
+
+        var reqListObj=new Object();
+        reqListObj.PickingReqList=PickingRequest;
+        reqListObj.LineId=LineId;
+        if (PickingRequest.length > 0) {
+            $.ajax({
+                type: "POST",
+                contentType: "application/json; charset=utf-8",
+                url: "/SparePart/SavePickRequest",
+                data: JSON.stringify(reqListObj),
+                success: function (data) {
+                    alert(data);
+                    window.reload();
+                },
+                error: function () {
+                    // alert('error');
+                }
+
+            })
+        }
+        else {
+            alert("Alteast one Part needed for Creating TO Request");
+            return false;
+        }
+    }
+    
+    function checkQty(e,Qty) {       
+        var reqQty = $('#'+e.id).val();
+        var totQty = Qty;        
+        if(reqQty>totQty)
+        {
+            alert('You have Requested more Quantity than Available.');
+            $('#'+e.id).val('');
+            $('#' + e.id).attr('class', 'textError');
+        } 
+        else
+        {
+            $('#'+e.id).attr('class','');
+        }
+      
+    }
+</script>
+
+
+
+
+<style>
+    .padding {
+        padding: 10px;
+    }
+
+    #example1_wrapper {
+        overflow: auto;
+    }
+
+    .redClass {
+        color: red;
+    }
+
+    .textError {
+        border-color: red;
+    }
+</style>

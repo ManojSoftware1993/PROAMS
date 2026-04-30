@@ -1,0 +1,367 @@
+﻿@model AssetManagementSystem.Models.TeamDLEmployeeViewModel
+@{
+    ViewBag.Title = "DLMasterEmpDetails2";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@Html.Partial("_ErrorMessage")
+@using (Html.BeginForm("DLMasterEmpDetails2", "TeamEmployee", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", onsubmit = "showLoader(this);" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(false)
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card card-warning">
+
+                    @*<div class="card-header text-center" style="background-color: #c4c2c2;">
+                            <h3 class="card-title fw-bold">
+                                DL Entry Form
+                            </h3>
+
+                        </div>*@
+
+                    @*<div class="card mx-auto" style="max-width: initial;">
+                            <div class="card-header text-center" style="background-color: #c4c2c2;">
+                                <h3 class="card-title fw-bold m-0">DL Entry Form</h3>
+                            </div>
+                            <div class="card-body">
+                                 your form goes here
+                            </div>
+                        </div>*@
+
+                    <div style="background-color: #c4c2c2; width: 100%; padding: 12px 0;">
+                        <div class="container">
+                            <!-- centers and constrains your text -->
+                            <h3 class="text-center fw-bold m-0" style="font-weight: 400;">DL Entry Form</h3>
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+                        <form>
+                            <div class="row">
+
+                                <div class="col-sm-6">
+
+                                    <div class="form-group">
+                                        <label>Employee ID Number</label>
+                                        @Html.TextBoxFor(model => model.IdNo, new { placeholder = "Enter ...", @class = "form-control" })
+                                        @Html.ValidationMessageFor(model => model.IdNo, "", new { @class = "text-danger" })
+                                    </div>
+
+                                </div>
+
+                                <div class="col-sm-6">
+
+                                    <div class="form-group">
+                                        <label>Employee Name</label>
+                                        @Html.TextBoxFor(model => model.EmpName, new { placeholder = "Enter ...", @class = "form-control" })
+                                        @Html.ValidationMessageFor(model => model.EmpName, "", new { @class = "text-danger" })
+                                    </div>
+
+                                </div>
+
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label>Project Name</label>
+                                        @Html.DropDownListFor(model => model.ProjectId, new SelectList(Model.Projects, "ProjectId", "ProjectName", 0), "--Select ProjectName--", new { @class = "form-control select2bs4" })
+                                        @Html.ValidationMessageFor(model => model.ProjectId, "", new { @class = "text-danger" })
+
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Line</label>
+
+                                        @Html.DropDownListFor(model => model.LineId, new SelectList(Model.Lines, "LineId", "LineName", 0), "--Select LineName--", new { @class = "form-control select2bs4" })
+                                        @Html.ValidationMessageFor(model => model.LineId, "", new { @class = "text-danger" })
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+
+
+                            <div class="row">
+
+                                @*<div class="col-sm-6">
+
+                                        <div class="form-group">
+                                            <label>Date of Join:</label>
+                                            <div class="input-group date" id="reservationdate" data-target-input="nearest">
+                                                @Html.TextBoxFor(model => model.DateofJoining, new { placeholder = "Enter ...", @class = "form-control datetimepicker-input", id = "reservationdate" })
+                                                @Html.ValidationMessageFor(model => model.DateofJoining, "", new { @class = "text-danger" })
+                                                <div class="input-group-append" data-target="#reservationdate" data-toggle="datetimepicker">
+                                                    <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>*@
+                                <div class="col-sm-6">
+
+                                    <div class="form-group">
+                                        <label>Date of Join:</label>
+                                        @Html.TextBoxFor(model => model.DateofJoining, new { @type = "date", placeholder = "Enter ...", @class = "form-control" })
+                                        @Html.ValidationMessageFor(model => model.DateofJoining, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+
+                                @*<div class="col-sm-6">
+                                        <div class="form-group">
+                                            <label>Image Upload</label>
+                                            <input type="file" id="fileupload" name="VideoUpload" class="custom-file-input" />
+                                            <label class="custom-file-label" for="fileupload">Choose file</label>
+                                        </div>
+                                    </div>*@
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label for="fileupload">Image Upload</label>
+                                        <div class="custom-file">
+                                            <input type="file" id="fileupload" name="VideoUpload" class="custom-file-input" />
+                                            <label class="custom-file-label" for="fileupload">Choose file</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                @*<div class="col-sm-6">
+                                        <div class="form-group">
+                                            <label>Training Days</label>
+                                            @Html.DropDownListFor(model => model.TrainingId, new SelectList(Model.TrainingDays, "TrainingId", "TrainingDay", 0), "--Select TrainingDay--", new { @class = "form-control select2bs4", })
+                                            @Html.ValidationMessageFor(model => model.TrainingId, "", new { @class = "text-danger" })
+
+                                        </div>
+                                    </div>*@
+                            </div>
+                            @*<h2>Basic Training</h2>
+                                <div class="row">
+                                    <div class="col-sm-6">
+
+                                        <div class="form-group">
+                                            <label>5S Training</label>
+                                            @Html.DropDownListFor(model => model.FiveSTraining, new SelectList(Model.Statuss, "StatusId", "StatusName", 0), "--Select 5S Training--", new { @class = "form-control select2bs4" })
+                                            @Html.ValidationMessageFor(model => model.FiveSTraining, "", new { @class = "text-danger" })
+
+
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-6">
+
+                                        <div class="form-group">
+                                            <label>ESD Training</label>
+                                            @Html.DropDownListFor(model => model.ESDTraining, new SelectList(Model.Statuss, "StatusId", "StatusName", 0), "--Select ESD Training--", new { @class = "form-control select2bs4" })
+                                            @Html.ValidationMessageFor(model => model.ESDTraining, "", new { @class = "text-danger" })
+
+
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+
+                                        <div class="form-group">
+                                            <label>Safety Training</label>
+                                            @Html.DropDownListFor(model => model.SafetyTraining, new SelectList(Model.Statuss, "StatusId", "StatusName", 0), "--Select Safety Training--", new { @class = "form-control select2bs4" })
+                                            @Html.ValidationMessageFor(model => model.SafetyTraining, "", new { @class = "text-danger" })
+
+
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            <label>Module</label>
+                                            @Html.DropDownListFor(model => model.Module, new SelectList(Model.Modules, "ModuleId", "ModuleName", 0), "--Select ModuleName--", new { @class = "form-control select2bs4", onchange = "ddlModuleChanged();" })
+                                            @Html.ValidationMessageFor(model => model.Module, "", new { @class = "text-danger" })
+
+                                        </div>
+
+
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            <label>Stage</label>
+                                            @Html.DropDownListFor(model => model.Stage, new SelectList(Model.Stages, "StageId", "StageName", 0), "--Select StageName--", new { @class = "form-control select2bs4" })
+                                            @Html.ValidationMessageFor(model => model.Stage, "", new { @class = "text-danger" })
+
+                                        </div>
+
+                                    </div>
+
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            <label>Station</label>
+                                            @Html.DropDownListFor(model => model.Station, new SelectList(Model.Stations, "StationId", "StationName", 0), "--Select StationName--", new { @class = "form-control select2bs4", })
+                                            @Html.ValidationMessageFor(model => model.Station, "", new { @class = "text-danger" })
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            <label>Sop Training</label>
+                                            @Html.DropDownListFor(model => model.SopVideos, new SelectList(Model.Statuss, "StatusId", "StatusName", 0), "--Select Sop Training--", new { @class = "form-control select2bs4" })
+                                            @Html.ValidationMessageFor(model => model.SopVideos, "", new { @class = "text-danger" })
+
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-6">
+
+                                        <div class="form-group">
+                                            <label>On Job Training</label>
+                                            @Html.DropDownListFor(model => model.OnJobTraining, new SelectList(Model.Statuss, "StatusId", "StatusName", 0), "--Select CategoryName--", new { @class = "form-control select2bs4" })
+                                            @Html.ValidationMessageFor(model => model.OnJobTraining, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+
+
+
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            <label>Exam Results</label>
+                                            @Html.TextBoxFor(model => model.ARRTestResult, "", new { @class = "form-control", @required = "true", placeholder = "Enter ..." })
+                                            @Html.ValidationMessageFor(model => model.ARRTestResult, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="row">
+
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            <label>Image Upload</label>
+                                            <div class="custom-file">
+                                                <input type="file" id="fileupload" name="VideoUpload" class="custom-file-input" />
+                                                <label class="custom-file-label"></label>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-6">
+                                        <label>OJT Card Distribution</label>
+                                        <div class="form-group clearfix">
+                                            <div class="icheck-success d-inline">
+
+                                                @Html.RadioButtonFor(m => m.OjtDistribution, true, new { @id = "radioSuccess1" })
+
+                                                <label for="radioSuccess1">
+                                                    Yes
+                                                </label>
+                                            </div>
+                                            <div class="icheck-success d-inline">
+
+                                                @Html.RadioButtonFor(m => m.OjtDistribution, false, new { @id = "radioSuccess2" })
+                                                <label for="radioSuccess2">
+                                                    NO
+                                                </label>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <div class="row">
+
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            <label>Shift</label>
+                                            @Html.DropDownListFor(model => model.ShiftId, new SelectList(Model.Shifts, "ShiftId", "ShiftName", 0), "--Select ShiftName--", new { @class = "form-control select2bs4" })
+                                            @Html.ValidationMessageFor(model => model.ShiftId, "", new { @class = "text-danger" })
+
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+
+                                        <div class="form-group">
+                                            <label>Week off</label>
+                                            @Html.DropDownListFor(model => model.WeekoffId, new SelectList(Model.Weekoffs, "WeekoffId", "WeekoffName", 0), "--Select WeekoffName--", new { @class = "form-control select2bs4" })
+                                            @Html.ValidationMessageFor(model => model.WeekoffId, "", new { @class = "text-danger" })
+
+                                        </div>
+                                    </div>
+                                </div>*@
+                            @*<div class="row">
+
+                                    <div class="col-sm-4">
+                                        <div class="form-group row align-items-center">
+                                            <label class="col-sm-4 col-form-label">Image Upload</label>
+                                            <div class="col-sm-6">
+                                                <div class="custom-file">
+                                                    <input type="file" id="fileupload" name="VideoUpload" class="custom-file-input" />
+                                                    <label class="custom-file-label" for="fileupload">Choose file</label>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                </div>*@
+
+
+
+
+
+
+
+                            <div class="row">
+                                <div class="col-12">
+                                    <a href="#" class="btn btn-secondary">Cancel</a>
+                                    <input type="submit" value="Create" class="btn btn-success float-right">
+                                </div>
+                            </div>
+
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+}
+
+
+<script>
+    function ddlModuleChanged() {
+        debugger;
+        var ModuleId = $('#Module').val();
+        // var ShiftId = $('#ShiftId').val();
+        if (ModuleId != '') {
+            $.ajax({
+                type: "POST",
+                contentType: "application/json; charset=utf-8",
+                url: "/TeamEmployee/GetStagesById",
+                data: "{'ModuleId':'" + ModuleId + "'}",
+                success: function (data) {
+                    var $dropdown = $("#Stage");
+                    $dropdown.empty();
+                    $dropdown.eq(0).append($("<option></option>").val("").text("Select Stage"));
+                    $.each(JSON.parse(data), function () {
+                        $dropdown.append($("<option />").val(this.StageId).text(this.StageName));
+                    });
+                },
+                error: function () {
+                    alert('Get Locations Error');
+                }
+
+            })
+        } else {
+            alert("Please select Module");
+        }
+
+    }
+</script>

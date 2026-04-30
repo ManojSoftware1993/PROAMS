@@ -1,0 +1,231 @@
+﻿@model AssetManagementSystem.Models.WipInwardModelView
+@{
+    ViewBag.Title = "WipInwardEntry";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .card-warning:not(.card-outline) > .card-header {
+        background-color: orange;
+    }
+</style>
+@Html.Partial("_ErrorMessage")
+
+@using (Html.BeginForm("WipInwardEntry", "Master", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", onsubmit = "showLoader(this);" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card card-warning">
+                    <div class="card-header">
+                        <h3 class="card-title">Inward Entry</h3>
+                    </div>
+
+                    <div class="card-body">
+
+
+                        <div class="row">
+
+                            <div class="col-sm-6">
+
+                                <div class="form-group">
+                                    <label>Date</label>
+                                    @Html.TextBoxFor(x => x.Date, new { @type = "date", @class = "form-control", autocomplete = "off", @required = true })
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label>Project</label>
+                                    @Html.DropDownListFor(x => x.ProjectId, new SelectList(Model.Projects, "ProjectId", "ProjectName", 0), "--select Project--", new { @class = "form-control", required = "true" })
+                                </div>
+                            </div>
+                                <div class="col-sm-6">
+
+
+                                    <div class="form-group">
+                                        <label>Line</label>
+                                        @Html.DropDownListFor(x => x.LineId, new SelectList(Model.Lines, "LineId", "LineName", 0), "--select Line--", new { @class = "form-control", onchange = "ddlRackByLine()", required = "true" })
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-6">
+
+                                    <div class="form-group">
+                                        <label>Shift</label>
+                                        @Html.DropDownListFor(x => x.ShiftId, new SelectList(Model.Shifts, "ShiftId", "ShiftName", 0), "--select Shift--", new { @class = "form-control", required = "true" })
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-6">
+
+                                    <div class="form-group">
+                                        <label>Rack</label>
+                                        @Html.DropDownListFor(x => x.RackId, new SelectList(Model.Racks, "RackId", "Rack", 0), "--select Rack--", new { @class = "form-control", onchange = "ddlSubRackByRack();ddlStagesByRack();", required = "true" })
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-6">
+
+                                    <div class="form-group">
+                                        <label>Sub Rack</label>
+                                        @Html.DropDownListFor(x => x.RackSubId, new SelectList(Model.SubRacks, "RackSubId", "SubRack", 0), "--select Sub Rack--", new { @class = "form-control", required = "true" })
+                                    </div>
+                                </div>
+
+
+
+                                <div class="col-sm-6">
+
+                                    <div class="form-group">
+                                        <label>Stage</label>
+                                        @Html.DropDownListFor(x => x.StageId, new SelectList(Model.Stages, "StageId", "Stage", 0), "--select Stage--", new { @class = "form-control", required = "true" })
+                                    </div>
+                                </div>
+                                @*<div class="col-sm-6">
+
+                <div class="form-group">
+                    <label>PRNumber</label>
+                    @Html.TextBoxFor(model => model.PRNumber, "", new { @type = "PRNumber", @class = "form-control", @required = "true" })
+                </div>
+            </div>
+
+            <div class="col-sm-6">
+
+                <div class="form-group">
+                    <label>PR Quantity</label>
+                    @Html.TextBoxFor(model => model.PRQuantity, "", new { @type = "PR Quantity", @class = "form-control", @required = "true" })
+                </div>
+            </div>*@
+
+                                <div class="col-sm-6">
+
+                                    <div class="form-group">
+                                        <label>Received Quantity</label>
+                                        @Html.TextBoxFor(model => model.ReceivedQuantity, "", new { @type = "Received Quantity", @class = "form-control", @required = "true" })
+                                    </div>
+                                </div>
+
+                            <div class="col-sm-6">
+
+                                <div class="form-group">
+                                    <label>Inward Reason</label>
+                                    @Html.TextBoxFor(model => model.InwardReason, "", new { @type = "Inward Reason", @class = "form-control", @required = "true" })
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6">
+
+                                <div class="form-group">
+                                    <label>Received Person</label>
+                                    @Html.TextBoxFor(model => model.ReceivedPerson, "", new { @type = "Received Person", @class = "form-control", @required = "true" })
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6">
+
+                                <div class="form-group">
+                                    <label>Handovered Person</label>
+                                    @Html.TextBoxFor(model => model.HandoveredPerson, "", new { @type = "Handovered Person", @class = "form-control", @required = "true" })
+                                </div>
+                            </div>
+
+
+                                @*<div class="col-sm-6">
+
+                <div class="form-group">
+                    <label>PR Status</label>
+                    @Html.TextBoxFor(model => model.PRStatus, "", new { @type = "Meterial Status", @class = "form-control", @required = "true" })
+                </div>
+            </div>*@
+                            </div>
+
+                        <div class="row">
+                            <div class="col-xs-4">
+
+                            </div>
+                            <div class="col-xs-4">
+                                <button type="submit" class="btn btn-primary">Submit</button>
+                                @*@btn btn-success btn-block btn-flat@*@
+                            </div>
+                            <!-- /.col -->
+                            <div class="col-xs-4">
+
+                            </div>
+                            <!-- /.col -->
+                        </div>
+                        @*<div class="row">
+                                <div class="col-xs-2">
+
+                                </div>
+                                <div class="col-xs-8">
+                                    <h3 class="text-danger">@ViewBag.ResultMessage</h3>
+                                </div>
+                                <!-- /.col -->
+                                <div class="col-xs-2">
+
+                                </div>
+                                <!-- /.col -->
+                            </div>*@
+
+                        <div class="card-body" style="display: block;">
+                            <div class="card-body">
+
+
+                                <table id="example1" class="table table-bordered table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Time</th>
+                                            <th>Project</th>
+                                            <th>Line</th>
+                                            <th>Shift</th>
+                                            <th>Rack</th>
+                                            <th>SubRack</th>
+                                            <th>Stage</th>
+                                            
+                                            <th>Received Quantity</th>
+                                            <th>Inward Reason</th>
+                                            <th>Received Person</th>
+                                            <th>Handovered Person</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+
+                                        @foreach (System.Data.DataRow dr in Model.dt.Rows)
+                                        {
+                                            <tr>
+                                                <td>@Convert.ToDateTime(dr["Date"]).ToString("dd-MM-yyyy")</td>
+                                                <td>@dr["timee"]</td>
+                                                <td>@dr["ProjectName"]</td>
+                                                <td>@dr["LineName"]</td>
+                                                <td>@dr["ShiftName"]</td>
+                                                <td>@dr["Rack"]</td>
+                                                <td>@dr["SubRack"]</td>
+                                                <td>@dr["Stage"]</td>
+                                                <td>@dr["ReceivedQuantity"]</td>
+                                                <td>@dr["InwardReason"]</td>
+                                                <td>@dr["ReceivedPerson"]</td>
+                                                <td>@dr["HandoveredPerson"]</td>
+                                                @*<td><a href="@Url.Action("MeterialEdit", "Master", new { MaterialId = @dr["MaterialId"] })"><i class="fas fa-edit" style="color: #a66426;"></i></a></td>
+                                                    <td><a href="@Url.Action("MeterialDelete", "Master", new { MaterialId = @dr["MaterialId"] })"><i class='fas fa-trash ' style='color:red'></i></a></td>*@
+                                            </tr>
+                                        }
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+}

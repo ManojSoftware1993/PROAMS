@@ -1,0 +1,296 @@
+﻿@{
+    ViewBag.Title = "QualityOverallFinishedTask";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@model AssetManagementSystem.Models.QualityWorkFlowViewModel
+
+@*@{
+    ViewBag.Title = "QualityFinishedTask";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}*@
+
+
+<style>
+    .padding {
+        padding: 10px;
+    }
+
+    .box-header h3 {
+        font-weight: 600;
+        color: #333;
+        margin: 0;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        overflow-y: scroll;
+        overflow-x: scroll;
+        display: block;
+    }
+
+
+        table thead th {
+            background-color: #f8f9fa;
+            text-align: center;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+
+        table tbody td {
+            text-align: center;
+            vertical-align: middle;
+        }
+
+    textarea.form-control {
+        resize: none;
+        min-height: 100px;
+    }
+
+    .btn {
+        min-width: 100px;
+        font-weight: 600;
+        border-radius: 6px;
+        margin-right: 10px;
+    }
+
+    .btn-primary {
+        background-color: #007bff;
+        border-color: #007bff;
+    }
+
+    .btn-danger {
+        background-color: #dc3545;
+        border-color: #dc3545;
+    }
+
+    .query-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 25px;
+    }
+
+    .action-buttons {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 20px;
+        gap: 15px;
+    }
+
+    img {
+        border-radius: 6px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    @@media (max-width: 768px) {
+        .query-container {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .action-buttons {
+            flex-direction: column;
+        }
+
+        .btn {
+            width: 100%;
+        }
+    }
+
+    .hidden-col {
+        display: none !important;
+    }
+</style>
+
+<div class="box box-solid box-default">
+    <div class="box-header">
+        <h3 class="box-title">OverAll Finished Task(s)</h3>
+        @*<div class="box-tools pull-right">
+                <button type="button" class="btn btn-box-tool" data-widget="collapse" title="Collapse">
+                    <i class="fa fa-minus"></i>
+                </button>
+            </div>*@
+    </div>
+
+    <div class="box-body">
+        @using (Html.BeginForm("QualityOverallFinishedTask", "TeamEmployee", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", onsubmit = "showLoader(this);" }))
+        {
+            @Html.AntiForgeryToken()
+            {
+                Html.RenderPartial("_ErrorMessage");
+            }
+
+            <div class="box padding">
+                <table id="example1" class="table table-bordered table-hover">
+                    <thead>
+                        <tr>
+
+                            @*<th><input type="checkbox" id="selectAll" /></th>*@
+                            <th>Project</th>
+                            <th>Line</th>
+                            <th>Station</th>
+                            <th>Activity Description</th>
+                            <th>Status</th>
+                            <th>Remarks</th>
+                            <th>ApproveId</th>
+                            <th>Root Cause</th>
+                            <th>Corrective Action</th>
+                            <th>Preventive Action</th>
+                            <th>Query</th>
+                            <th>Image</th>
+
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (System.Data.DataRow binRow in Model.WorkFlowList.Rows)
+                        {
+                            <tr>
+                                <td>@binRow["ProjectName"]</td>
+                                <td>@binRow["LineName"]</td>
+                                <td>@binRow["Module"]</td>
+                                <td>@binRow["Points"]</td>
+                                <td>@binRow["Status"]</td>
+                                <td>@binRow["Namee"]</td>
+                                <td>@binRow["TaskApproveId"]</td>
+
+                                <td>@binRow["RootCause"]</td>
+                                <td>@binRow["CorrectiveAction"]</td>
+                                <td>@binRow["PreventiveAction"]</td>
+                                <td>@binRow["Query"]</td>
+                                <td>
+                                    @if (!string.IsNullOrEmpty(binRow["Image"].ToString()))
+                                    {
+                                        <a href="@Url.Action("Download", "TeamEmployee", new { Image = binRow["Image"].ToString() })" target="_blank">
+                                            <img src="@Url.Content(binRow["Image"].ToString())" width="100" height="100" alt="Image" />
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        <img src="../AdminStyle/dist/img/avatar5.png" width="80" height="80" alt="No Image" />
+                                    }
+                                </td>
+
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            @*<div class="query-container">
+                    <div class="col-md-4 text-center">
+                        <label>Query</label>
+                        <textarea class="form-control" rows="3" placeholder="Enter ..." id="Qurey"></textarea>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button type="button" id="Approve" onclick="Approval()" class="btn btn-primary">Approve</button>
+                    <button type="button" id="Reject" onclick="Rejected()" class="btn btn-danger">Reject</button>
+                </div>*@
+        }
+    </div>
+</div>
+
+<link href="~/Content/jquery-ui-1.12.1.css" rel="stylesheet" />
+<script src="~/Scripts/jquery-ui-1.12.2.min.js"></script>
+
+@*<script>
+        $(function () {
+            $('#selectAll').click(function () {
+                $(".checkboxes").prop("checked", this.checked);
+            });
+        });
+
+        function Approval() {
+            var Qurey = $("#Qurey").val();
+            if (Qurey == "") {
+                alert("Please enter a query before approving.");
+                return;
+            }
+
+            var isflag = false;
+            var WorkFlowViewModel = [];
+            var table = $("#example1 tbody");
+
+            table.find('tr').each(function () {
+                var $tds = $(this).find('td');
+                var id = $tds.eq(0).text().trim();
+                if ($('#' + id).is(':checked')) {
+                    isflag = true;
+                    WorkFlowViewModel.push({
+                        'Pid': $tds.eq(0).text().trim(),
+                        'FACAId': $tds.eq(1).text().trim(),
+                        'TaskId': $tds.eq(2).text().trim(),
+                        'Applicant': $tds.eq(3).text().trim(),
+                        'ApprovedId': $tds.eq(4).text().trim(),
+                        'Reason': Qurey
+                    });
+                }
+            });
+
+            if (!isflag) {
+                alert("Please select at least one checkbox.");
+                return;
+            }
+
+            $.ajax({
+                type: "POST",
+                contentType: "application/json; charset=utf-8",
+                url: "/TeamEmployee/Approve",
+                data: JSON.stringify({ viewModelsResult: WorkFlowViewModel }),
+                success: function () {
+                    window.location.reload();
+                }
+            });
+        }
+
+        function Rejected() {
+            var Qurey = $("#Qurey").val();
+            if (Qurey == "") {
+                alert("Please enter a query before rejecting.");
+                return;
+            }
+
+            var isflag = false;
+            var WorkFlowViewModel = [];
+            var table = $("#example1 tbody");
+
+            table.find('tr').each(function () {
+                var $tds = $(this).find('td');
+                var id = $tds.eq(0).text().trim();
+                if ($('#' + id).is(':checked')) {
+                    isflag = true;
+                    WorkFlowViewModel.push({
+                        'Pid': $tds.eq(0).text().trim(),
+                        'FACAId': $tds.eq(1).text().trim(),
+                        'TaskId': $tds.eq(2).text().trim(),
+                        'Applicant': $tds.eq(3).text().trim(),
+                        'ApprovedId': $tds.eq(4).text().trim(),
+                        'Reason': Qurey
+                    });
+                }
+            });
+
+            if (!isflag) {
+                alert("Please select at least one checkbox.");
+                return;
+            }
+
+            $.ajax({
+                type: "POST",
+                contentType: "application/json; charset=utf-8",
+                url: "/TeamEmployee/Reject",
+                data: JSON.stringify({ viewModelsResult: WorkFlowViewModel }),
+                success: function () {
+                    window.location.reload();
+                }
+            });
+        }
+    </script>*@
+
+
+
+

@@ -1,0 +1,188 @@
+﻿@model AssetManagementSystem.Models.SparePartViewModel
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@Html.Partial("_ErrorMessage")
+@using (Html.BeginForm("Create", "SparePart", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", onsubmit = "showLoader(this);" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card card-warning">
+                    <div class="card-header">
+                        <h3 class="card-title">New Material Create</h3>
+                    </div>
+
+                    <div class="card-body">
+                        <form>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>MaterialType</label>
+
+                                        @Html.DropDownListFor(model => model.MaterialTypeId, new SelectList(Model.MaterialTypes, "MaterialTypeId", "MaterialTypeName", 0), "--Select MaterialType--", new { @class = "form-control select2bs4" })
+                                        @Html.ValidationMessageFor(model => model.MaterialTypeId, "", new { @class = "text-danger" })
+                                    </div>
+
+                                </div>
+                                <div class="col-sm-6">
+
+                                    <div class="form-group">
+                                        <label>Critical</label>
+                                        @Html.DropDownListFor(model => model.CriticalId, new SelectList(Model.Criticals, "CriticalId", "CriticalName", 0), "--Select Critical--", new { @class = "form-control select2bs4" })
+                                        @Html.ValidationMessageFor(model => model.CriticalId, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-sm-6">
+
+                                    <div class="form-group">
+                                        <label>Machine</label>
+                                        @Html.DropDownListFor(model => model.MachineId, new SelectList(Model.Machines, "MachineId", "MachineName", 0), "--Select Machine--", new { @class = "form-control select2bs4" })
+                                        @Html.ValidationMessageFor(model => model.MachineId, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+
+                                    <div class="form-group">
+                                        <label>Make/Customized:</label>
+                                        @Html.DropDownListFor(model => model.CustomizedId, new SelectList(Model.Customizes, "CustomizedId", "CustomizedName", 0), "--Select Machine--", new { @class = "form-control select2bs4" })
+                                        @Html.ValidationMessageFor(model => model.CustomizedId, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6">
+
+                                    <div class="form-group">
+                                        <label>Line</label>
+                                        @Html.DropDownListFor(model => model.LineId, new SelectList(Model.Lines, "LineId", "LineName", 0), "--Select Machine--", new { @class = "form-control select2bs4" })
+                                        @Html.ValidationMessageFor(model => model.LineId, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label>Category</label>
+                                        @Html.DropDownListFor(model => model.CategoryId, new SelectList(Model.Categories, "CategoryId", "Category", 0), "--Select Category--", new { @class = "form-control select2bs4" })
+                                        @Html.ValidationMessageFor(model => model.CategoryId, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6">
+
+                                    <div class="form-group">
+                                        <label>Module</label>
+                                        @Html.DropDownListFor(model => model.ModuleId, new SelectList(Model.Modules, "ModuleId", "ModuleName", 0), "--Select Category--", new { @class = "form-control select2bs4" })
+                                        @Html.ValidationMessageFor(model => model.ModuleId, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label>Status</label>
+                                        @Html.DropDownListFor(model => model.StatusId, new SelectList(Model.Statauss, "StatusId", "StatusName", 0), "--Select CategoryName--", new { @class = "form-control select2bs4", onchange = "ddlCategoryChanged();" })
+                                      
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6">
+
+                                    <div class="form-group">
+                                        <label> MAX Quantity</label>
+                                        @Html.TextBoxFor(model => model.Quantity, "", new { @class = "form-control", @required = "true", placeholder = "Enter ..." })
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label>PartNumber</label>
+                                        @Html.TextBoxFor(model => model.PartNumber, "", new { @class = "form-control", @required = "true", placeholder = "Enter ..." })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+
+
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label>Description</label>
+                                        @Html.TextBoxFor(model => model.PartDescription, "", new { @class = "form-control", @required = "true", placeholder = "Enter ..." })
+
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+
+                                    <div class="form-group">
+                                        <label>UOM</label>
+
+                                        @Html.DropDownListFor(model => model.UOMId, new SelectList(Model.Uoms, "UOMId", "UOMName", 0), "--Select CategoryName--", new { @class = "form-control select2bs4", onchange = "ddlCategoryChanged();" })
+                                        @Html.ValidationMessageFor(model => model.UOMId, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+
+
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label>AlterPartNumber</label>
+                                        @Html.TextBoxFor(model => model.AlterPartNumber, "", new { @class = "form-control", @required = "true", placeholder = "Enter ..." })
+
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+
+                                    <div class="form-group">
+                                        <label>FlkPartNumber</label>
+
+                                        @Html.TextBoxFor(model => model.FlkNumberAssign, "", new { @class = "form-control", @required = "true", placeholder = "Enter ..." })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+
+
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label>Rate</label>
+                                        @Html.TextBoxFor(model => model.Rate, "", new { @class = "form-control", @required = "true", placeholder = "Enter ..." })
+
+                                    </div>
+                                </div>
+                              
+                            </div>
+                         
+                         
+
+                            <div class="row">
+                                <div class="col-12">
+                                    <a href="#" class="btn btn-secondary">Cancel</a>
+                                    <input type="submit" value="Create" class="btn btn-success float-right">
+                                </div>
+                            </div>
+
+                        </form>
+                    </div>
+
+                </div>
+
+
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+}
+
+

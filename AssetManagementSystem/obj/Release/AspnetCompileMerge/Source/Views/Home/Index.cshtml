@@ -1,0 +1,153 @@
+﻿@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+   
+
+    <div class="container-fluid">
+       
+
+
+      
+        <div class="row">
+            <div class="col-lg-3 col-6">
+
+                <div class="small-box bg-info">
+                    <div class="inner">
+                        <h3>@Convert.ToInt32(@Model.Tables[0].Rows[0]["TotalAssets"])</h3>
+                        <p>Total Assets</p>
+                    </div>
+                    <div class="icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <a href="#" class="small-box-footer">
+                        More info <i class="fas fa-arrow-circle-right"></i>
+                    </a>
+                </div>
+            </div>
+            @*<div class="col-lg-3 col-6">
+
+                <div class="small-box bg-warning">
+                    <div class="inner">
+                        <h3>@Convert.ToInt32(@Model.Tables[0].Rows[0][2])</h3>
+                        <p>Spare Assets</p>
+                    </div>
+                    <div class="icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <a href="#" class="small-box-footer">
+                        More info <i class="fas fa-arrow-circle-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-6">
+
+                <div class="small-box bg-success">
+                    <div class="inner">
+                        <h3>@Convert.ToInt32(@Model.Tables[2].Rows[0][0])</h3>
+                        <p>ToTal Employee</p>
+                    </div>
+                    <div class="icon">
+                        <i class="ion ion-stats-bars"></i>
+                    </div>
+                    <a href="#" class="small-box-footer">
+                        More info <i class="fas fa-arrow-circle-right"></i>
+                    </a>
+                </div>
+            </div>
+
+           
+
+            <div class="col-lg-3 col-6">
+
+                <div class="small-box bg-danger">
+                    <div class="inner">
+                        <h3>@Convert.ToInt32(@Model.Tables[2].Rows[0][1])</h3>
+                        <p>Resigned Employee</p>
+                    </div>
+                    <div class="icon">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <a href="#" class="small-box-footer">
+                        More info <i class="fas fa-arrow-circle-right"></i>
+                    </a>
+                </div>
+            </div>*@
+
+        </div>
+        @*<div class="row">
+            @foreach (System.Data.DataRow binRow in Model.Tables[1].Rows)ss
+            {
+
+                
+            <div class="col-12 col-sm-6 col-md-3">
+                <div class="info-box mb-3">
+                <span class="info-box-icon bg-warning elevation-1"><i class="fas fa-users"></i></span>
+                <div class="info-box-content">@binRow[2]
+                <span class="info-box-text">@binRow[0]</span>
+                <span class="info-box-number">@Convert.ToInt32(binRow[1])</span>
+                </div>
+
+                </div>
+
+            </div>
+            }
+        </div>*@
+
+
+
+
+
+
+            <h5 class="mb-2">System all Application</h5>
+            <div class="card card-success">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-12 col-lg-6 col-xl-4">
+                            <div class="card mb-2 bg-gradient-dark">
+
+                                <img class="card-img-top" src="~/Images/1453386466622.jpg" alt="Dist Photo 1">
+                                <div class="card-img-overlay d-flex flex-column justify-content-end">
+                                    <h5 class="card-title text-primary text-white">Machine Assets</h5>
+                                    <p class="card-text text-white pb-2 pt-1"></p>
+                                    <a href="#" class="text-white"></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-lg-6 col-xl-4">
+                            <div class="card mb-2">
+
+                                <img class="card-img-top" src="~/Images/image-8.png" alt="Dist Photo 2">
+                                <div class="card-img-overlay d-flex flex-column justify-content-center">
+                                    <h5 class="card-title text-white mt-5 pt-2">Team Data</h5>
+                                    <p class="card-text pb-2 pt-1 text-white">
+                                        <br>
+                                        <br>
+
+
+                                    </p>
+                                    <a href="#" class="text-white"></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-lg-6 col-xl-4">
+                            <div class="card mb-2">
+                                <img class="card-img-top" src="~/Images/1493371877_1_cnc-machins-part-.jpg" alt="Dist Photo 3">
+                                <div class="card-img-overlay">
+                                    <h5 class="card-title text-primary">Spare Parts </h5>
+                                    <p class="card-text pb-1 pt-1 text-white">
+                                        <br>
+                                        <br>
+                                        <br>
+
+                                    </p>
+                                    <a href="#" class="text-primary"></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+

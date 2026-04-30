@@ -1,0 +1,40 @@
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\DataObjectLayer\bin\Release\DataObjectLayer.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\DataObjectLayer\bin\Release\DataObjectLayer.pdb
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\DataObjectLayer\obj\Release\DataObjectLayer.csprojResolveAssemblyReference.cache
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\DataObjectLayer\obj\Release\DataObjectLayer.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\DataObjectLayer\obj\Release\DataObjectLayer.pdb
+D:\MyProject\ProductionAMS\AssetManagementSystem\DataObjectLayer\bin\Release\DataObjectLayer.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\DataObjectLayer\bin\Release\DataObjectLayer.pdb
+D:\MyProject\ProductionAMS\AssetManagementSystem\DataObjectLayer\obj\Release\DataObjectLayer.csprojResolveAssemblyReference.cache
+D:\MyProject\ProductionAMS\AssetManagementSystem\DataObjectLayer\obj\Release\DataObjectLayer.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\DataObjectLayer\obj\Release\DataObjectLayer.pdb
+E:\MyProjects(203684)\ProductionAMS\AssetManagementSystem\DataObjectLayer\bin\Release\DataObjectLayer.dll
+E:\MyProjects(203684)\ProductionAMS\AssetManagementSystem\DataObjectLayer\bin\Release\DataObjectLayer.pdb
+E:\MyProjects(203684)\ProductionAMS\AssetManagementSystem\DataObjectLayer\obj\Release\DataObjectLayer.csprojResolveAssemblyReference.cache
+E:\MyProjects(203684)\ProductionAMS\AssetManagementSystem\DataObjectLayer\obj\Release\DataObjectLayer.dll
+E:\MyProjects(203684)\ProductionAMS\AssetManagementSystem\DataObjectLayer\obj\Release\DataObjectLayer.pdb
+E:\MyProject\AssetManagementSystem\AssetManagementSystem\DataObjectLayer\bin\Release\DataObjectLayer.dll
+E:\MyProject\AssetManagementSystem\AssetManagementSystem\DataObjectLayer\bin\Release\DataObjectLayer.pdb
+E:\MyProject\AssetManagementSystem\AssetManagementSystem\DataObjectLayer\obj\Release\DataObjectLayer.csprojResolveAssemblyReference.cache
+E:\MyProject\AssetManagementSystem\AssetManagementSystem\DataObjectLayer\obj\Release\DataObjectLayer.dll
+E:\MyProject\AssetManagementSystem\AssetManagementSystem\DataObjectLayer\obj\Release\DataObjectLayer.pdb
+D:\AssetManagementSystem\AssetManagementSystem\DataObjectLayer\bin\Release\DataObjectLayer.dll
+D:\AssetManagementSystem\AssetManagementSystem\DataObjectLayer\bin\Release\DataObjectLayer.pdb
+D:\AssetManagementSystem\AssetManagementSystem\DataObjectLayer\obj\Release\DataObjectLayer.csprojResolveAssemblyReference.cache
+D:\AssetManagementSystem\AssetManagementSystem\DataObjectLayer\obj\Release\DataObjectLayer.dll
+D:\AssetManagementSystem\AssetManagementSystem\DataObjectLayer\obj\Release\DataObjectLayer.pdb
+E:\AssetManagementSystem\AssetManagementSystem\DataObjectLayer\bin\Release\DataObjectLayer.dll
+E:\AssetManagementSystem\AssetManagementSystem\DataObjectLayer\bin\Release\DataObjectLayer.pdb
+E:\AssetManagementSystem\AssetManagementSystem\DataObjectLayer\obj\Release\DataObjectLayer.csprojResolveAssemblyReference.cache
+E:\AssetManagementSystem\AssetManagementSystem\DataObjectLayer\obj\Release\DataObjectLayer.dll
+E:\AssetManagementSystem\AssetManagementSystem\DataObjectLayer\obj\Release\DataObjectLayer.pdb
+D:\Old Data\MyProject\AssetManagementSystem\AssetManagementSystem\DataObjectLayer\bin\Release\DataObjectLayer.dll
+D:\Old Data\MyProject\AssetManagementSystem\AssetManagementSystem\DataObjectLayer\bin\Release\DataObjectLayer.pdb
+D:\Old Data\MyProject\AssetManagementSystem\AssetManagementSystem\DataObjectLayer\obj\Release\DataObjectLayer.csprojResolveAssemblyReference.cache
+D:\Old Data\MyProject\AssetManagementSystem\AssetManagementSystem\DataObjectLayer\obj\Release\DataObjectLayer.dll
+D:\Old Data\MyProject\AssetManagementSystem\AssetManagementSystem\DataObjectLayer\obj\Release\DataObjectLayer.pdb
+D:\Old Data\MyProject\AssetManagementSystem\DataObjectLayer\bin\Release\DataObjectLayer.dll
+D:\Old Data\MyProject\AssetManagementSystem\DataObjectLayer\bin\Release\DataObjectLayer.pdb
+D:\Old Data\MyProject\AssetManagementSystem\DataObjectLayer\obj\Release\DataObjectLayer.csprojResolveAssemblyReference.cache
+D:\Old Data\MyProject\AssetManagementSystem\DataObjectLayer\obj\Release\DataObjectLayer.dll
+D:\Old Data\MyProject\AssetManagementSystem\DataObjectLayer\obj\Release\DataObjectLayer.pdb

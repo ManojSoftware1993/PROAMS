@@ -1,0 +1,187 @@
+﻿@model AssetManagementSystem.Models.ProductionOutputModelView
+@{
+    ViewBag.Title = "ProductionOutputEntry";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@Html.Partial("_ErrorMessage")
+
+@using (Html.BeginForm("ProductionOutputEntry", "Master", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", onsubmit = "showLoader(this);" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card card-warning">
+                    <div class="card-header">
+                        <h3 class="card-title">Production Output Entry</h3>
+                    </div>
+
+                    <div class="card-body">
+
+
+                        <div class="row">
+
+                            <div class="col-sm-6">
+
+                                <div class="form-group">
+                                    <label>Date</label>
+                                    @Html.TextBoxFor(x => x.Date, new { @type = "date", @class = "form-control", autocomplete = "off", @required = true })
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+
+                                <div class="form-group">
+                                    <label>Project</label>
+                                    @Html.DropDownListFor(x => x.ProjectId, new SelectList(Model.Projects, "ProjectId", "ProjectName", 0), "--select Project--", new { @class = "form-control", required = "true" })
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6">
+
+                                <div class="form-group">
+                                    <label>Production Team</label>
+                                    @Html.DropDownListFor(x => x.ProdId, new SelectList(Model.Team, "ProdId", "ProdName", 0), "--select Production Team--", new { @class = "form-control", required = "true" })
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6">
+
+                                <div class="form-group">
+                                    <label>Line</label>
+                                    @Html.DropDownListFor(x => x.LineId, new SelectList(Model.Lines, "LineId", "LineName", 0), "--select Line--", new { @class = "form-control", onchange = "ddlGetModuleByLine()", required = "true" })
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6">
+
+                                <div class="form-group">
+                                    <label>Module</label>
+                                    @Html.DropDownListFor(x => x.ModuleId, new SelectList(Model.Modules, "ModuleId", "ModuleName", 0), "--select Module--", new { @class = "form-control", onchange = "ddlGetStageByModule()", required = "true" })
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+
+                                <div class="form-group">
+                                    <label>Stage</label>
+                                    @Html.DropDownListFor(x => x.StageId, new SelectList(Model.Stages, "StageId", "StageName", 0), "--select Stage--", new { @class = "form-control", required = "true" })
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+
+                                <div class="form-group">
+                                    <label>Output Quantity</label>
+                                    @Html.TextBoxFor(model => model.OutputQuantity, "", new { @type = "Output Quantity", @class = "form-control", @required = "true" })
+                                </div>
+                            </div>
+
+                            @*<div class="col-sm-6">
+
+                                <div class="form-group">
+                                    <label>PR Quantity</label>
+                                    @Html.TextBoxFor(model => model.PRQuantity, "", new { @type = "PR Quantity", @class = "form-control", @required = "true" })
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6">
+
+                                <div class="form-group">
+                                    <label>Received Quantity</label>
+                                    @Html.TextBoxFor(model => model.ReceivedQuantity, "", new { @type = "Received Quantity", @class = "form-control", @required = "true" })
+                                </div>
+                            </div>
+
+
+                            <div class="col-sm-6">
+
+                                <div class="form-group">
+                                    <label>PR Status</label>
+                                    @Html.TextBoxFor(model => model.PRStatus, "", new { @type = "Meterial Status", @class = "form-control", @required = "true" })
+                                </div>
+                            </div>*@
+                        </div>
+
+                        <div class="row">
+                            <div class="col-xs-4">
+
+                            </div>
+                            <div class="col-xs-4">
+                                <button type="submit" class="btn btn-primary">Submit</button>
+                                @*@btn btn-success btn-block btn-flat@*@
+                            </div>
+                            <!-- /.col -->
+                            <div class="col-xs-4">
+
+                            </div>
+                            <!-- /.col -->
+                        </div>
+                        @*<div class="row">
+                                <div class="col-xs-2">
+
+                                </div>
+                                <div class="col-xs-8">
+                                    <h3 class="text-danger">@ViewBag.ResultMessage</h3>
+                                </div>
+                                <!-- /.col -->
+                                <div class="col-xs-2">
+
+                                </div>
+                                <!-- /.col -->
+                            </div>*@
+
+                        @*<div class="card-body" style="display: block;">
+                            <div class="card-body">
+
+
+                                <table id="example1" class="table table-bordered table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Month</th>
+                                            <th>Project</th>
+                                            <th>Material</th>
+                                            <th>Vendor</th>
+                                            <th>Purchase Project</th>
+                                            <th>PR Number</th>
+                                            <th>PR Quantity</th>
+                                            <th>Received Quantity</th>
+                                            <th>PRStatus</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+
+                                        @foreach (System.Data.DataRow dr in Model.dt.Rows)
+                                        {
+                                            <tr>
+                                                <td>@Convert.ToDateTime(dr["Date"]).ToString("dd-MM-yyyy")</td>
+                                                <td>@dr["MonthName"]</td>
+                                                <td>@dr["ProjectName"]</td>
+                                                <td>@dr["Material"]</td>
+                                                <td>@dr["Vendor"]</td>
+                                                <td>@dr["PurchaseProject"]</td>
+                                                <td>@dr["PRNumber"]</td>
+                                                <td>@dr["PRQuantity"]</td>
+                                                <td>@dr["ReceivedQuantity"]</td>
+                                                <td>@dr["PRStatus"]</td>
+                                                
+                                            </tr>
+                                        }
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+                        </div>*@
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+}

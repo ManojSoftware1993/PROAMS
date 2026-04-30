@@ -1,0 +1,92 @@
+﻿@{
+    ViewBag.Title = "Main";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .hide-card {
+        display: none;
+    }
+</style>
+<div class="container-fluid">
+
+
+
+    <h5 class="mb-2">System all Application</h5>
+    <div class="card card-success">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-12 col-lg-6 col-xl-4">
+                    <div class="card mb-2 bg-gradient-dark">
+
+                        <img class="card-img-top" src="~/Images/1453386466622.jpg" alt="Dist Photo 1">
+                        <div class="card-img-overlay d-flex flex-column justify-content-end">
+                            <h5 class="card-title text-primary text-white">Machine Assets</h5>
+                            <p class="card-text text-white pb-2 pt-1"></p>
+                            <form method="post" action="@Url.Action("Main", "Home", new {name="Asset" })">
+                                <button class="btn btn-block btn-warning btn-xs" type="submit" value="Asset">Go to site</button>
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12 col-lg-6 col-xl-4">
+                    <div class="card mb-2">
+
+                        <img class="card-img-top" src="~/Images/image-8.png" alt="Dist Photo 2">
+                        <div class="card-img-overlay d-flex flex-column justify-content-end">
+                            <h5 class="card-title text-primary text-white">Team Data</h5>
+                            <p class="card-text text-white pb-2 pt-1">
+
+
+                            </p>
+                            <form method="post" action="@Url.Action("Main", "Home", new {name="Team" })">
+                                <button class="btn btn-block btn-warning btn-xs" type="submit" value="Team" >Go to site</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12 col-lg-6 col-xl-4">
+                    <div class="card mb-2">
+                        <img class="card-img-top" src="~/Images/1493371877_1_cnc-machins-part-.jpg" alt="Dist Photo 3">
+                        <div class="card-img-overlay d-flex flex-column justify-content-end">
+                            <h5 class="card-title text-primary text-white">Spare Parts </h5>
+                            <p class="card-text text-white pb-2 pt-1">
+
+                            </p>
+                            <form method="post" action="@Url.Action("Main", "Home", new {name="Spare" })">
+                                <button class="btn btn-block btn-warning btn-xs" type="submit" value="Spare">Go to site</button>
+                            </form>
+                        </div>
+                       
+                    </div>
+                </div>
+                <div class="col-md-12 col-lg-6 col-xl-4">
+                    <div class="card mb-2">
+                        <img class="card-img-top" src="~/Images/Consumal.jpeg" alt="Dist Photo 4">
+                        <div class="card-img-overlay d-flex flex-column justify-content-end">
+                            <h5 class="card-title text-primary text-white">Consumable Esystem</h5>
+                            <p class="card-text text-white pb-2 pt-1">
+                            </p>
+                            <form method="post" action="@Url.Action("Main", "Home", new { name = "Consumal" })">
+                                <button class="btn btn-block btn-warning btn-xs" type="submit" value="Spare">Go to site</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12 col-lg-6 col-xl-4">
+                    <div class="card mb-2">
+                        <img class="card-img-top" src="~/Images/WIP.jpg" alt="Dist Photo 4">
+                        <div class="card-img-overlay d-flex flex-column justify-content-end">
+                            <h5 class="card-title text-primary text-white">WIP Management system</h5>
+                            <p class="card-text text-white pb-2 pt-1">
+                            </p>
+                            <form method="post" action="@Url.Action("Main", "Home", new { name = "WipManagement" })">
+                                <button class="btn btn-block btn-warning btn-xs" type="submit" value="Spare">Go to site</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

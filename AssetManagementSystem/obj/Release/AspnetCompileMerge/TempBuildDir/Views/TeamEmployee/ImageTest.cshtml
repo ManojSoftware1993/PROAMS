@@ -1,0 +1,170 @@
+﻿@model AssetManagementSystem.Models.ImageTestViewModelModelView
+@{
+    ViewBag.Title = "ImageTest";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>ImageTest</h2>
+
+@{
+    Html.RenderPartial("_ErrorMessage");
+}
+
+@using (Html.BeginForm("ImageTest", "TeamEmployee", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+
+    <div class="card">
+        <div class="card-header">
+
+        </div>
+        <div class="card-body pl-3">
+
+            <div class="row">
+                <div class="col-md-6">
+                    <form action=".." method="post" class="form-inline">
+                        
+                            
+
+                            <div class="form-group">
+                                <label>Select Exam</label>
+                                @Html.DropDownListFor(model => model.ImageExamId, new SelectList(Model.ImageExams, "ImageExamId", "ExamName", 0), "--select exam--", new { @class = "form-control", required = "required" })
+
+
+                            </div>
+                            <div class="form-group">
+                                <label>Enter SNo</label>
+                                @Html.TextBoxFor(x => x.SNo, new { placeholder = "SNo", @class = "form-control", autocomplete = "off", @required = true })
+                                @Html.ValidationMessageFor(model => model.SNo, "", new { @class = "text-danger" })
+
+                                <span class="glyphicon glyphicon-user form-control-feedback"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Enter Description</label>
+                                @Html.TextBoxFor(x => x.Description, new { placeholder = "Description", @class = "form-control", autocomplete = "off", @required = true })
+                                @Html.ValidationMessageFor(model => model.Description, "", new { @class = "text-danger" })
+
+                                <span class="glyphicon glyphicon-user form-control-feedback"></span>
+                            </div>
+                        <div class="form-group">
+                            <label>Enter Answer</label>
+                            @Html.TextBoxFor(x => x.Answer, new { placeholder = "Answer", @class = "form-control", autocomplete = "off", @required = true })
+                            @Html.ValidationMessageFor(model => model.Answer, "", new { @class = "text-danger" })
+
+                            <span class="glyphicon glyphicon-user form-control-feedback"></span>
+                        </div>
+                        <div class="form-group">
+                            <label>Enter Choices</label>
+                            @Html.TextBoxFor(x => x.Choices, new { placeholder = "Choice", @class = "form-control", autocomplete = "off", @required = true })
+                            @Html.ValidationMessageFor(model => model.Description, "", new { @class = "text-danger" })
+
+                            <span class="glyphicon glyphicon-user form-control-feedback"></span>
+                        </div>
+
+                        
+
+                            <div class="form-group">
+                                <label for="exampleInputFile">File input</label>
+                                <div class="input-group">
+                                    <div class="custom-file">
+                                        <input type="file" name="file" class="custom-file-input" id="exampleInputFile">
+                                        <label class="custom-file-label" for="exampleInputFile"></label>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                            @*<div class="form-check">
+                                <input type="checkbox" class="form-check-input" id="exampleCheck1">
+                                <label class="form-check-label" for="exampleCheck1">Check me out</label>
+                            </div>*@
+
+
+                            <div class="row">
+                                <div class="col-xs-4">
+
+                                </div>
+                                <div class="col-xs-4 pl-3">
+                                    <button type="submit" class="btn btn-success btn-block btn-flat">Sumbit</button>
+                                </div>
+
+                                <!-- /.col -->
+                                <div class="col-xs-4">
+
+                                </div>
+                                <!-- /.col -->
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-2">
+
+                                </div>
+                                <div class="col-xs-8">
+                                    <h3 class="text-danger">@ViewBag.ResultMessage</h3>
+                                </div>
+                                <!-- /.col -->
+                                <div class="col-xs-2">
+
+                                </div>
+                                <!-- /.col -->
+                            </div>
+                    </form>
+                </div>
+                <div class="card-body" style="display: block;">
+                    <div class="card-body">
+
+
+                        <table id="example1" class="table table-bordered table-striped">
+                            <thead>
+                                <tr>
+                                    <th>SNo</th>
+                                    <th>Exam Name</th>
+                                    <th>Description</th>
+                                    <th>Image</th>
+                                    <th>Choice</th>
+                                    <th>Answer</th>
+                                    <th>Edit</th>
+                                    <th>Delete</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+
+                                @foreach (System.Data.DataRow dr in Model.dtexam.Rows)
+                                {
+                                    <tr>
+                                        <td>@dr["SNo"]</td>
+                                        <td>@dr["ExamName"]</td>
+                                        <td>@dr["Description"]</td>
+                                        <td >
+
+                                            @if (@dr["Image"].ToString() != "")
+                                            {
+                                                <img src="@dr["Image"].ToString()" style="max-height: 50%; max-width: 50%;" alt="User Image">
+                                            }
+                                            else
+                                            {
+                                                <img src="../AdminStyle/dist/img/avatar5.png" style="max-height: 50%; max-width: 50%;" alt="User Image">
+                                            }
+                                        </td>
+                                        <td>@dr["Choices"]</td>
+                                        <td>@dr["Answer"]</td>
+                                        <td><a href="@Url.Action("ImageTestEdit", "TeamEmployee", new { Idd = @dr["Idd"] })">Edit</a></td>
+                                        <td><a href="@Url.Action("ImageTestDelete", "TeamEmployee", new { Idd = @dr["Idd"] })">Delete</a></td>
+                                    </tr>
+
+                                }
+                            </tbody>
+
+                        </table>
+
+                    </div>
+                </div>
+
+            </div>
+        </div><!-- /.box-body -->
+    </div>
+
+}
+
+

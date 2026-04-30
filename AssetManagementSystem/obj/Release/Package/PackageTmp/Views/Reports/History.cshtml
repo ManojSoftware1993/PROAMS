@@ -1,0 +1,133 @@
+﻿
+@model AssetManagementSystem.Models.ReportViewModel
+@{
+    ViewBag.Title = "History";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@using (Html.BeginForm("History", "Reports", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", onsubmit = "showLoader(this);" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+    <div class="card card-primary">
+        <div class="card-header">
+            <h3 class="card-title">History Reports</h3>
+            <div class="card-tools">
+                <button type="button" class="btn btn-tool" data-card-widget="collapse" title="Collapse">
+                    <i class="fas fa-minus"></i>
+                </button>
+                <button type="button" class="btn btn-tool" data-card-widget="remove" title="Remove">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+        <div class="card-body" style="display: block;">
+            <div class="row ">
+
+                <div class="col-3">
+
+                    @Html.TextBoxFor(model => model.PartNumber, new { @class = "form-control", placeHolder = "Enter Part Number...." })
+                </div>
+                <div class="col-3">
+
+                    @Html.TextBoxFor(model => model.BinNumber, new { @class = "form-control", placeHolder = "Enter Bin Number...." })
+                </div>
+
+
+                <div class="col-3">
+
+                    <button type="submit" class="btn btn-primary "><i class="fas fa-search"></i> Search</button>
+                </div>
+            </div>
+        </div>
+        <div class="card-body">
+            <table id="example1" class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>MaterialType</th>
+                        <th>Machine</th>
+                        <th>LineName</th>
+                        <th>Module</th>
+                        <th>Description</th>
+                        <th>PartNumber</th>
+                        <th>FoxlinkPart</th>
+                        <th>Alter Part</th>
+                        <th>CriticalType</th>
+                        <th>Customize</th>
+                        <th>Category</th>
+                        <th>Bin</th>
+                        <th>Quantity</th>                       
+                        <th>Price</th>
+                        <th>Amount</th>
+                        <th>Status</th>                       
+                        <th>CreatedBy</th>
+                        <th>CreatedDate</th>
+                        <th>Recieved Type</th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (System.Data.DataRow binRow in Model.dtReports.Rows)
+                    {
+                        <tr>
+                            <td>@binRow["Id"].ToString()</td>
+                            <td>@binRow["MaterialType"].ToString()</td>
+                            <td>@binRow["Machine"].ToString()</td>
+                            <td>@binRow["LineName"].ToString()</td>
+                            <td>@binRow["Module"].ToString()</td>
+                            <td>@binRow["Description"].ToString()</td>
+                            <td>@binRow["PartNumber"].ToString()</td>
+                            <td>@binRow["FoxlinkPart"].ToString()</td>
+                            <td>@binRow["AltPartNumber"].ToString()</td>
+                            <td>@binRow["CriticalType"].ToString()</td>
+                            <td>@binRow["CustomizeType"].ToString()</td>
+                            <td>@binRow["CatogoryType"].ToString()</td>
+                            <td>@binRow["Bin"].ToString()</td>                          
+                            <td>@binRow["Quantity"].ToString()</td>                          
+                            <td>@binRow["Price"].ToString()</td>
+                            <td>@binRow["Amount"].ToString()</td>
+                            <td>@binRow["Status"].ToString()</td>
+                            
+                            <td>@binRow["CreatedBy"].ToString()</td>
+                            <td>@binRow["CreatedDate"].ToString()</td>
+                            <td>@binRow["RecievedType"].ToString()</td>
+
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <th>Id</th>
+                        <th>MaterialType</th>
+                        <th>Machine</th>
+                        <th>LineName</th>
+                        <th>Module</th>
+                        <th>Description</th>
+                        <th>PartNumber</th>
+                        <th>FoxlinkPart</th>
+                        <th>Alter Part</th>
+                        <th>CriticalType</th>
+                        <th>Customize</th>
+                        <th>Category</th>
+                        <th>Bin</th>
+                        <th>Quantity</th>
+                        <th>Price</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>CreatedBy</th>
+                        <th>CreatedDate</th>
+                        <th>Recieved Type</th>
+                    </tr>
+                </tfoot>
+            </table>
+
+        </div>
+
+        @*<div class="card-footer" style="display: block;">
+                Footer
+            </div>*@
+
+    </div>
+}
+
+

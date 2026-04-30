@@ -1,0 +1,125 @@
+﻿@model AssetManagementSystem.Models.CheckListExamResultModelView
+@{
+    ViewBag.Title = "UploadPPT";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+@Html.Partial("_ErrorMessage")
+
+@using (Html.BeginForm("UploadPPT", "Master", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", onsubmit = "showLoader(this);" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card card-warning">
+                    <div class="card-header">
+                        <h3 class="card-title">SOP Theory PPT Upload</h3>
+                    </div>
+
+                    <div class="card-body">
+
+
+                        <div class="row">
+
+                            <div class="col-sm-6">
+
+                                <div class="form-group">
+                                    <label>Section</label>
+                                    @Html.DropDownListFor(x => x.SectionId, new SelectList(Model.Sections, "SectionId", "SectionName", 0), "--select Section--", new { @class = "form-control", onchange = "ddlModuleChanged()", required = "true" })
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+
+                                <div class="form-group">
+                                    <label>Module</label>
+                                    @Html.DropDownListFor(x => x.ModuleId, new SelectList(Model.Modules, "ModuleId", "ModuleName", 0), "--select Module Name--", new { @class = "form-control", onchange = "ddlStationChanged()", required = "true" })
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                        <div class="row">
+                            <div class="col-sm-6">
+
+                                <div class="form-group">
+                                    <label>Station</label>
+                                    @Html.DropDownListFor(x => x.StationId, new SelectList(Model.Stations, "StationId", "StationName", 0), "--select Station Name--", new { @class = "form-control", onchange = "ddlCategoryChanged()", required = "true" })
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-sm-6">
+
+                                <div class="form-group">
+                                    <label>Category</label>
+                                    @Html.DropDownListFor(x => x.CategoryId, new SelectList(Model.Categories, "CategoryId", "CategoryName", 0), "--select Category Name--", new { @class = "form-control", required = "true" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+
+                                <div class="form-group">
+                                    <label>Choose File:</label>
+                                    <div class="input-group">
+                                        <div class="custom-file">
+                                            <input type="file" id="fileupload" name="fileupload" class="custom-file-input" accept=".pdf" />
+                                            <label class="custom-file-label">Choose a PDF file</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+
+
+
+                        <div class="row">
+                            <div class="col-xs-4">
+
+                            </div>
+                            <div class="col-xs-4">
+                                <button type="submit" class="btn btn-primary">Submit</button>
+
+                            </div>
+
+                            <div class="col-xs-4">
+
+                            </div>
+
+                        </div>
+
+
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+}
+
+
+<script>
+    document.getElementById('fileupload').addEventListener('change', function () {
+        var file = this.files[0];
+        if (file && !file.name.toLowerCase().endsWith(".pdf")) {
+            alert("Only PDF files are allowed.");
+            this.value = ""; // Clear the invalid selection
+        }
+    });
+</script>

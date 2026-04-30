@@ -1,0 +1,2587 @@
+﻿@model AssetManagementSystem.Models.TeamDLEmployeeViewModel
+@{
+    ViewBag.Title = "EditDLTeamEmployeeForRefreshment";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .card-title {
+        float: none;
+        font-size: 1.1rem;
+        font-weight: 400;
+        margin: 0;
+    }
+
+    .widthh {
+        width: 90%;
+    }
+
+    .borderss {
+        border: 1px solid #ced4da;
+    }
+
+
+    .text-sm .card-title {
+        font-size: 1.2rem;
+    }
+
+    .card-warning:not(.card-outline) > .card-header {
+        background-color: deepskyblue;
+    }
+
+    .row {
+        display: -ms-flexbox;
+        display: flex;
+        -ms-flex-wrap: wrap;
+        flex-wrap: wrap;
+        margin-right: -7.5px;
+        margin-left: -7.5px;
+    }
+
+    .form-control-plaintext {
+        display: block;
+        width: 110%;
+        padding: .375rem;
+        margin-bottom: 0;
+        font-size: 1rem;
+        line-height: 1.5;
+        color: #212529;
+        background-color: transparent;
+        border: 1px solid #ced4da;
+        border-width: 1px;
+    }
+    /*.form-control {
+        font-family: "Times New Roman", serif !important;
+    }*/
+    body {
+        /*font-family: "Times New Roman", serif !important;*/
+        /*font-family: Helvetica, Arial, sans-serif !important;*/
+    }
+
+    .text-white {
+        color: #000 !important;
+    }
+
+    .bg-info {
+        background-color: #87CEEB !important;
+    }
+
+    .text-sm .card-title {
+        font-size: 1.5rem;
+    }
+
+    .text-sm .card-title {
+        font-size: 1.9rem;
+    }
+    /*element.style {
+        background-color: #c4c2c2;
+    }*/
+
+    /*body {
+        margin: 0;
+        font-family: "Helvetica, Arial, sans-serif";
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 1.5;
+        color: #212529;
+        text-align: left;
+        background-color: #fff;
+    }*/
+    .Forlabel {
+        font-family: Times New Roman;
+        font-size: 20px;
+    }
+
+    /*}*/
+</style>
+
+
+
+
+
+
+@using (Html.BeginForm("UpdateDLTeamEmployeeForRefreshment", "Reports", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", onsubmit = "showLoader(this);" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(false)
+    @Html.HiddenFor(model => model.Id)
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card card-warning">
+                    <div class="card-header text-center" style="background-color: #c4c2c2;">
+
+
+                        <h3 class="card-title fw-bold">
+                            DL Profile Creation
+                        </h3>
+
+                    </div>
+
+
+                    <div class="card-body">
+                        <form>
+
+                            <div class="row mb-3">
+                                <!-- row content -->
+                            </div>
+                            <div class="row" style="width: 98%; margin: 0 auto; display: flex; align-items: stretch;">
+                                <!-- Left Side: Form Fields -->
+                                <div class="col-sm-6" style="height: 360px;">
+                                    <!-- Employee Id -->
+                                    <div class="form-group row align-items-center widthh">
+                                        <label class="col-sm-4 col-form-label">Employee Id</label>
+                                        <div class="col-sm-8">
+                                            @if (Model != null && !string.IsNullOrEmpty(Model.IdNo))
+                                            {
+                                                <div class="form-control-plaintext">@Model.IdNo</div>
+                                                @Html.HiddenFor(model => model.IdNo)
+                                            }
+                                            else
+                                            {
+                                                @Html.TextBoxFor(model => model.IdNo, new { id = "IdNo", placeholder = "Enter ...", @class = "form-control" })
+                                            }
+                                            @Html.ValidationMessageFor(model => model.IdNo, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                    <div class="row mb-2"></div>
+                                    <!-- Employee Name -->
+                                    <div class="form-group row align-items-center widthh">
+                                        <label class="col-sm-4 col-form-label">Employee Name</label>
+                                        <div class="col-sm-8">
+                                            @if (Model != null && !string.IsNullOrEmpty(Model.EmpName))
+                                            {
+                                                <div class="form-control-plaintext">@Model.EmpName</div>
+                                                @Html.HiddenFor(model => model.EmpName)
+                                            }
+                                            else
+                                            {
+                                                @Html.TextBoxFor(model => model.EmpName, new { placeholder = "Enter ...", @class = "form-control" })
+                                            }
+                                            @Html.ValidationMessageFor(model => model.EmpName, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                    <div class="row mb-2"></div>
+                                    <!-- Project Dropdown or Display -->
+                                    <div class="form-group row align-items-center widthh">
+                                        <label class="col-sm-4 col-form-label">Project</label>
+                                        <div class="col-sm-8">
+                                            @{
+                                            int? Projectt = Model.ProjectId;
+                                            var selectedProjet = Projectt.HasValue
+                                                ? Model.Projects.FirstOrDefault(s => s.ProjectId == Projectt.Value)
+                                                : null;
+                                            bool showProjet = (Projectt.HasValue && selectedProjet != null);
+                                            }
+
+                                            @if (showProjet)
+                                            {
+                                                <div class="form-control-plaintext">@selectedProjet.ProjectName</div>
+                                                @Html.HiddenFor(model => model.ProjectId)
+                                            }
+                                            else
+                                            {
+                                                @Html.DropDownListFor(model => model.ProjectId,
+                                                      new SelectList(Model.Projects, "ProjectId", "ProjectName", Model.ProjectId),
+                                                "--Select Project Name---",
+                                                 new { @class = "form-control select2bs4" })
+                                                @Html.ValidationMessageFor(model => model.LineId, "", new { @class = "text-danger" })
+                                            }
+                                        </div>
+                                    </div>
+                                    <div class="row mb-2"></div>
+                                    <!-- Line Dropdown or Display -->
+                                    <div class="form-group row align-items-center widthh">
+                                        <label class="col-sm-4 col-form-label">Line</label>
+                                        <div class="col-sm-8">
+                                            @{
+                                            int? Linee = Model.LineId;
+                                            var selectedLine = Linee.HasValue
+                                                ? Model.Lines.FirstOrDefault(s => s.LineId == Linee.Value)
+                                                : null;
+                                            bool showLabelL = (Linee.HasValue && selectedLine != null);
+                                            }
+
+                                            @if (showLabelL)
+                                            {
+                                                <div class="form-control-plaintext">@selectedLine.LineName</div>
+                                                @Html.HiddenFor(model => model.LineId)
+                                            }
+                                            else
+                                            {
+                                                @Html.DropDownListFor(model => model.LineId,
+                        new SelectList(Model.Lines, "LineId", "LineName", Model.LineId),
+                        "--Select Line Name---",
+                        new { @class = "form-control select2bs4" })
+                                                @Html.ValidationMessageFor(model => model.LineId, "", new { @class = "text-danger" })
+                                            }
+                                        </div>
+                                    </div>
+                                    <div class="row mb-2"></div>
+                                    <!-- Date of Joining -->
+                                    <div class="form-group row align-items-center widthh">
+                                        <label class="col-sm-4 col-form-label">Date Of Join</label>
+                                        <div class="col-sm-8">
+                                            <div class="form-control-plaintext">
+                                                @Html.DisplayFor(model => model.DateofJoiningg)
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Right Side: Image -->
+                                @*<div class="col-sm-6 d-flex justify-content-center align-items-start mt-n2" style="height: 360px;">
+                                        @if (!string.IsNullOrEmpty(Model.Image.ToString()))
+                                        {
+                                            <img src="@Url.Content(Model.Image)" width="230" height="360" class="img-thumbnail" />
+                                        }
+                                    </div>*@
+                                @*<div class="col-sm-6 d-flex justify-content-center align-items-start mt-n2" style="height: auto;">
+                                        @if (!string.IsNullOrEmpty(Model.Image.ToString()))
+                                        {
+                                            <img src="@Url.Content(Model.Image)" width="205" style="height: 80%; object-fit: contain;" class="img-thumbnail" />
+                                        }
+                                    </div>*@
+
+                                <div class="col-sm-6 d-flex justify-content-center align-items-start mt-n2" style="height: auto;">
+                                    @if (!string.IsNullOrEmpty(Model.Image.ToString()))
+                                    {
+                                        <img src="@Url.Content(Model.Image)" width="205" style="height: 80%;  border: none; padding: 0;" />
+                                    }
+                                </div>
+
+                            </div>
+
+                            <div class="form-group row justify-content-center" style="background-color: skyblue; padding: 7px; border-radius: 10px;">
+                                <label class="col-form-label text-center" style="font-size: 18px;">
+                                    Basic Training-Assessment-1
+                                </label>
+                            </div>
+
+                            <div class="row mb-3">
+
+                            </div>
+
+                            <div class="form-group row align-items-center widthh">
+                                <label class="col-sm-2 col-form-label">Training Days</label>
+                                <div class="col-sm-8">
+                                    @*@{
+                                        int? selectedTrainingId = Model.TrainingIdd;
+                                        var selectedTraining = selectedTrainingId.HasValue
+                                            ? Model.TrainingDays.FirstOrDefault(t => t.TrainingId == selectedTrainingId.Value)
+                                            : null;
+
+                                        bool showTrainingLabel = (selectedTrainingId.HasValue && selectedTraining != null);
+
+                                        var secondTrainingId = (Model.TrainingDays != null && Model.TrainingDays.Count > 1)
+                                            ? Model.TrainingDays[1].TrainingId
+                                            : 0;
+                                        }
+
+                                        @if (showTrainingLabel && Model.TrainingIdd != secondTrainingId)
+                                        {
+                                            <div class="form-control-plaintext pt-2" style="width:50%">@selectedTraining.TrainingDay</div>
+                                            @Html.HiddenFor(model => model.TrainingIdd)
+                                        }*@
+                                    @*else
+                                        {*@
+                                    <div style="width: 500px;">
+                                        @Html.DropDownListFor(model => model.TrainingIdd,
+                                             new SelectList(Model.TrainingDays, "TrainingId", "TrainingDay", Model.TrainingIdd),
+                                             "--Select TrainingDays--",
+                                            new { @class = "form-control ", style = "width: 86% !important;" })
+                                        @Html.ValidationMessageFor(model => model.TrainingIdd, "", new { @class = "text-danger ms-2 mb-0" })
+                                    </div>
+                                    @*}*@
+                                </div>
+                            </div>
+
+
+                            @*<div class="row mb-2">
+                                            <div class="form-group d-flex align-items-center">
+                                                <label class="fw-bold mb-0 text-nowrap me-2" style="width: 120px;">Training Days</label>
+
+                                                @{
+                                                int? selectedTrainingId = Model.TrainingIdd;
+                                                var selectedTraining = selectedTrainingId.HasValue
+                                                    ? Model.TrainingDays.FirstOrDefault(t => t.TrainingId == selectedTrainingId.Value)
+                                                    : null;
+
+                                                bool showTrainingLabel = (selectedTrainingId.HasValue && selectedTraining != null);
+
+                                                var secondTrainingId = (Model.TrainingDays != null && Model.TrainingDays.Count > 1)
+                                                    ? Model.TrainingDays[1].TrainingId
+                                                    : 0;
+                                                }
+
+                                                @if (showTrainingLabel && Model.TrainingIdd != secondTrainingId)
+                                                {
+                                                    <div class="form-control-plaintext" style="width:100%">@selectedTraining.TrainingDay</div>
+                                                    @Html.HiddenFor(model => model.TrainingIdd)
+                                                }
+                                                else
+                                                {
+                                                    <div style="width: 500px;">
+                                                        @Html.DropDownListFor(model => model.TrainingIdd,
+                                new SelectList(Model.TrainingDays, "TrainingId", "TrainingDay", Model.TrainingIdd),
+                                "--Select--",
+                                new { @class = "form-control form-control-sm select2bs4", style = "width: 100% !important;" })
+                                                        @Html.ValidationMessageFor(model => model.TrainingIdd, "", new { @class = "text-danger ms-2 mb-0" })
+                                                    </div>
+                                                }
+                                            </div>
+                                        </div>*@
+
+
+
+
+
+
+
+                            <div class="row mb-3">
+
+                            </div>
+
+                            <div class="container-fluid">
+                                <div class="table-responsive">
+                                    <table class="table table-bordered">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th class="text-center fw-bold border">Modules</th>
+                                                <th class="text-center fw-bold border">Materials</th>
+                                                <th class="text-center fw-bold border">Status</th>
+                                                <th class="text-center fw-bold border">Assessment</th>
+                                                <th class="text-center fw-bold border">Score</th>
+                                                <th class="text-center fw-bold border">Results</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <!-- Safety Protocols Row -->
+
+
+                                            <tr>
+                                                @{
+                                    int? a = Model.SafetyTraining;
+                                    var b = a.HasValue
+                                        ? Model.Statuss.FirstOrDefault(s => s.StatusId == a.Value)
+                                        : null;
+
+                                    bool isCompleted = (b != null && b.StatusName == "Completed");
+                                    bool e = (a.HasValue && b != null);
+                                    var d = (Model.Statuss != null && Model.Statuss.Count > 1)
+                                        ? Model.Statuss[1].StatusId
+                                        : 0;
+                                                }
+                                                <td class="text-center fw-bold">Safety Protocols</td>
+                                                <td class="text-center">
+                                                    <button type="button"
+                                                            class="btn btn-primary btn-sm"
+                                                            onclick="loadPPTInModal('SafetyProtocols.pdf', 'Safety Protocols')"
+                                                            @(isCompleted ? "disabled" : "")>
+                                                        View
+                                                    </button>
+                                                </td>
+
+                                                <td class="align-middle">
+                                                    @{
+                                    int? basicValue = Model.SafetyTraining;
+                                    var selectedStatusName = basicValue.HasValue
+                                        ? Model.Statuss.FirstOrDefault(s => s.StatusId == basicValue.Value)
+                                        : null;
+
+                                    bool showLabel = (basicValue.HasValue && selectedStatusName != null);
+                                    var secondStatusIdbasic = (Model.Statuss != null && Model.Statuss.Count > 1)
+                                        ? Model.Statuss[1].StatusId
+                                        : 0;
+                                                    }
+
+                                                    @if (showLabel && Model.SafetyTraining != secondStatusIdbasic)
+                                                    {
+                                                        <div style="width: 100%; min-width: 150px;" class="form-control text-start">
+                                                            @selectedStatusName.StatusName
+                                                        </div>
+                                                        @Html.HiddenFor(m => m.SafetyTraining)
+                                                    }
+                                                    else
+                                                    {
+                                                        <div style="width: 100%;">
+                                                            @Html.DropDownListFor(
+                                                                m => m.SafetyTraining,
+                                                                new SelectList(Model.Statuss, "StatusId", "StatusName"),
+                                                                "--Select Status--",
+                                                                new
+                                                                {
+                                                                    @class = "form-select select2bs4",
+                                                                    style = "width: 100%; min-width: 150px;",
+                                                                    id = "SafetyTrainingDropdown"
+                                                                })
+                                                            @Html.ValidationMessageFor(m => m.SafetyTraining, "", new { @class = "text-danger" })
+                                                        </div>
+                                                    }
+                                                </td>
+
+
+
+                                                <td class="text-center">
+
+
+
+
+                                                    <button type="button"
+                                                            class="btn btn-primary"
+                                                            onclick="navigateToCheckListAssessment()" @(Model.SafetyMarks >= 1 ? "disabled" : "")>
+                                                        Exam
+                                                    </button>
+
+
+                                                </td>
+
+
+
+                                                <td class="text-center">
+
+                                                    <div class="form-control" style="text-align: Center; ">
+                                                        @Model.SafetyMarks
+                                                    </div>
+
+                                                </td>
+
+
+
+                                                <td class="text-center">
+
+                                                    @{
+                                                    double totalMarks = Convert.ToDouble(Model.SafetyMarks);
+                                                    string resultTextTP = totalMarks >= 21.25 ? "Pass" : "Fail";
+                                                    string resultColor = totalMarks >= 21.25 ? "text-success" : "text-danger";
+                                                    }
+                                                    @if (totalMarks >= 5)
+                                                    {
+                                                        <div class="form-control @resultColor fw-bold">
+                                                            @resultTextTP
+                                                        </div>
+                                                    }
+                                                </td>
+
+                                            </tr>
+
+                                            <!-- ESD Awareness Row -->
+                                            <tr>
+                                                @{
+                                                    int? esdValue = Model.ESDTraining;
+                                                    var esdStatus = esdValue.HasValue
+                                                        ? Model.Statuss.FirstOrDefault(s => s.StatusId == esdValue.Value)
+                                                        : null;
+
+                                                    bool isESDCompleted = (esdStatus != null && esdStatus.StatusName == "Completed");
+                                                    bool showESDLabel = (esdValue.HasValue && esdStatus != null);
+                                                    var secondStatusIdESD = (Model.Statuss != null && Model.Statuss.Count > 1)
+                                                        ? Model.Statuss[1].StatusId
+                                                        : 0;
+                                                }
+                                                <td class="text-center fw-bold">ESD Awareness</td>
+                                                <td class="text-center">
+
+                                                    <button type="button"
+                                                            class="btn btn-primary btn-sm"
+                                                            onclick="loadPPTInModal('ESDAwareness.pdf', 'ESD Awareness')" @(isESDCompleted ? "disabled" : "")>
+                                                        View
+                                                    </button>
+                                                </td>
+
+                                                <td class="align-middle">
+                                                    @{
+                                                    int? safetyValue = Model.ESDTraining;
+                                                    var selectedSafetyStatus = safetyValue.HasValue
+                                                        ? Model.Statuss.FirstOrDefault(s => s.StatusId == safetyValue.Value)
+                                                        : null;
+
+                                                    bool showLabelSafety = (safetyValue.HasValue && selectedSafetyStatus != null);
+                                                    var secondStatusSafety = (Model.Statuss != null && Model.Statuss.Count > 1)
+                                                        ? Model.Statuss[1].StatusId
+                                                        : 0;
+                                                    }
+
+                                                    @if (showLabelSafety && Model.ESDTraining != secondStatusSafety)
+                                                    {
+                                                        <div style="width: 100%; min-width: 150px;" class="form-control text-start">
+                                                            @selectedSafetyStatus.StatusName
+                                                        </div>
+                                                        @Html.HiddenFor(m => m.ESDTraining)
+                                                    }
+                                                    else
+                                                    {
+                                                        <div style="width: 100%;">
+                                                            @Html.DropDownListFor(
+                                                                    m => m.ESDTraining,
+                                                                    new SelectList(Model.Statuss, "StatusId", "StatusName"),
+                                                                    "--Select Status--",
+                                                                    new
+                                                                    {
+                                                                        @class = "form-select select2bs4",
+                                                                        style = "width: 100%; min-width: 150px;",
+                                                                        id = "ESDTrainingDropdown"
+                                                                    })
+                                                            @Html.ValidationMessageFor(m => m.ESDTraining, "", new { @class = "text-danger" })
+                                                        </div>
+                                                    }
+                                                </td>
+
+
+
+                                                <td class="text-center">
+
+
+
+                                                    <button type="button"
+                                                            class="btn btn-primary"
+                                                            onclick="navigateToCheckListAssessmentESD()" @(Model.ESDMarks >= 1 ? "disabled" : "")>
+                                                        Exam
+                                                    </button>
+
+
+                                                </td>
+
+
+                                                <td class="text-center">
+
+                                                    <div class="form-control" style="text-align: center; ">
+                                                        @Model.ESDMarks
+                                                    </div>
+
+                                                </td>
+
+                                                <td class="text-center">
+
+                                                    @{
+                                                    double totalESDMarks = Convert.ToDouble(Model.ESDMarks);
+                                                    string resultESDMarksTextTP = totalESDMarks >= 21.25 ? "Pass" : "Fail";
+                                                    string resultESDMarksColor = totalESDMarks >= 21.25 ? "text-success" : "text-danger";
+                                                    }
+                                                    @if (totalESDMarks >= 5)
+                                                    {
+                                                        <div class="form-control @resultESDMarksColor fw-bold">
+                                                            @resultESDMarksTextTP
+                                                        </div>
+                                                    }
+                                                </td>
+                                            </tr>
+
+                                            <!-- 5S Principles Row -->
+                                            <tr>
+                                                @{
+                                                    int? fiveSValue = Model.FiveSTraining;
+                                                    var fiveSStatus = fiveSValue.HasValue
+                                                        ? Model.Statuss.FirstOrDefault(s => s.StatusId == fiveSValue.Value)
+                                                        : null;
+
+                                                    bool isFiveSCompleted = (fiveSStatus != null && fiveSStatus.StatusName == "Completed");
+                                                    bool showFiveSLabel = (fiveSValue.HasValue && fiveSStatus != null);
+                                                    var secondStatusIdFiveS = (Model.Statuss != null && Model.Statuss.Count > 1)
+                                                        ? Model.Statuss[1].StatusId
+                                                        : 0;
+                                                }
+
+
+                                                <td class="text-center fw-bold">5S Principles</td>
+                                                <td class="text-center">
+
+                                                    <button type="button"
+                                                            class="btn btn-primary btn-sm"
+                                                            onclick="loadPPTInModal('5SPrinciples.pdf', '5S Principles')" @(isFiveSCompleted ? "disabled" : "")>
+                                                        View
+                                                    </button>
+                                                </td>
+                                                <td class="align-middle">
+                                                    @{
+                                                    int? SafetyValues = Model.FiveSTraining;
+                                                    var selectedSafetyStatuss = SafetyValues.HasValue
+                                                        ? Model.Statuss.FirstOrDefault(s => s.StatusId == SafetyValues.Value)
+                                                        : null;
+
+                                                    bool showLabelSafetys = (SafetyValues.HasValue && selectedSafetyStatuss != null);
+                                                    var secondStatusSafetys = (Model.Statuss != null && Model.Statuss.Count > 1)
+                                                        ? Model.Statuss[1].StatusId
+                                                        : 0;
+                                                    }
+
+                                                    @if (showLabelSafetys && Model.FiveSTraining != secondStatusSafetys)
+                                                    {
+                                                        <div style="width: 100%; min-width: 150px;" class="form-control text-start">
+                                                            @selectedSafetyStatuss.StatusName
+                                                        </div>
+                                                        @Html.HiddenFor(m => m.FiveSTraining)
+                                                    }
+                                                    else
+                                                    {
+                                                        <div style="width: 100%;">
+                                                            @Html.DropDownListFor(
+                                                        m => m.FiveSTraining,
+                                                        new SelectList(Model.Statuss, "StatusId", "StatusName"),
+                                                        "--Select Status--",
+                                                        new
+                                                        {
+                                                            @class = "form-select select2bs4",
+                                                            style = "width: 100%; min-width: 150px;",
+                                                            id = "FiveSTrainingDropdown"
+                                                        })
+                                                            @Html.ValidationMessageFor(m => m.FiveSTraining, "", new { @class = "text-danger" })
+                                                        </div>
+                                                    }
+                                                </td>
+
+                                                <td class="text-center">
+
+
+
+
+                                                    <button type="button"
+                                                            class="btn btn-primary"
+                                                            onclick="navigateToCheckListAssessment5S()" @(Model.FivesMarks >= 1 ? "disabled" : "")>
+                                                        Exam
+                                                    </button>
+
+
+                                                </td>
+
+
+
+
+                                                <td class=" text-center">
+
+                                                    <div class="form-control" style="text-align: center; ">
+                                                        @Model.FivesMarks
+                                                    </div>
+
+                                                </td>
+
+                                                <td class=" text-center">
+                                                    @*@{
+                                                        int totalFivesMarks = (@Model.FivesMarks);
+                                                        string resultFivesTextTP = totalFivesMarks >= 21.25 ? "Pass" : "Fail";
+                                                        string resultFivesColor = totalFivesMarks >= 21.25 ? "text-success" : "text-danger";
+                                                        }
+                                                        <div class="form-control @resultFivesColor fw-bold">
+                                                            @resultFivesTextTP
+                                                        </div>*@
+                                                    @{
+                                                    double totalFivesMarks = Convert.ToDouble(Model.FivesMarks);
+                                                    string resultFivesTextTP = totalFivesMarks >= 21.25 ? "Pass" : "Fail";
+                                                    string resultFivesColor = totalFivesMarks >= 21.25 ? "text-success" : "text-danger";
+                                                    }
+                                                    @if (totalFivesMarks >= 5)
+                                                    {
+                                                        <div class="form-control @resultFivesColor fw-bold">
+                                                            @resultFivesTextTP
+                                                        </div>
+                                                    }
+                                                </td>
+                                            </tr>
+
+                                            <!-- Shop Floor Rules & Regulations Row -->
+                                            <tr>
+                                                @{
+                                                    int? shopfloorValue = Model.ShopfloorTraining;
+                                                    var shopfloorStatus = shopfloorValue.HasValue
+                                                        ? Model.Statuss.FirstOrDefault(s => s.StatusId == shopfloorValue.Value)
+                                                        : null;
+
+                                                    bool isShopfloorCompleted = (shopfloorStatus != null && shopfloorStatus.StatusName == "Completed");
+                                                    bool showShopfloorLabel = (shopfloorValue.HasValue && shopfloorStatus != null);
+                                                    var secondStatusIdShopfloor = (Model.Statuss != null && Model.Statuss.Count > 1)
+                                                        ? Model.Statuss[1].StatusId
+                                                        : 0;
+                                                }
+
+
+                                                <td class=" text-center fw-bold">Shop Floor Rules & Regulations</td>
+                                                <td class=" text-center">
+
+                                                    <button type="button"
+                                                            class="btn btn-primary btn-sm"
+                                                            onclick="loadPPTInModal('ShopFloorRules&Regulations.pdf', 'ShopFloorRules & Regulations')" @(isShopfloorCompleted ? "disabled" : "")>
+                                                        View
+                                                    </button>
+                                                </td>
+                                                <td class="align-middle">
+                                                    @{
+                                                    int? SafetyValuess = Model.ShopfloorTraining;
+                                                    var selectedSafetyStatusss = SafetyValuess.HasValue
+                                                        ? Model.Statuss.FirstOrDefault(s => s.StatusId == SafetyValuess.Value)
+                                                        : null;
+
+                                                    bool showLabelSafetyss = (SafetyValuess.HasValue && selectedSafetyStatusss != null);
+                                                    var secondStatusSafetyss = (Model.Statuss != null && Model.Statuss.Count > 1)
+                                                        ? Model.Statuss[1].StatusId
+                                                        : 0;
+                                                    }
+
+                                                    @if (showLabelSafetyss && Model.ShopfloorTraining != secondStatusSafetyss)
+                                                    {
+                                                        <div style="width: 100%; min-width: 150px;" class="form-control text-start">
+                                                            @selectedSafetyStatusss.StatusName
+                                                        </div>
+                                                        @Html.HiddenFor(m => m.ShopfloorTraining)
+                                                    }
+                                                    else
+                                                    {
+                                                        <div style="width: 100%;">
+                                                            @Html.DropDownListFor(
+                                                            m => m.ShopfloorTraining,
+                                                            new SelectList(Model.Statuss, "StatusId", "StatusName"),
+                                                            "--Select Status--",
+                                                            new
+                                                            {
+                                                                @class = "form-select select2bs4",
+                                                                style = "width: 100%; min-width: 150px;",
+                                                                id = "ShopfloorTrainingDropdown"
+                                                            })
+                                                            @Html.ValidationMessageFor(m => m.ShopfloorTraining, "", new { @class = "text-danger" })
+                                                        </div>
+                                                    }
+                                                </td>
+
+                                                <td class="text-center">
+
+
+
+
+
+                                                    <button type="button"
+                                                            class="btn btn-primary"
+                                                            onclick="navigateToCheckListAssessmentShopfloor()" @(Model.Shopfloor >= 1 ? "disabled" : "")>
+                                                        Exam
+                                                    </button>
+
+
+
+                                                </td>
+
+
+
+                                                <td class=" text-center">
+
+                                                    <div class="form-control" style="text-align: center; ">
+                                                        @Model.Shopfloor
+                                                    </div>
+
+                                                </td>
+                                                <td class=" text-center">
+                                                    @*@{
+                                                        int totalShopfloorMarks = (@Model.Shopfloor);
+                                                        string resultShopfloorTextTP = totalShopfloorMarks >= 21.25 ? "Pass" : "Fail";
+                                                        string resultShopfloorColor = totalShopfloorMarks >= 21.25 ? "text-success" : "text-danger";
+                                                        }
+                                                        <div class="form-control @resultShopfloorColor fw-bold">
+                                                            @resultShopfloorTextTP
+                                                        </div>*@
+
+                                                    @{
+                                                    double totalShopfloorMarks = Convert.ToDouble(Model.Shopfloor);
+                                                    string resultShopfloorTextTP = totalShopfloorMarks >= 21.25 ? "Pass" : "Fail";
+                                                    string resultShopfloorColor = totalShopfloorMarks >= 21.25 ? "text-success" : "text-danger";
+                                                    }
+                                                    @if (totalShopfloorMarks >= 5)
+                                                    {
+                                                        <div class="form-control @resultShopfloorColor fw-bold">
+                                                            @resultShopfloorTextTP
+                                                        </div>
+                                                    }
+                                                </td>
+                                            </tr>
+
+                                            <tr>
+                                                <td colspan="4" class="align-middle" style="font-weight: bold; text-align: right;">Total Score</td> <!-- Merged the first 4 columns -->
+
+                                                <td>
+
+                                                    @*@{
+                                                        int totalMarksBasic = (@Model.SafetyMarks + @Model.FivesMarks + @Model.ESDMarks + @Model.Shopfloor);
+                                                        //int avg = Convert.ToInt32(totalMarks / 3.0);
+                                                        string resultTextTPBasic = totalMarksBasic >= 80 ? "Pass" : "Fail";
+                                                        string resultColorBasic = totalMarksBasic >= 80 ? "text-success" : "text-danger"; // Bootstrap color classes
+                                                        }
+                                                        <div class="form-control" style="text-align: center; ">
+                                                            @totalMarksBasic
+
+                                                        </div>*@
+
+                                                    @{
+                                                    decimal safety = Convert.ToDecimal(Model.SafetyMarks);
+                                                    decimal fives = Convert.ToDecimal(Model.FivesMarks);
+                                                    decimal esd = Convert.ToDecimal(Model.ESDMarks);
+                                                    decimal shopfloor = Convert.ToDecimal(Model.Shopfloor);
+
+                                                    decimal totalMarksBasic = safety + fives + esd + shopfloor;
+
+                                                    bool hasFail = (safety < 21.25m || fives < 21.25m || esd < 21.25m || shopfloor < 21.25m);
+
+                                                    string resultTextTPBasic = hasFail || totalMarksBasic < 80 ? "Fail" : "Pass";
+                                                    string resultColorBasic = resultTextTPBasic == "Pass" ? "text-success" : "text-danger";
+                                                    }
+
+                                                    <div class="form-control " style="text-align: center;">
+                                                        @totalMarksBasic
+                                                    </div>
+                                                </td>
+
+                                                <td class=" text-center">
+                                                    @*@{
+                                                        double totalMarksBasic23 = Convert.ToDouble(Model.SafetyMarks + Model.FivesMarks + Model.ESDMarks + Model.Shopfloor);
+                                                        string resultTextTPBasic23 = totalMarksBasic23 >= 42.5 ? "Pass" : "Fail";
+                                                        string resultColorBasic23 = totalMarksBasic23 >= 42.5 ? "text-success" : "text-danger";
+                                                        }*@
+                                                    @if (totalMarksBasic >= 5)
+                                                    {
+                                                        <div class="form-control @resultColorBasic center">
+                                                            @resultTextTPBasic
+                                                        </div>
+                                                    }
+
+                                                    @*<div class="form-control @resultColorBasic2 fw-bold text-center">
+                                                            @resultTextTPBasic2
+                                                        </div>*@
+
+                                                </td>
+                                            </tr>
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+
+                            </div>
+
+
+
+                            <div class="row mb-3">
+
+                            </div>
+
+
+                            @if (Model.Shopfloor >= 21.25 && Model.FivesMarks >= 21.25 && Model.ESDMarks >= 21.25 && Model.SafetyMarks >= 21.25)
+                            {
+                                <div class="form-group row justify-content-center" style="background-color: skyblue; padding: 10px; border-radius: 10px;">
+                                    <label class="col-form-label text-center" style="font-size: 18px;">
+                                        OP Stage Allocation
+                                    </label>
+                                </div>
+
+                                <div class="row mb-3">
+
+                                </div>
+
+
+
+                                <div class="row mb-3">
+
+                                </div>
+
+
+                                @*testing*@
+                                    <!-- SECTION -->
+                                @*<div class="row mb-2">
+                                                <div class="form-group d-flex align-items-center">
+                                                    <label class="fw-bold mb-0 text-nowrap me-3" style="width: 120px;">Section</label>
+                                                    @if (Model.SectionId > 0)
+                                                    {
+                                                        var sectionName = Model.Sections.FirstOrDefault(s => s.SectionId == Model.SectionId).SectionName ?? "N/A";
+                                                        <label class="mb-0 text-nowrap me-3 border borderss px-2 py-1" style="width: 300px; font-weight: 400;">
+                                                            @sectionName
+                                                            @Html.HiddenFor(m => m.SectionId)
+                                                        </label>
+                                                    }
+                                                    else
+                                                    {
+                                                        @Html.DropDownListFor(x => x.SectionId,
+                                    new SelectList(Model.Sections, "SectionId", "SectionName"),
+                                    "--select Section Name--",
+                                    new
+                                    {
+                                        @class = "form-control select2bs4 text-nowrap me-3 border border-secondary px-2 py-1",
+                                        style = "width: 300px;",
+                                        onchange = "ddlModuleChanged()",
+                                        id = "SectionId"
+                                    })
+                                                    }
+                                                </div>
+                                            </div>*@
+                                <div class="form-group row align-items-center widthh">
+                                    <label class="col-sm-2 col-form-label">Section</label>
+                                    <div class="col-sm-8">
+                                        @{
+                                int? selectedSectionId = Model.SectionId;
+                                var selectedSection = selectedSectionId.HasValue
+                                    ? Model.Sections.FirstOrDefault(s => s.SectionId == selectedSectionId.Value)
+                                    : null;
+
+                                bool showSectionLabel = (selectedSectionId.HasValue && selectedSection != null);
+                                        }
+
+                                        @if (showSectionLabel)
+                                        {
+                                            <div class="form-control-plaintext pt-2" style="width:50%">
+                                                @selectedSection.SectionName
+                                            </div>
+                                            @Html.HiddenFor(model => model.SectionId)
+                                        }
+                                        else
+                                        {
+                                            <div style="width: 500px;">
+                                                @Html.DropDownListFor(model => model.SectionId,
+                                                new SelectList(Model.Sections, "SectionId", "SectionName", Model.SectionId),
+                                                "--Select Section Name--",
+                                                new
+                                                {
+                                                    @class = "form-control",
+                                                    style = "width: 86% !important;",
+                                                    onchange = "ddlModuleChanged()",
+                                                    id = "SectionId"
+                                                })
+                                                @Html.ValidationMessageFor(model => model.SectionId, "", new { @class = "text-danger ms-2 mb-0" })
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+
+
+                                    <!-- MODULE -->
+                                @*<div class="row mb-2">
+                                                <div class="form-group d-flex align-items-center">
+                                                    <label class="fw-bold mb-0 text-nowrap me-3" style="width: 120px;">Module</label>
+                                                    @if (Model.ModuleId > 0)
+                                                    {
+                                                        var moduleName = Model.Modules.FirstOrDefault(m => m.ModuleId == Model.ModuleId).ModuleName ?? "N/A";
+                                                        <label class="mb-0 text-nowrap me-3 border borderss px-2 py-1" style="width: 300px; font-weight: 400;">
+                                                            @moduleName
+                                                            @Html.HiddenFor(m => m.ModuleId)
+                                                        </label>
+                                                    }
+                                                    else
+                                                    {
+                                                        @Html.DropDownListFor(x => x.ModuleId,
+                                    new SelectList(Model.Modules, "ModuleId", "ModuleName"),
+                                    "--select Module Name--",
+                                    new
+                                    {
+                                        @class = "form-control select2bs4 text-nowrap me-3 border border-secondary px-2 py-1",
+                                        style = "width: 300px;",
+                                        onchange = "ddlStationChanged();loadPdfForModule();",
+                                        id = "ModuleId"
+                                        //ddlModule
+
+                                    })
+                                                    }
+                                                </div>
+                                            </div>*@
+
+                                <div class="form-group row align-items-center widthh">
+                                    <label class="col-sm-2 col-form-label">Module</label>
+                                    <div class="col-sm-8">
+                                        @{
+                                        int? selectedModuleId = Model.ModuleId;
+                                        var selectedModule = selectedModuleId.HasValue
+                                            ? Model.Modules.FirstOrDefault(m => m.ModuleId == selectedModuleId.Value)
+                                            : null;
+
+                                        bool showModuleLabel = (selectedModuleId.HasValue && selectedModule != null);
+                                        }
+
+                                        @if (showModuleLabel)
+                                        {
+                                            <div class="form-control-plaintext pt-2" style="width:50%">
+                                                @selectedModule.ModuleName
+                                            </div>
+
+                                            @Html.HiddenFor(model => model.ModuleId)
+                                        }
+                                        else
+                                        {
+                                            <div style="width: 500px;">
+                                                @Html.DropDownListFor(model => model.ModuleId,
+                                                new SelectList(Model.Modules, "ModuleId", "ModuleName", Model.ModuleId),
+                                                "--Select Module Name--",
+                                                new
+                                                {
+                                                    @class = "form-control",
+                                                    style = "width: 86% !important;",
+                                                    onchange = "ddlStationChanged();loadPdfForModule();",
+                                                    id = "ModuleId"
+                                                })
+                                                @Html.ValidationMessageFor(model => model.ModuleId, "", new { @class = "text-danger ms-2 mb-0" })
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+
+                                    <!-- STATION -->
+
+                                @*<div class="row mb-2">
+                                                <div class="form-group d-flex align-items-center">
+                                                    <label class="fw-bold mb-0 text-nowrap me-3" style="width: 120px;">Station</label>
+                                                    @if (Model.StationId > 0)
+                                                    {
+                                                        var stationName = Model.Stations.FirstOrDefault(s => s.StationId == Model.StationId).StationName ?? "N/A";
+                                                        <label class="mb-0 text-nowrap me-3 border borderss px-2 py-1" style="width: 300px; font-weight: 400;">
+                                                            @stationName
+                                                            @Html.HiddenFor(m => m.StationId)
+                                                        </label>
+                                                    }
+                                                    else
+                                                    {
+                                                        @Html.DropDownListFor(x => x.StationId,
+                                    new SelectList(Model.Stations, "StationId", "StationName"),
+                                    "--select Station Name--",
+                                    new
+                                    {
+                                        @class = "form-control select2bs4 text-nowrap me-3 border border-secondary px-2 py-1",
+                                        style = "width: 300px;",
+                                        onchange = "ddlCategoryChanged()",
+                                        id = "StationId"
+                                    })
+                                                    }
+                                                </div>
+                                            </div>*@
+
+
+                                <div class="form-group row align-items-center widthh">
+                                    <label class="col-sm-2 col-form-label">Station</label>
+                                    <div class="col-sm-8">
+                                        @{
+                                        int? selectedStationId = Model.StationId;
+                                        var selectedStation = selectedStationId.HasValue
+                                            ? Model.Stations.FirstOrDefault(s => s.StationId == selectedStationId.Value)
+                                            : null;
+
+                                        bool showStationLabel = (selectedStationId.HasValue && selectedStation != null);
+                                        }
+
+                                        @if (showStationLabel)
+                                        {
+                                            <div class="form-control-plaintext pt-2" style="width:50%">
+                                                @selectedStation.StationName
+                                            </div>
+                                            @Html.HiddenFor(model => model.StationId)
+                                        }
+                                        else
+                                        {
+                                            <div style="width: 500px;">
+                                                @Html.DropDownListFor(model => model.StationId,
+                                                new SelectList(Model.Stations, "StationId", "StationName", Model.StationId),
+                                                "--Select Station Name--",
+                                                new
+                                                {
+                                                    @class = "form-control",
+                                                    style = "width: 86% !important;",
+                                                    onchange = "ddlCategoryChanged()",
+                                                    id = "StationId"
+                                                })
+                                                @Html.ValidationMessageFor(model => model.StationId, "", new { @class = "text-danger ms-2 mb-0" })
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+
+
+                                    <!-- CATEGORY -->
+                                @*<div class="row mb-2">
+                                        <div class="form-group d-flex align-items-center">
+                                            <label class="fw-bold mb-0 text-nowrap me-3" style="width: 120px;">Category</label>
+                                            @if (Model.CategoryId > 0)
+                                            {
+                                                var categoryName = Model.Categories.FirstOrDefault(c => c.CategoryId == Model.CategoryId).CategoryName ?? "N/A";
+                                                <label class="mb-0 text-nowrap me-3 border borderss px-2 py-1" style="width: 300px; font-weight: 400;">
+                                                    @categoryName
+                                                    @Html.HiddenFor(m => m.CategoryId)
+                                                </label>
+                                            }
+                                            else
+                                            {
+                                                @Html.DropDownListFor(x => x.CategoryId,
+                                        new SelectList(Model.Categories, "CategoryId", "CategoryName"),
+                                        "--select Category Name--",
+                                        new
+                                        {
+                                            @class = "form-control select2bs4 text-nowrap me-3 border border-secondary px-2 py-1",
+                                            style = "width: 300px;",
+                                            id = "CategoryId"
+                                        })
+                                            }
+                                        </div>
+                                    </div>*@
+
+                                <div class="form-group row align-items-center widthh">
+                                    <label class="col-sm-2 col-form-label">Category</label>
+                                    <div class="col-sm-8">
+                                        @{
+                                        int? selectedCategoryId = Model.CategoryId;
+                                        var selectedCategory = selectedCategoryId.HasValue
+                                            ? Model.Categories.FirstOrDefault(c => c.CategoryId == selectedCategoryId.Value)
+                                            : null;
+
+                                        bool showCategoryLabel = (selectedCategoryId.HasValue && selectedCategory != null);
+                                        }
+
+                                        @if (showCategoryLabel)
+                                        {
+                                            <div class="form-control-plaintext pt-2" style="width:50%">
+                                                @selectedCategory.CategoryName
+                                            </div>
+                                            @Html.HiddenFor(model => model.CategoryId)
+                                        }
+                                        else
+                                        {
+                                            <div style="width: 500px;">
+                                                @Html.DropDownListFor(model => model.CategoryId,
+                                                new SelectList(Model.Categories, "CategoryId", "CategoryName", Model.CategoryId),
+                                                "--Select Category Name--",
+                                                new
+                                                {
+                                                    @class = "form-control",
+                                                    style = "width: 86% !important;",
+                                                    id = "CategoryId"
+                                                })
+                                                @Html.ValidationMessageFor(model => model.CategoryId, "", new { @class = "text-danger ms-2 mb-0" })
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+
+
+
+                                <div class="row mb-3">
+
+                                </div>
+
+                                <div class="form-group row justify-content-center" style="background-color: skyblue; padding: 7px; border-radius: 10px;">
+                                    <label class="col-form-label text-center" style="font-size: 18px;">
+                                        On Job Training -  Assessment 2
+                                    </label>
+                                </div>
+
+                                <div class="row mb-3">
+
+                                </div>
+
+
+
+                                <div class="row mb-3">
+
+                                </div>
+
+                                @*<div class="form-group row align-items-center widthh">
+                                           <label class="col-sm-4 col-form-label">Training Days</label>
+                                           <div class="col-sm-8">
+                                           @{
+                                                   int? selectedTrainingId2 = Model.TrainingId;
+                                                   var selectedTraining2 = selectedTrainingId2.HasValue
+                                           ? Model.TrainingDayss.FirstOrDefault(t => t.TrainingId == selectedTrainingId2.Value)
+                                           : null;
+
+                                                   bool showTrainingLabell = (selectedTrainingId2.HasValue && selectedTraining2 != null);
+
+                                           var selectedTrainingIdnew = (Model.TrainingDayss != null && Model.TrainingDayss.Count > 1)
+                                           ? Model.TrainingDayss[1].TrainingId
+                                           : 0;
+                                           }
+
+                                           @if (showTrainingLabell && Model.TrainingId != selectedTrainingIdnew)
+                                           {
+                                           <div class="form-control-plaintext pt-2" style="width:50%">@selectedTraining.TrainingDay</div>
+                                           @Html.HiddenFor(model => model.TrainingId)
+                                           }
+                                           else
+                                           {
+                                           <div style="width: 500px;">
+                                           @Html.DropDownListFor(model => model.TrainingId,
+                                                    new SelectList(Model.TrainingDayss, "TrainingId", "TrainingDay", Model.TrainingId),
+                                           "--Select TrainingDays--",
+                                           new { @class = "form-control ", style = "width: 100% !important;" })
+                                           @Html.ValidationMessageFor(model => model.TrainingId, "", new { @class = "text-danger ms-2 mb-0" })
+                                           </div>
+                                           }
+                                           </div>
+                                    </div>*@
+
+                                <div class="form-group row align-items-center widthh">
+                                    <label class="col-sm-2 col-form-label">Training Days</label>
+                                    <div class="col-sm-8">
+                                        @*@{
+                                            int? selectedTrainingIdd = Model.TrainingId;
+                                            var selectedTrainingg = selectedTrainingIdd.HasValue
+                                                ? Model.TrainingDayss.FirstOrDefault(t => t.TrainingId == selectedTrainingIdd.Value)
+                                                : null;
+
+                                            bool isSaved = selectedTrainingIdd.HasValue && selectedTrainingIdd > 0;
+                                            }
+
+                                            @if (isSaved && selectedTrainingg != null)
+                                            {
+                                                // Show label after saving
+                                                <div class="form-control-plaintext pt-2" style="width:50%">
+                                                    @selectedTrainingg.TrainingDay
+                                                </div>
+                                                @Html.HiddenFor(model => model.TrainingId)
+                                            }*@
+                                        @*else
+                                            {*@
+
+                                        <div style="width: 500px;">
+                                            @Html.DropDownListFor(model => model.TrainingId,
+                                                new SelectList(Model.TrainingDayss, "TrainingId", "TrainingDay", Model.TrainingId),
+                                                "--Select TrainingDays--",
+                                                new { @class = "form-control", style = "width: 86% !important;" })
+                                            @Html.ValidationMessageFor(model => model.TrainingId, "", new { @class = "text-danger ms-2 mb-0" })
+                                        </div>
+                                        @*}*@
+                                    </div>
+                                </div>
+
+                                        //}
+
+
+                                        <div class="container-fluid">
+                                            <div class="table-responsive">
+                                                <table class="table table-bordered">
+                                                    <thead>
+                                                        <tr>
+                                                            <th class="text-center align-middle">Training</th>
+                                                            <th class="text-center align-middle">Materials</th>
+                                                            <th class="text-center align-middle">Status</th>
+                                                            <th class="text-center align-middle">Assessment</th>
+                                                            <th class="text-center align-middle">Score</th>
+                                                            <th class="text-center align-middle">Results</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <!-- SOP Theory Row -->
+                                                        <tr>
+                                                            <td class="text-center align-middle fw-bold">SOP Theory</td>
+
+
+
+                                                            <!-- Materials Column -->
+                                                            <td class="text-center align-middle">
+
+                                                                @{
+                                        int? a2 = Model.SopTraining;
+                                        var b2 = a2.HasValue
+                                            ? Model.Statuss.FirstOrDefault(s => s.StatusId == a2.Value)
+                                            : null;
+
+                                        bool isCompletedSopTraining = (b2 != null && b2.StatusName == "Completed");
+                                        bool e2 = (a2.HasValue && b2 != null);
+                                        var d2 = (Model.Statuss != null && Model.Statuss.Count > 1)
+                                            ? Model.Statuss[1].StatusId
+                                            : 0;
+                                                                }
+
+                                                                @*<a href="#"
+                                                                       id="viewPdfBtn"
+                                                                       class="btn btn-primary btn-sm"
+                                                                       onclick="openPdfInModal(); return false;"
+                                                                       style="width: 60px; font-size: 12px;" @(isCompletedSopTraining ? "disabled" : "")>
+                                                                        View
+                                                                    </a>*@
+                                                                <button type="button"
+                                                                        id="viewPdfBtn"
+                                                                        class="btn btn-primary btn-sm"
+                                                                        onclick="openPdfInModal();"
+                                                                        style="width: 60px; font-size: 12px;" @(isCompletedSopTraining ? "disabled" : "")>
+                                                                    View
+                                                                </button>
+                                                            </td>
+
+
+                                                            <!-- Status Column -->
+
+                                                            <td class="align-middle">
+                                                                @{
+                                        int? basicValue2 = Model.SopTraining;
+                                        var selectedStatusName2 = basicValue2.HasValue
+                                            ? Model.Statuss.FirstOrDefault(s => s.StatusId == basicValue2.Value)
+                                            : null;
+
+                                        bool showLabel2 = (basicValue2.HasValue && selectedStatusName2 != null);
+
+                                        var secondStatusIdbasic2 = (Model.Statuss != null && Model.Statuss.Count > 1)
+                                            ? Model.Statuss[1].StatusId
+                                            : 0;
+                                                                }
+
+                                                                @if (showLabel2 && Model.SopTraining != secondStatusIdbasic2)
+                                                                {
+                                                                    <div class="form-control text-center">
+                                                                        @selectedStatusName2.StatusName
+                                                                    </div>
+                                                                    @Html.HiddenFor(m => m.SopTraining)
+                                                                }
+                                                                else
+                                                                {
+                                                                    @Html.DropDownListFor(
+                                                                  m => m.SopTraining,
+                                                        new SelectList(Model.Statuss, "StatusId", "StatusName"),
+                                                        "--Select Status--",
+                                                             new { @class = "form-select form-select-sm select2bs4", style = "width: 100%; min-width: 150px;", id = "Dropdownsop" })
+
+                                                                    @Html.ValidationMessageFor(m => m.SopTraining, "", new { @class = "text-danger" })
+                                                                }
+                                                            </td>
+
+                                                            <!-- Assessment Column -->
+
+                                                            <td class="text-center">
+                                                                @*<button type="button"
+                                                                            class="btn btn-primary"
+                                                                            onclick="navigateToCheckListAssessmentSOP()" @(Model.CableCuttingMarks >= 21.25 ? "disabled" : "")>
+                                                                        Exam
+                                                                    </button>*@
+                                                                <button type="button"
+                                                                        class="btn btn-primary"
+                                                                        onclick="navigateToCheckListAssessmentSOP()"
+                                                                        @(Model.CableCuttingMarks >= 1 || Model.CHIMarks >= 1 || Model.FourSideMarks >= 1 || Model.WireCombMarks >= 1 ? "disabled" : "")>
+                                                                    Exam
+                                                                </button>
+
+                                                            </td>
+
+
+
+                                                            <td class="text-center">
+
+                                                                @if (Model.ModuleId == 1)
+                                                                {
+                                                                    <div class="form-control" style="text-align: Center; ">
+                                                                        @(Model.CableCuttingMarks * 2)
+                                                                    </div>
+                                                                }
+
+                                                                @if (Model.ModuleId == 2)
+                                                                {
+                                                                    <div class="form-control" style="text-align: Center; ">
+                                                                        @(Model.CHIMarks * 2)
+                                                                    </div>
+                                                                }
+
+                                                                @if (Model.ModuleId == 3)
+                                                                {
+                                                                    <div class="form-control" style="text-align: Center; ">
+                                                                        @(Model.FourSideMarks * 2)
+                                                                    </div>
+                                                                }
+
+                                                                @if (Model.ModuleId == 4)
+                                                                {
+                                                                    <div class="form-control" style="text-align: Center; ">
+                                                                        @(Model.WireCombMarks * 2)
+                                                                    </div>
+                                                                }
+
+                                                            </td>
+
+                                                            @*@{
+
+                                                                    double totalCableCuttingMarks2 = Model.CableCuttingMarks * 2.0;
+
+                                                                    string resultCableCuttingTextTP2 = totalCableCuttingMarks2 >= 42.5 ? "Pass" : "Fail";
+                                                                    string resultCableCuttingColor2 = totalCableCuttingMarks2 >= 42.5 ? "text-success" : "text-danger";
+                                                                }*@
+
+                                                            @{
+                                                                double totalCableCuttingMarks2 = 0.0;
+                                                                string resultCableCuttingTextTP2 = "";
+                                                                string resultCableCuttingColor2 = "";
+
+                                                                if (Model.ModuleId == 1)
+                                                                {
+                                                                    totalCableCuttingMarks2 = Model.CableCuttingMarks * 2.0;
+                                                                }
+                                                                else if (Model.ModuleId == 2)
+                                                                {
+                                                                    totalCableCuttingMarks2 = Model.CHIMarks * 2.0;
+                                                                }
+                                                                else if (Model.ModuleId == 3)
+                                                                {
+                                                                    totalCableCuttingMarks2 = Model.FourSideMarks * 2.0;
+                                                                }
+                                                                else if (Model.ModuleId == 4)
+                                                                {
+                                                                    totalCableCuttingMarks2 = Model.WireCombMarks * 2.0;
+                                                                }
+
+                                                                resultCableCuttingTextTP2 = totalCableCuttingMarks2 >= 42.5 ? "Pass" : "Fail";
+                                                                resultCableCuttingColor2 = totalCableCuttingMarks2 >= 42.5 ? "text-success" : "text-danger";
+                                                            }
+
+                                                            <td class="text-center">
+
+                                                                @if (totalCableCuttingMarks2 >= 5)
+                                                                {
+                                                                    <div class="form-control @resultCableCuttingColor2 fw-bold">
+                                                                        @resultCableCuttingTextTP2
+                                                                    </div>
+                                                                }
+
+                                                            </td>
+
+                                                        </tr>
+
+                                                        <!-- SOP Practical Row -->
+                                                        <tr>
+                                                            <td class="text-center align-middle fw-bold">SOP Practical</td>
+
+                                                            <!-- Materials Column -->
+                                                            <td class="text-center align-middle">
+                                                                <span class="text-muted"><strong>Online</strong></span>
+                                                            </td>
+
+                                                            <!-- Status Column -->
+                                                            <td class="align-middle">
+                                                                @{
+                                                                int? basicValue25 = Model.SopTraining2;
+                                                                var selectedStatusName25 = basicValue25.HasValue
+                                                                    ? Model.Statuss.FirstOrDefault(s => s.StatusId == basicValue25.Value)
+                                                                    : null;
+
+                                                                bool showLabel25 = (basicValue25.HasValue && selectedStatusName25 != null);
+
+                                                                var secondStatusIdbasic25 = (Model.Statuss != null && Model.Statuss.Count > 1)
+                                                                    ? Model.Statuss[1].StatusId
+                                                                    : 0;
+                                                                }
+
+                                                                @if (showLabel25 && Model.SopTraining2 != secondStatusIdbasic25)
+                                                                {
+                                                                    <div class="form-control text-center">
+                                                                        @selectedStatusName25.StatusName
+                                                                    </div>
+                                                                    @Html.HiddenFor(m => m.SopTraining2)
+                                                                }
+                                                                else
+                                                                {
+                                                                    @Html.DropDownListFor(
+                                                                     m => m.SopTraining2,
+                                                                new SelectList(Model.Statuss, "StatusId", "StatusName"),
+                                                                "--Select Status--",
+                                                                     new { @class = "form-select form-select-sm select2bs4", style = "width: 100%; min-width: 150px;", id = "TrainingDropdown2" })
+                                                                    @Html.ValidationMessageFor(m => m.SopTraining2, "", new { @class = "text-danger" })
+                                                                }
+                                                            </td>
+
+                                                            <!-- Assessment Column -->
+                                                            @{
+                                                                int totalSOPPracticalMarks2 = Model.SOPAssessmentMarks + Model.WorkAssessmentMarks + Model.CycleAssessment;
+                                                                int averageSOPPracticalMarks2 = totalSOPPracticalMarks2 / 3;
+
+                                                                string resultSOPPracticalTextTP2 = averageSOPPracticalMarks2 >= 42.5 ? "Pass" : "Fail";
+                                                                string resultSOPPracticalgColor2 = averageSOPPracticalMarks2 >= 42.5 ? "text-success" : "text-danger";
+
+                                                            }
+
+                                                            <td class="align-middle">
+
+
+                                                                <div class="col-sm-6 mx-auto">
+                                                                    <div class="form-group d-flex flex-column align-items-center justify-content-center">
+                                                                        <button type="button"
+                                                                                class="btn btn-primary"
+                                                                                onclick="navigateToCheckListAssessmentPractical()" @(averageSOPPracticalMarks2 >= 42.5 ? "disabled" : "")>
+                                                                            Exam
+                                                                        </button>
+                                                                    </div>
+                                                                </div>
+
+                                                            </td>
+
+
+
+                                                            <td class="text-center">
+
+                                                                <div class="form-control" style="text-align: Center; ">
+                                                                    @averageSOPPracticalMarks2
+                                                                </div>
+
+                                                            </td>
+
+                                                            <!-- Results Column -->
+                                                            <td class="text-center">
+                                                                @if (totalSOPPracticalMarks2 >= 5)
+                                                                {
+                                                                    <div class="form-control @resultSOPPracticalgColor2 fw-bold" style="width:auto">
+                                                                        @resultSOPPracticalTextTP2
+                                                                    </div>
+                                                                }
+
+                                                            </td>
+
+                                                        </tr>
+                                                        <tr>
+                                                            <td colspan="4" class="align-middle" style="font-weight: bold; text-align: right;">Total Score</td> <!-- Merged the first 4 columns -->
+
+                                                            <td>
+
+                                                                @*@{
+                                                                    int totalSopPracticalMarks = (@Model.WorkAssessmentMarks + @Model.CycleAssessment + @Model.SOPAssessmentMarks) / 3;
+
+                                                                    int SopTheory = (@Model.CableCuttingMarks) * 2;
+                                                                    int totalMarksBasic2 = totalSopPracticalMarks + SopTheory;
+
+                                                                    string resultTextTPBasic2 = totalMarksBasic2 >= 42.5 ? "Pass" : "Fail";
+                                                                    string resultColorBasic2 = totalMarksBasic2 >= 42.5 ? "text-success" : "text-danger"; // Bootstrap color classes
+                                                                    }*@
+                                                                @{
+                                                                //bool isAllSOPPracticalAbove40 =
+                                                                //Model.WorkAssessmentMarks >= 40 &&
+                                                                //Model.CycleAssessment >= 40 &&
+                                                                //Model.SOPAssessmentMarks >= 40 &&
+                                                                //Model.CableCuttingMarks >= 21.25;
+
+                                                                bool isAllSOPPracticalAbove40 =
+                                                                    Model.WorkAssessmentMarks >= 42.5 &&
+                                                                    Model.CycleAssessment >= 42.5 &&
+                                                                    Model.SOPAssessmentMarks >= 42.5 &&
+                                                                    (
+                                                                    Model.CableCuttingMarks >= 21.25 ||
+                                                                    Model.CHIMarks >= 21.25 ||
+                                                                    Model.FourSideMarks >= 21.25 ||
+                                                                    Model.WireCombMarks >= 21.25
+                                                                    );
+
+                                                                int totalSopPracticalMarks = (@Model.WorkAssessmentMarks + @Model.CycleAssessment + @Model.SOPAssessmentMarks) / 3;
+                                                                //int SopTheory = @Model.CableCuttingMarks * 2;
+                                                                int SopTheory = 0;
+
+                                                                if (Model.ModuleId == 1)
+                                                                {
+                                                                    SopTheory = (int)(Model.CableCuttingMarks * 2);
+                                                                }
+                                                                else if (Model.ModuleId == 2)
+                                                                {
+                                                                    SopTheory = (int)(Model.CHIMarks * 2);
+                                                                }
+                                                                else if (Model.ModuleId == 3)
+                                                                {
+                                                                    SopTheory = (int)(Model.FourSideMarks * 2);
+                                                                }
+                                                                else if (Model.ModuleId == 4)
+                                                                {
+                                                                    SopTheory = (int)(Model.WireCombMarks * 2);
+                                                                }
+
+                                                                int totalMarksBasic2 = totalSopPracticalMarks + SopTheory;
+
+                                                                string resultTextTPBasic2 = isAllSOPPracticalAbove40 ? "Pass" : "Fail";
+                                                                string resultColorTPBasic2 = isAllSOPPracticalAbove40 ? "text-success" : "text-danger";
+                                                                }
+
+                                                                <div class="form-control" style="text-align: center; ">
+                                                                    @totalMarksBasic2
+
+                                                                </div>
+                                                            </td>
+
+                                                            <td class=" text-center">
+                                                                @*@{
+                                                                    double totalMarksBasic23 = Convert.ToDouble(Model.SafetyMarks + Model.FivesMarks + Model.ESDMarks + Model.Shopfloor);
+                                                                    string resultTextTPBasic23 = totalMarksBasic23 >= 42.5 ? "Pass" : "Fail";
+                                                                    string resultColorBasic23 = totalMarksBasic23 >= 42.5 ? "text-success" : "text-danger";
+                                                                    }*@
+                                                                @if (totalMarksBasic2 >= 5)
+                                                                {
+                                                                    <div class="form-control @resultColorTPBasic2 center">
+                                                                        @resultTextTPBasic2
+                                                                    </div>
+                                                                }
+
+                                                                @*<div class="form-control @resultColorBasic2 fw-bold text-center">
+                                                                    @resultTextTPBasic2
+                                                                    </div>*@
+
+                                                            </td>
+                                                        </tr>
+
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                        <div class="row mb-3">
+
+                                        </div>
+
+                                                                //if ((Model.CableCuttingMarks * 2) >= 42.5 && averageSOPPracticalMarks2 >= 42.5)
+                                                                if (
+                                                                        (
+                                                                            (Model.CableCuttingMarks * 2) >= 42.5 ||
+                                                                            (Model.CHIMarks * 2) >= 42.5 ||
+                                                                            (Model.FourSideMarks * 2) >= 42.5 ||
+                                                                            (Model.WireCombMarks * 2) >= 42.5
+                                                                        )
+                                                                        && averageSOPPracticalMarks2 >= 42.5
+                                                                    )
+                                                                {
+
+                                                                    <div class="form-group row justify-content-center" style="background-color: skyblue; padding: 7px; border-radius: 10px;">
+                                                                        <label class="col-form-label text-center" style="font-size: 18px;">
+                                                                            Manpower Training Evaluation   Summary Rating
+                                                                        </label>
+                                                                    </div>
+
+                                                                    <div class="row mb-3">
+
+                                                                    </div>
+
+                                                                    <div class="row">
+
+                                                                        <div class="col-sm-6">
+                                                                            <!-- Employee Id -->
+                                                                            <div class="form-group row align-items-center">
+                                                                                <label class="col-sm-4 col-form-label">Basic Training - Assessment 1</label>
+                                                                                <div class="col-sm-8">
+                                                                                    <div class="form-control-plaintext widthh">@(Model.FivesMarks + Model.ESDMarks + Model.SafetyMarks + Model.Shopfloor)</div>
+                                                                                </div>
+                                                                            </div>
+
+                                                                            <!-- Employee Name -->
+
+                                                                            <div class="form-group row align-items-center">
+                                                                                <label class="col-sm-4 col-form-label">On Job Training - Assessment 2</label>
+                                                                                <div class="col-sm-8">
+                                                                                    @*@{
+                                                                                            var Tot = (int)Math.Round((Model.SOPAssessmentMarks + Model.CycleAssessment + Model.WorkAssessmentMarks) / 3.0);
+                                                                                          }
+                                                                                        <div class="form-control-plaintext widthh">@((Model.CableCuttingMarks * 2) + Tot)</div>*@
+
+                                                                                    @{
+                                                                    int sop = Model.SOPAssessmentMarks;
+                                                                    int cycle = Model.CycleAssessment;
+                                                                    int work = Model.WorkAssessmentMarks;
+                                                                    //int cable = (Model.CableCuttingMarks) * 2;
+
+                                                                    int cable = 0, chi = 0, four = 0, wireComb = 0;
+                                                                    int total = 0;
+                                                                    //string resultText = "";
+                                                                    //string resultColor = "";
+
+                                                                    if (Model.ModuleId == 1)
+                                                                    {
+                                                                        cable = (int)(Model.CableCuttingMarks * 2);
+                                                                        total = cable;
+                                                                    }
+                                                                    else if (Model.ModuleId == 2)
+                                                                    {
+                                                                        cable = (int)(Model.CHIMarks * 2);
+                                                                        total = chi;
+                                                                    }
+                                                                    else if (Model.ModuleId == 3)
+                                                                    {
+                                                                        cable = (int)(Model.FourSideMarks * 2);
+                                                                        total = four;
+                                                                    }
+                                                                    else if (Model.ModuleId == 4)
+                                                                    {
+                                                                        cable = (int)(Model.WireCombMarks * 2);
+                                                                        total = wireComb;
+                                                                    }
+
+                                                                    var Tot = (int)Math.Round((sop + cycle + work) / 3.0);
+                                                                    var Tot2 = (int)Math.Round((sop + cycle + work) / 3.0);
+                                                                                    }
+                                                                                    <div class="form-control-plaintext widthh">@((cable) + Tot)</div>
+
+                                                                                </div>
+                                                                            </div>
+
+                                                                            <div class="form-group row align-items-center">
+                                                                                <label class="col-sm-4 col-form-label">Average Marks</label>
+                                                                                <div class="col-sm-8">
+                                                                                    <div class="form-control-plaintext widthh">
+                                                                                        @((Model.FivesMarks + Model.ESDMarks + Model.SafetyMarks + Model.Shopfloor + cable + Tot2) / 2)
+                                                                                        @*@(Model.FivesMarks + Model.ESDMarks + Model.SafetyMarks + Model.Shopfloor + (cable) + Tot2)*@
+                                                                                        @*@((int)Math.Round((Model.FivesMarks + Model.ESDMarks + Model.SafetyMarks + Model.Shopfloor + Tot) / 2.0))*@
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+
+                                                                            <div class="form-group row align-items-center">
+
+                                                                                <label class="col-sm-4 col-form-label">Overall Rating</label>
+                                                                                <div class="col-sm-8">
+                                                                                    @{
+                                                                    int totalMarksNew2 = (Model.FivesMarks + Model.ESDMarks + Model.SafetyMarks + Model.Shopfloor + @cable + @Tot);
+                                                                    string rating = string.Empty;
+                                                                    //int avg = Convert.ToInt32(totalMarks / 3.0);
+                                                                    string resultTextTPNew2 = totalMarksNew2 >= 80 ? "Pass" : "Fail";
+                                                                    string resultColorNew2 = totalMarksNew2 >= 80 ? "text-success" : "text-danger"; // Bootstrap color classes
+                                                                    if (totalMarksNew2 >= 95)
+                                                                    {
+                                                                        rating = "*****";
+                                                                    }
+                                                                    else if (totalMarksNew2 >= 90)
+                                                                    {
+                                                                        rating = "****";
+                                                                    }
+                                                                    else if (totalMarksNew2 >= 85)
+                                                                    {
+                                                                        rating = "***";
+                                                                    }
+                                                                    else if (totalMarksNew2 >= 75)
+                                                                    {
+                                                                        rating = "**";
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        rating = "*";
+                                                                    }
+                                                                                    }
+                                                                                    <div class="form-control-plaintext">@rating</div>
+                                                                                </div>
+                                                                            </div>
+
+                                                                            <div class="form-group row align-items-center">
+                                                                                <label class="col-sm-4 col-form-label">Qualified / Unqualified</label>
+                                                                                <div class="col-sm-8">
+
+                                                                                    @{
+                                                                    //int totalMarksNew = (@Model.SafetyMarks);
+                                                                    //string rating = string.Empty;
+                                                                    //int avg = Convert.ToInt32(totalMarks / 3.0);
+                                                                    string resultTextTPNew = totalMarksNew2 >= 80 ? "Qualified" : "Unqualified";
+                                                                    string resultColorNew = totalMarksNew2 >= 80 ? "text-success" : "text-danger"; // Bootstrap color classes
+
+                                                                                    }
+
+
+                                                                                    <div class="form-control-plaintext @resultColorNew">@resultTextTPNew</div>
+                                                                                </div>
+                                                                            </div>
+
+
+
+
+                                                                        </div>
+                                                                    </div>
+
+
+                                                                }
+                            }
+                            <div class="row mb-3">
+
+                            </div>
+
+                            <div class="row mb-3">
+
+                            </div>
+
+                            @*<div class="form-group row justify-content-center" style="background-color: skyblue; padding: 7px; border-radius: 10px;">
+                                    <label class="col-form-label text-center" style="font-size: 18px;">
+                                        OJT card distribution & handover to line
+                                    </label>
+                                </div>*@
+
+                            @*<div class="row">
+                                    <div class="form-group row align-items-center">
+                                        <label class="col-sm-4 col-form-label">OJT card</label>
+                                        <div class="col-sm-8">
+
+                                            <button type="submit" id="runExeBtn" class="btn btn-primary">OJT card</button>
+
+
+                                        </div>
+                                    </div>
+                                </div>*@
+                            <div class="row mb-3">
+
+                            </div>
+                            <div class="row mb-3">
+
+                            </div>
+
+                            <div class="row">
+                                <div class="col-12">
+                                    <a href="#" class="btn btn-secondary">Cancel</a>
+                                    <input type="submit" value="Update" class="btn btn-success float-right">
+                                </div>
+                            </div>
+
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+}
+
+@section Scripts {
+    <script>
+        $(function () {
+
+            // absolute URL for the file you want to show
+            const pptUrl = '@Url.Action(
+                                "GetPPTFile",      // action
+                                "Reports",         // controller
+                                new { fileName = "BasicsESD.pptx" },
+                                Request.Url.Scheme // build absolute URL
+                             )';
+
+            $('#showPptBtn').on('click', function () {
+                // load the file into the iframe only once
+                $('#pptFrame').attr('src', pptUrl);
+
+                // reveal the viewer (pick .show() if you don t want animation)
+                $('#pptWrapper').slideDown();
+            });
+        });
+    </script>
+}
+<script>
+
+
+
+
+    function navigateToPage() {
+        const dropdown = document.getElementById('lineDropdown');
+        const selectedLine = dropdown.value;
+        const IdNo = document.getElementById('IdNo').value;
+        const examIdd = 4;                    // ? fixed ExamId
+
+        if (selectedLine && IdNo) {
+            // build shared query string once
+            const query = '?IdNo=' + encodeURIComponent(IdNo) +
+                          '&ExamIdd=' + examIdd;
+
+            switch (selectedLine) {
+                case 'Line1':
+                    window.location.href =
+                        '/TeamEmployee/CheckListExam' + query;
+                    break;
+
+                case 'Line2':
+                    window.location.href =
+                        '/TeamEmployee/UplaodImageTest' + query;
+                    break;
+
+                default:
+                    alert('Unknown selection');
+            }
+        } else {
+            alert('Please enter Employee Id and select an exam.');
+        }
+    }
+
+
+    //navigateToPageNeww
+
+    function navigateToPageNeww() {
+        const dropdown = document.getElementById('lineDropdown3');
+        const selectedLine = dropdown.value;
+        const IdNo = document.getElementById('IdNo').value;
+        const examIdd = 4;                    // ? fixed ExamId
+
+        if (selectedLine && IdNo) {
+            // build shared query string once
+            const query = '?IdNo=' + encodeURIComponent(IdNo) +
+                          '&ExamIdd=' + examIdd;
+
+            switch (selectedLine) {
+                case 'Line1':
+                    window.location.href =
+                        '/TeamEmployee/CheckListExam' + query;
+                    break;
+
+                case 'Line2':
+                    window.location.href =
+                        '/TeamEmployee/UplaodImageTest' + query;
+                    break;
+
+                default:
+                    alert('Unknown selection');
+            }
+        } else {
+            alert('Please enter Employee Id and select an exam.');
+        }
+    }
+
+    function navigateToPageNewww() {
+        const dropdown = document.getElementById('lineDropdown4');
+        const selectedLine = dropdown.value;
+        const IdNo = document.getElementById('IdNo').value;
+        const examIdd = 4;                    // ? fixed ExamId
+
+        if (selectedLine && IdNo) {
+            // build shared query string once
+            const query = '?IdNo=' + encodeURIComponent(IdNo) +
+                          '&ExamIdd=' + examIdd;
+
+            switch (selectedLine) {
+                case 'Line1':
+                    window.location.href =
+                        '/TeamEmployee/CheckListExam' + query;
+                    break;
+
+                case 'Line2':
+                    window.location.href =
+                        '/TeamEmployee/UplaodImageTest' + query;
+                    break;
+
+                default:
+                    alert('Unknown selection');
+            }
+        } else {
+            alert('Please enter Employee Id and select an exam.');
+        }
+    }
+
+    function navigateToPageNew() {
+        const dropdown = document.getElementById('lineDropdown2');
+        const selectedLine = dropdown.value;
+        const IdNo = document.getElementById('IdNo').value;
+        const examIdd = 4;                    // ? fixed ExamId
+
+        if (selectedLine && IdNo) {
+            // build shared query string once
+            const query = '?IdNo=' + encodeURIComponent(IdNo) +
+                          '&ExamIdd=' + examIdd;
+
+            switch (selectedLine) {
+                case 'Line1':
+                    window.location.href =
+                        '/TeamEmployee/CheckListExam' + query;
+                    break;
+
+                case 'Line2':
+                    window.location.href =
+                        '/TeamEmployee/UplaodImageTest' + query;
+                    break;
+
+                default:
+                    alert('Unknown selection');
+            }
+        } else {
+            alert('Please enter Employee Id and select an exam.');
+        }
+    }
+
+
+
+
+    function navigateToPage2() {
+        debugger;
+        var dropdown = document.getElementById('lineDropdown2');
+        var selectedValue = dropdown.value;
+        var IdNo = document.getElementById('IdNo').value;
+        var zoneId = document.getElementById('ZoneId').value;
+        var ModuleId = document.getElementById('ModuleId').value;
+        var StageId = document.getElementById('StageId').value;
+        var StationId = document.getElementById('Station').value;
+        if (selectedValue && selectedValue !== "") {
+            // Navigate to different controller actions that return specific views
+            switch (selectedValue) {
+                case "Line1":
+                    window.location.href = '/TeamEmployee/CheckListExam' +
+                    '?IdNo=' + encodeURIComponent(IdNo) +
+                    '&ZoneId=' + encodeURIComponent(zoneId) +
+                    '&ModuleId=' + encodeURIComponent(ModuleId) +
+                    '&StageId=' + encodeURIComponent(StageId) +
+                    '&StationId=' + encodeURIComponent(StationId);
+
+                    break;
+                case "Line2":
+                    window.location.href = '/TeamEmployee/UplaodImageTest';
+                    break;
+                    //case "Assembly1":
+                    //    window.location.href = '/Assembly/AssemblyView';
+                    //    break;
+                    //case "QualityControl":
+                    //    window.location.href = '/Quality/QualityView';
+                    //    break;
+                default:
+                    break;
+            }
+        }
+    }
+
+
+    function navigateToCheckListAssessmentPractical() {
+        // get Employee Id
+        var idNo = $.trim($('#IdNo').val());
+
+        // hard-coded here, but you can pull it from the page if you like
+        var examIdd = 31;
+
+        if (idNo === "")
+        {
+            alert("Please enter Employee Id.");
+            return;
+        }
+
+        // build the URL with both parameters
+        var url = '/TeamEmployee/CheckListAssessmentExamForRefreshment'
+                + '?IdNo=' + encodeURIComponent(idNo)
+                + '&ExamIdd=' + encodeURIComponent(examIdd);
+
+        window.location.href = url;
+    }
+
+    function navigateToCheckListAssessment()
+    {
+        // get Employee Id
+        var idNo = $.trim($('#IdNo').val());
+
+        // hard-coded here, but you can pull it from the page if you like
+        var examIdd = 31;
+
+        if (idNo === "") {
+            alert("Please enter Employee Id.");
+            return;
+        }
+
+        // build the URL with both parameters
+        var url = '/TeamEmployee/CheckListExam'
+                + '?IdNo=' + encodeURIComponent(idNo)
+                + '&ExamIdd=' + encodeURIComponent(examIdd);
+
+        window.location.href = url;
+    }
+
+    function navigateToCheckListAssessmentESD()
+    {
+        // get Employee Id
+        var idNo = $.trim($('#IdNo').val());
+
+        // hard-coded here, but you can pull it from the page if you like
+        var examIdd = 30;
+
+        if (idNo === "") {
+            alert("Please enter Employee Id.");
+            return;
+        }
+
+        // build the URL with both parameters
+        var url = '/TeamEmployee/CheckListExam'
+                + '?IdNo=' + encodeURIComponent(idNo)
+                + '&ExamIdd=' + encodeURIComponent(examIdd);
+
+        window.location.href = url;
+    }
+
+    function navigateToCheckListAssessment5S()
+    {
+        // get Employee Id
+        var idNo = $.trim($('#IdNo').val());
+
+        // hard-coded here, but you can pull it from the page if you like
+        var examIdd = 15;
+
+        if (idNo === "") {
+            alert("Please enter Employee Id.");
+            return;
+        }
+
+        // build the URL with both parameters
+        var url = '/TeamEmployee/CheckListExam'
+                + '?IdNo=' + encodeURIComponent(idNo)
+                + '&ExamIdd=' + encodeURIComponent(examIdd);
+
+        window.location.href = url;
+    }
+
+    function navigateToCheckListAssessmentShopfloor()
+    {
+        // get Employee Id
+        var idNo = $.trim($('#IdNo').val());
+
+        // hard-coded here, but you can pull it from the page if you like
+        var examIdd = 1;
+
+        if (idNo === "") {
+            alert("Please enter Employee Id.");
+            return;
+        }
+
+        // build the URL with both parameters
+        var url = '/TeamEmployee/CheckListExam'
+                + '?IdNo=' + encodeURIComponent(idNo)
+                + '&ExamIdd=' + encodeURIComponent(examIdd);
+
+        window.location.href = url;
+    }
+
+
+    function navigateToCheckListAssessmentSOP()
+    {
+        debugger;
+        var idNo = $.trim($('#IdNo').val());
+
+        var SectionId = $.trim($('#SectionId').val());
+        var ModuleId = $.trim($('#ModuleId').val());
+        var StationId = $.trim($('#StationId').val());
+        var CategoryId = $.trim($('#CategoryId').val());
+
+        //var examIdd = 0;
+
+        //if (ModuelId == 1)
+        //{
+        //    examIdd = 40;
+        //}
+
+        //if (ModuelId == 2)
+        //{
+        //    examIdd = 43;
+        //}
+
+        //if (ModuelId == 3)
+        //{
+        //    examIdd = 44;
+        //}
+
+        //if (ModuelId == 4)
+        //{
+        //    examIdd = 45;
+        //}
+
+
+        if (idNo === "") {
+            alert("Please enter Employee Id.");
+            return;
+        }
+
+        // Convert to number safely
+        var moduleIdNum = parseInt(ModuleId, 10);
+        var examIdd = 0;
+
+        switch (moduleIdNum) {
+            case 1:
+                examIdd = 40;
+                break;
+            case 2:
+                examIdd = 43;
+                break;
+            case 3:
+                examIdd = 44;
+                break;
+            case 4:
+                examIdd = 45;
+                break;
+        }
+
+        var url = '/TeamEmployee/CheckListExamForRefreshment'
+                + '?IdNo=' + encodeURIComponent(idNo)
+                + '&ExamIdd=' + encodeURIComponent(examIdd);
+        + '&SectionId=' + encodeURIComponent(SectionId);
+        + '&StationId=' + encodeURIComponent(StationId);
+        + '&ModuelId=' + encodeURIComponent(ModuleId);
+        + '&CategoryId=' + encodeURIComponent(CategoryId);
+
+        //var url = '/TeamEmployee/CheckListAssessmentExam'
+        //        + '?IdNo=' + encodeURIComponent(idNo)
+
+        window.location.href = url;
+    }
+
+
+    //navigateToPageNeww
+    function navigateToPageNew2() {
+        debugger;
+        //alert("Dropdown changed"); // Debug
+        var dropdown = document.getElementById('lineDropdown56');
+        var selectedValue = "Line1"
+        var IdNo = document.getElementById('IdNo').value;
+        //var Se = document.getElementById('IdNo').value;
+
+        if (IdNo && IdNo !== "") {
+            switch (selectedValue) {
+                case "Line1":
+                    window.location.href = '/TeamEmployee/CheckListAssessmentExam?IdNo=' + encodeURIComponent(IdNo);
+                    break;
+                case "Line2":
+                    window.location.href = '/TeamEmployee/UplaodImageTest';
+                    break;
+                default:
+                    alert("Unknown selection");
+            }
+        } else {
+            alert("Please enter Employee Id and select an exam.");
+        }
+    }
+
+    function navigateToPageNew21() {
+        debugger;
+        //alert("Dropdown changed"); // Debug
+        var dropdown = document.getElementById('lineDropdown');
+        var selectedValue = "Line1"
+        var IdNo = document.getElementById('IdNo').value;
+
+
+        if (IdNo && IdNo !== "") {
+            switch (selectedValue) {
+                case "Line1":
+                    window.location.href = '/TeamEmployee/CheckListARRExams?IdNo=' + encodeURIComponent(IdNo);
+                    break;
+                case "Line2":
+                    window.location.href = '/TeamEmployee/UplaodImageTest';
+                    break;
+                default:
+                    alert("Unknown selection");
+            }
+        } else {
+            alert("Please enter Employee Id and select an exam.");
+        }
+    }
+
+
+
+</script>
+<script>
+
+
+    function openPPT()
+    {
+        var fileUrl = '@Url.Action("GetPPTFile", "Reports", new { fileName = "SafetyProtocols.pdf" }, Request.Url.Scheme)';
+        window.open(fileUrl, '_blank');
+        selectSecondWhenReady('#TrainingDropdown1');
+    }
+
+    function openPPTESD()
+    {
+        var fileUrl = '@Url.Action("GetPPTFile", "Reports", new { fileName = "ESDAwareness.pdf" }, Request.Url.Scheme)';
+        window.open(fileUrl, '_blank');
+        selectSecondWhenReady('#TrainingDropdown1');
+    }
+
+    function openPPT5S()
+    {
+        var fileUrl = '@Url.Action("GetPPTFile", "Reports", new { fileName = "5SPrinciples.pdf" }, Request.Url.Scheme)';
+        window.open(fileUrl, '_blank');
+        selectSecondWhenReady('#TrainingDropdown1');
+    }
+
+    function openPPT5S()
+    {
+        var fileUrl = '@Url.Action("GetPPTFile", "Reports", new { fileName = "ShopFloorRules&Regulations.pdf" }, Request.Url.Scheme)';
+        window.open(fileUrl, '_blank');
+        selectSecondWhenReady('#TrainingDropdown1');
+    }
+
+
+    function selectSecondWhenReady(selector)
+    {
+        debugger;
+        const MAX_WAIT = 2000;   // 2?s guard?rail
+        const INTERVAL = 100;    // poll every 100?ms
+        const start = Date.now();
+        const $dd = $(selector);
+
+        if (!$dd.length)
+        {
+            console.warn('Dropdown', selector, 'not found');
+            return;
+        }
+
+        const timer = setInterval(function ()
+        {
+            const opts = $dd[0].options;
+            if (opts.length > 1 && opts[1].value !== '')
+            {
+                $dd.val(opts[1].value).trigger('change'); // only one trigger is enough
+                clearInterval(timer);
+            }
+            else if (Date.now() - start > MAX_WAIT)
+            {
+                clearInterval(timer);
+                console.warn('Second option never appeared or was empty');
+            }
+        }, INTERVAL);
+    }
+
+</script>
+
+
+@*Hemanth*@
+<script>
+    function loadPPTInModal(fileName, title) {
+        debugger;
+        $.get('/Reports/LoadPPTPartial', { fileName: fileName }, function (html) {
+            $('#modelbody').html(html);
+            $('#exampleModalLongTitle').text(title);
+            $('#exampleModalLong').modal('show');
+        }).fail(function () {
+            alert("Failed to load the file.");
+        });
+    }
+
+    function acknowledgePPT(fileName)
+    {
+        debugger;
+        if (!$('#ackCheckbox').is(':checked')) {
+            alert("Please check the acknowledgment box.");
+            return;
+        }
+
+        $.post('/Reports/AcknowledgeSafetyTraining', { fileName: fileName }, function (response) {
+            if (response.success) {
+                $('#exampleModalLong').modal('hide');
+
+                // Dynamically pick the dropdown ID based on file name
+                let dropdownId = "";
+                switch (fileName) {
+                    case "SafetyProtocols.pdf":
+                        dropdownId = "#SafetyTrainingDropdown";
+                        break;
+                    case "ESDAwareness.pdf":
+                        dropdownId = "#ESDTrainingDropdown";
+                        break;
+                    case "5SPrinciples.pdf":
+                        dropdownId = "#FiveSTrainingDropdown";
+                        break;
+                    case "ShopFloorRules&Regulations.pdf":
+                        dropdownId = "#ShopfloorTrainingDropdown";
+                        break;
+                    default:
+                        console.warn("No dropdown to update for this file.");
+                        return;
+                }
+
+                $(dropdownId).val(response.completedStatusId).trigger('change');
+            } else {
+                alert("Could not update status.");
+            }
+        });
+    }
+
+
+</script>
+
+
+<script>
+    let selectedModuleId = 0;
+    var currentPdfPath = "";
+
+    function loadPdfForModule() {
+        var selectedModuleId = $('#ModuleId').val();
+
+        if (selectedModuleId && selectedModuleId !== "0") {
+            $.ajax({
+                url: '/Reports/GetPdfByModule',
+                type: 'POST',
+                data: { ModuleId: selectedModuleId },
+                success: function (response) {
+                    if (response.filePath) {
+                        currentPdfPath = response.filePath;
+                        $('#viewPdfBtn').prop('disabled', false);
+                        console.log("PDF path loaded: " + currentPdfPath);
+                    } else {
+                        currentPdfPath = "";
+                        $('#viewPdfBtn').prop('disabled', true);
+                        //alert("PDF not found.");
+                    }
+                },
+                error: function () {
+                    alert("Error loading PDF.");
+                }
+            });
+        }
+    }
+
+    function openPdfInModal() {
+        if (currentPdfPath !== "") {
+            // Set PDF path to iframe
+            $('#pdfFrame').attr('src', currentPdfPath);
+
+            // Show modal using jQuery (Bootstrap-compatible)
+
+            $('#fileName').val(fileName);
+            $('#trainingType').val(trainingType);
+            $('#acknowledgeChk').prop('checked', false);
+            $('#pdfModal').modal('show');
+        } else {
+            alert("No PDF available to show.");
+        }
+
+        if (!fileName || !trainingType) {
+            alert("Missing fileName or trainingType.");
+            return;
+        }
+    }
+
+
+
+
+
+    function submitAcknowledgement()
+    {
+        if (!$('#acknowledgeChk').is(':checked')) {
+            alert("Please check the acknowledgement box.");
+            return;
+        }
+
+        const fileName = $('#fileName').val();
+        const trainingType = $('#trainingType').val();
+        //const completedStatusId = $('#completedStatusId').val();
+        const completedStatusId = 1;
+        if (!fileName || !trainingType || !completedStatusId) {
+            alert("Missing acknowledgement dataa.");
+            return;
+        }
+
+        $.ajax({
+            url: '/Reports/AcknowledgeTraining',
+            type: 'POST',
+            data: {
+                fileName: fileName,
+                trainingType: trainingType,
+                completedStatusId: completedStatusId
+            },
+            success: function (res) {
+                if (res.success) {
+                    //alert("Acknowledgement saved!");
+                    $('#pdfModal').modal('hide');
+
+                    //const matchedDropdown = $("select[data-file='" + fileName + "']");
+                    //if (matchedDropdown.length > 0) {
+                    //    matchedDropdown.val(completedStatusId).trigger('change');
+                    //}
+                    $('#Dropdownsop').val(completedStatusId).trigger('change');
+                } else {
+                    alert("Failed to save acknowledgement.");
+                }
+            },
+            error: function () {
+                alert("Server error while saving acknowledgement.");
+            }
+        });
+    }
+
+    //function onModuleDropdownChange() {
+    //    try {
+    //        if ($.isFunction(ddlStationChanged)) {
+    //            ddlStationChanged(); // First call
+    //        }
+
+    //        setTimeout(function () {
+    //            if ($.isFunction(loadPdfForModule)) {
+    //                loadPdfForModule(); // Call after 100ms delay
+    //            }
+    //        }, 100);
+    //    } catch (e) {
+    //        console.error("Dropdown change error:", e);
+    //    }
+    //}
+
+    function onModuleDropdownChange() {
+        $.when(runDdlStationChanged()).done(function () {
+            if ($.isFunction(loadPdfForModule)) {
+                loadPdfForModule(); // This runs only after ddlStationChanged
+            }
+        }).fail(function (err) {
+            console.error("Error in ddlStationChanged:", err);
+        });
+    }
+
+    function runDdlStationChanged() {
+        var dfd = $.Deferred();
+
+        try {
+            if ($.isFunction(ddlStationChanged)) {
+                ddlStationChanged(); // Safely run first function
+            }
+            dfd.resolve(); // Mark as done
+        } catch (err) {
+            dfd.reject(err); // Pass error to .fail()
+        }
+
+        return dfd.promise(); // Return jQuery Promise
+    }
+
+
+</script>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $('#runExeBtn').click(function (e) {
+            e.preventDefault();
+
+            $.ajax({
+                url: '/Reports/RunExe', // â† replace with actual controller name
+                type: 'POST',
+                success: function (response) {
+                    alert(response); // shows "Application started successfully."
+                },
+                error: function (xhr, status, error) {
+                    alert("Error: " + xhr.responseText);
+                }
+            });
+        });
+    });
+</script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<div class="modal fade bd-example-modal-lg" id="exampleModalLong" tabindex="-1" role="dialog" aria-labelledby="exampleModalLongTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLongTitle"></h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" id="modelbody">
+                ...
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@*<div class="modal fade" id="pdfModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-xl" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"></h5>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <iframe id="pdfFrame" src="" width="100%" height="600px" frameborder="0"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>*@
+
+<div class="modal fade" id="pdfModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">OnJob  Material</h5>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <!-- PDF Viewer -->
+                <iframe id="pdfFrame" src="" width="100%" height="600px" frameborder="0"></iframe>
+
+                <!-- Acknowledgement Section -->
+                <div class="form-check mt-3">
+                    <input type="checkbox" id="acknowledgeChk" />
+                    <label class="form-check-label" for="acknowledgeChk">
+                        I acknowledge reading and understanding the content.
+                    </label>
+
+                    <button class="btn btn-success btn-sm ms-3" onclick="submitAcknowledgement()">Acknowledge</button>
+
+                    <!-- Hidden Fields -->
+                    <input type="hidden" id="fileName" />
+                    <input type="hidden" id="trainingType" />
+                    <input type="hidden" id="completedStatusId" value="3" /> <!-- 3 = Completed -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

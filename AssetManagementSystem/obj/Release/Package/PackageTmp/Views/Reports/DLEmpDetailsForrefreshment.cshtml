@@ -1,0 +1,269 @@
+﻿@model AssetManagementSystem.Models.ReportViewModel
+
+@{
+    ViewBag.Title = "DLEmpDetailsForrefreshment";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .table-wrapper {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    body {
+        /*font-family: "Times New Roman", serif !important;*/
+        /*font-family: Helvetica, Arial, sans-serif !important;*/
+    }
+
+    table {
+        white-space: nowrap;
+    }
+</style>
+@using (Html.BeginForm("DLEmpDetailsForrefreshment", "Reports", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", onsubmit = "showLoader(this);" }))
+{
+    @*@Html.AntiForgeryToken()*@
+    @Html.ValidationSummary(true)
+    <div class="card card-primary">
+        @*<div class="card-header">
+
+
+
+                <div class="text-center">
+                    <h3 class="card-title">Progress of DL Employeee</h3>
+                </div>
+
+                <div class="card-tools">
+                    <button type="button" class="btn btn-tool" data-card-widget="collapse" title="Collapse">
+                        <i class="fas fa-minus"></i>
+                    </button>
+                    <button type="button" class="btn btn-tool" data-card-widget="remove" title="Remove">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>*@
+        <div style="background-color: #c4c2c2; width: 100%; padding: 6px 0; position: relative;">
+            <div class="container text-center">
+                <!-- Perfectly Centered Heading -->
+                <h3 class="fw-bold m-0" style="font-weight: 400;">
+                    Refreshment DL Employee Records
+                </h3>
+            </div>
+
+            <!-- Top-Right Collapse & Close Buttons -->
+            <div style="position: absolute; top: 8px; right: 15px;">
+                <button type="button" class="btn btn-tool text-dark" data-card-widget="collapse" title="Collapse">
+                    <i class="fas fa-minus"></i>
+                </button>
+                <button type="button" class="btn btn-tool text-dark" data-card-widget="remove" title="Remove">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+
+
+
+
+
+
+
+        <div class="card-body" style="display: block;">
+            @*<div class="row ">
+                    <div class="col-3">
+                        @Html.DropDownListFor(model => model.LineId, new SelectList(Model.Lines, "LineId", "LineName", 0), "--Select LineName--", new { @class = "form-control select2bs4" })
+
+                    </div>
+                    <div class="col-3">
+                        @Html.DropDownListFor(model => model.CategoryId, new SelectList(Model.Categories, "CategoryId", "CategoryName", 0), "--Select CategoryName--", new { @class = "form-control select2bs4" })
+
+                    </div>
+                    <div class="col-3">
+                        @Html.DropDownListFor(model => model.ShiftId, new SelectList(Model.Shifts, "ShiftId", "ShiftName", 0), "--Select ShiftName--", new { @class = "form-control select2bs4" })
+                    </div>
+
+                    <div class="col-3">
+                        @Html.TextBoxFor(model => model.EmployeeId, new { @class = "form-control", placeHolder = "Enter EmployeeId...." })
+                    </div>
+                </div>*@
+            <div class="row">
+                <div class="col-3">
+
+                    <div class="form-group clearfix">
+                        <div class="icheck-success d-inline">
+                            @*<input type="radio" name="r3" checked="" id="radioSuccess1">*@
+                            @Html.RadioButtonFor(m => m.IsActive, "true", new { @id = "radioSuccess1" })
+
+                            <label for="radioSuccess1">
+                                Active
+                            </label>
+                        </div>
+                        <div class="icheck-success d-inline">
+                            @*<input type="radio" name="r3" id="radioSuccess2">*@
+                            @Html.RadioButtonFor(m => m.IsActive, "false", new { @id = "radioSuccess2", })
+                            <label for="radioSuccess2">
+                                Not Active
+                            </label>
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+                <div class="col-3">
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-search"></i> Search</button>
+                </div>
+            </div>
+        </div>
+        <div class="card-body">
+            <table id="example1" class="table table-bordered table-striped ">
+                <thead>
+                    <tr>
+                        <th>Id</th>
+                        @*<th>Video</th>*@
+                        <th>EmpName</th>
+                        <th>IdNo</th>
+                        <th>Line</th>
+                        <th>Project</th>
+                        <th>DateofJoining</th>
+                        <th>Shopfloor rules & regualtions training</th>
+                        <th>5S Training</th>
+                        <th>ESD Training</th>
+                        <th>Safety Training</th>
+                        <th>SOP Theory training</th>
+                        <th>SOP Practical training</th>
+                        @*<th>TrainingDays</th>*@
+                        @*<th>CreatedBy</th>
+                            <th>CreatedDate</th>*@
+                        <th>Active</th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (System.Data.DataRow binRow in Model.dtReports.Rows)
+                    {
+                        <tr>
+                            <td>@binRow["Id"].ToString()</td>
+                            @*<td><input type="button" onclick="openModel(@binRow["Id"].ToString());" class="btn fa-search" value="@binRow["EmpName"].ToString()" /></td>*@
+                            <td>@binRow["EmpName"].ToString()</td>
+                            <td>@binRow["IdNo"].ToString()</td>
+                            <td>@binRow["Line"].ToString()</td>
+                            <td>@binRow["ProjectName"].ToString()</td>
+                            <td>@binRow["DateofJoining"].ToString()</td>
+                            <td>@binRow["ShopfloorTraining"].ToString()</td>
+                            <td>@binRow["FivesTraining"].ToString()</td>
+                            <td>@binRow["ESDTraining"].ToString()</td>
+                            <td>@binRow["SafetyTraining"].ToString()</td>
+                            <td>@binRow["SopTraining"].ToString()</td>
+                            <td>@binRow["SopTraining2"].ToString()</td>
+
+
+
+                            @*<td>@binRow["CreatedBy"].ToString()</td>
+                                <td>@binRow["CreatedDate"].ToString()</td>*@
+
+
+
+
+                            <td class="project-actions text-right">
+                                @if (bool.Parse(Session["IsAdmin"].ToString()))
+                                {
+                                    <a class="btn btn-info btn-sm" href="@Url.Action("EditDLTeamEmployeeForRefreshment", "Reports", new { DLEmpId = Convert.ToInt32(@binRow["DLEmpId"].ToString()) })">
+                                        <i class="fas fa-pencil-alt">
+                                        </i>
+                                        Edit
+                                    </a>
+                                    @*<a class="btn btn-info btn-sm" href="@Url.Action("DLMasterEmpMultiSkillDetails", "TeamEmployee", new { DLEmpId = Convert.ToInt32(@binRow["DLEmpId"].ToString()) })">
+                                            <i class="fas fa-pencil-alt">
+                                            </i>
+                                            MultiSkill
+                                        </a>*@
+                                }
+
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <th>Id</th>
+                        @*<th>Video</th>*@
+                        <th>EmpName</th>
+                        <th>IdNo</th>
+                        <th>Line</th>
+                        <th>Project</th>
+                        <th>DateofJoining</th>
+                        <th>Shopfloor rules & regualtions training</th>
+                        <th>5S Training</th>
+                        <th>ESD Training</th>
+                        <th>Safety Training</th>
+                        <th>SOP Theory training</th>
+                        <th>SOP Practical training</th>
+                        @*<th>TrainingDays</th>*@
+                        @*<th>CreatedBy</th>
+                            <th>CreatedDate</th>*@
+                        <th>Active</th>
+                    </tr>
+                </tfoot>
+            </table>
+
+        </div>
+
+        @*<div class="card-footer" style="display: block;">
+                Footer
+            </div>*@
+
+    </div>
+}
+
+
+
+
+
+<div class="modal fade" id="UploadVideo">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title"> video File</h4>
+                <button type="button" class="close" data-dismiss="modal">×</button>
+            </div>
+            <div class="modal-body" id="modelbody">
+
+
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+
+    function openModel(id) {
+        debugger
+        $.ajax({
+            type: "POST",
+            contentType: "application/json; charset=utf-8",
+            url: "/Reports/PlayVideos",
+            data: '{id:"' + id + '" }',
+            dataType: "html",
+            success: function (response) {
+                $("#modelbody").html(response);
+                $('#UploadVideo').modal('show')
+            },
+            failure: function (response) {
+                alert(response.responseText);
+            },
+            error: function (response) {
+                alert(response.responseText);
+            }
+
+        });
+
+
+
+    }
+</script>

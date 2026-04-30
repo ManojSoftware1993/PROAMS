@@ -1,0 +1,184 @@
+﻿@model AssetManagementSystem.Models.PickingViewModal
+@{
+    ViewBag.Title = "PickSheet";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+@using (Html.BeginForm("PickSheet", "SparePart", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", onsubmit = "showLoader(this);" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+    <div class="card card-primary">
+        <div class="card-header">
+            <h3 class="card-title">Pick Request</h3>
+            <div class="card-tools">
+                <button type="button" class="btn btn-tool" data-card-widget="collapse" title="Collapse">
+                    <i class="fas fa-minus"></i>
+                </button>
+                <button type="button" class="btn btn-tool" data-card-widget="remove" title="Remove">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+        <div class="card-body" style="display: block;">
+            <div class="row ">
+                <div class="col-3">
+                    @Html.DropDownListFor(model => model.TrackNo, new SelectList(Model.TrackNumbers, "TrackNo", "TrackNo", 0), "--Select Track Number--", new { @class = "form-control select2bs4" })
+
+                </div>
+
+
+                <div class="col-3">
+                    @Html.TextBoxFor(model => model.PartNo, new { @class = "form-control", placeHolder = "Enter PartNumber...." })
+                </div>
+            </div>
+            <div class="row">
+
+
+                <div class="col-3">
+                    <button type="submit" id="btnSearch" class="btn btn-primary" name="command" value="Search"><i class="fas fa-search"></i> Search</button>
+                </div>
+                <div class="col-3">
+                    <button type="submit" class="btn btn-primary" name="command" value="Genarate"><i class="fas fa-search"></i> PickSheet Genaration</button>
+                </div>
+            </div>
+        </div>
+        <div class="card-body">
+            <table id="example2" class="table table-bordered">
+                <thead>
+                    <tr>
+
+                        <th style='display:none' >Id</th>
+                        <th style="display:none">PartId</th>
+                        <th style="display:none">BinId</th>
+                        <th>TrackNumber</th>
+                        <th>PartNumber</th>
+                        <th>Description</th>
+                        <th>RequestQty</th>
+                        <th>Bin Number</th>
+                        <th>Posted Qty</th>
+                        <th>From Loc</th>
+                        <th>To Loc</th>
+                        <th>CreatedBy</th>
+                        <th>Active</th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (System.Data.DataRow binRow in Model.PickingList.Rows)
+                    {
+                        <tr>
+                            <td style="display:none;">@binRow["Id"].ToString()</td>
+                            <td style="display:none;">@binRow["PartId"].ToString()</td>
+                            <td style="display:none;">@binRow["BinId"].ToString()</td>
+                            <td>@binRow["TrackNumber"].ToString()</td>
+                            <td >@binRow["PartNumber"].ToString()</td>                           
+                            <td>@binRow["Description"].ToString()</td>
+                            <td>@binRow["RequistQty"].ToString()</td>
+                            <td>@binRow["Bin"].ToString()</td>
+                            <td>@binRow["PostedQty"].ToString()</td>
+                            <td>@binRow["FromLoaction"].ToString()</td>
+                            <td>@binRow["ToLoaction"].ToString()</td>
+                            <td>@binRow["CreatedBy"].ToString()</td>
+                            <td>@binRow["ErrorMgs"].ToString()</td>
+                           
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <th style="display:none;">Id</th>
+                        <th style="display:none;">PartId</th>
+                        <th style="display:none;">BinId</th>
+                        <th>TrackNumber</th>
+                        <th>PartNumber</th>
+                        <th>Description</th>
+                        <th>RequestQty</th>
+                        <th>Bin Number</th>
+                        <th>Posted Qty</th>
+                        <th>From Loc</th>
+                        <th>To Loc</th>
+                        <th>CreatedBy</th>
+                        <th>Active</th>
+                    </tr>
+                </tfoot>
+            </table>
+
+        </div>
+
+        <div class="card-footer" style="display: block;">
+            <button type="button" class="btn btn-primary" onclick="save()"><i class="fas fa-save"></i>Post</button>
+        </div>
+
+    </div>
+}
+
+<script>
+    function save() {
+        debugger;
+        var table = $('#example2').DataTable();
+        var PickingRequest = [];
+        var i = 0;
+        var J = 0;
+
+        table.rows().every(function (n, item) {
+            var Id = table.cell(i, 0).data();
+            var PartId = table.cell(i, 1).data();
+            var BinId = table.cell(i, 2).data();
+            
+            var PenTOQty = table.cell(i, 6).data();
+            var PickRequestQty = table.cell(i, 8).data();
+
+            //   alert(PartId+'--'+PartNo+'--'+HQty+'--'+SQty+'--'+PenTOQty+'--'+PickRequestQty);
+            //   alert(PickRequestQty);
+            if (PickRequestQty > 0) {
+                PickingRequest[J] = {
+                    'PartId': PartId, 'PickRequestQty': PickRequestQty, 'BinId': BinId, 'RequestQty': PenTOQty,'Id':Id
+                };
+                J++;
+            }
+            i++;
+        });
+        var TrackNumber = $("#TrackNo").val();
+
+        var reqListObj = new Object();
+        reqListObj.PickingReqList = PickingRequest;
+        reqListObj.TrackNo=TrackNumber
+        if (PickingRequest.length > 0) {
+            $.ajax({
+                type: "POST",
+                contentType: "application/json; charset=utf-8",
+                url: "/SparePart/SavePickPost",
+                data: JSON.stringify(reqListObj),
+                success: function (data) {
+                  // alert(data);
+                    //  window.reload();
+                    $("#btnSearch").click();
+                },
+                error: function () {
+                    // alert('error');
+                }
+
+            })
+        }
+        else {
+            alert("Alteast one Part needed for Creating TO Request");
+            return false;
+        }
+    }
+    function checkQty(e, Qty) {
+        var reqQty = $('#' + e.id).val();
+        var totQty = Qty;
+        if (reqQty > totQty) {
+            alert('You have Requested more Quantity than Available.');
+            $('#' + e.id).val('');
+            $('#' + e.id).attr('class', 'textError');
+        }
+        else {
+            $('#' + e.id).attr('class', '');
+        }
+
+    }
+</script>

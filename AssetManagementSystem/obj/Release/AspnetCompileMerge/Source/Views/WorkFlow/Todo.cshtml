@@ -1,0 +1,373 @@
+﻿@model AssetManagementSystem.Models.WorkFlowViewModel
+@{
+    ViewBag.Title = "Todo";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@Html.Partial("_ErrorMessage")
+<div class="card card-primary">
+    <div class="card-header">
+        <h3 class="card-title">To do Task</h3>
+        <div class="card-tools">
+            <button type="button" class="btn btn-tool" data-card-widget="collapse" title="Collapse">
+                <i class="fas fa-minus"></i>
+            </button>
+            <button type="button" class="btn btn-tool" data-card-widget="remove" title="Remove">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+   
+    <div class="card-body">
+        <table id="example1" class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th style="display:none">Id</th>
+                    <th>PID</th>
+                    <th>
+                        <input type="checkbox" id="selectAll" name="selectAll" />
+                    </th>
+                    <th>AssetNo</th>
+                    <th>Description</th>
+                    <th>Applicant</th>
+                    <th>ApplicateName</th>
+                    <th>Created Date</th>
+                    <th>TaskId</th>
+                    <th>Line</th>
+                   
+                    @*<th>Active</th>*@
+                   
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (System.Data.DataRow binRow in Model.dtWork.Rows)
+                {
+                    <tr>
+                        <td style="display:none">
+                            @binRow["Id"].ToString()
+                        </td>
+                        <td>
+                            @binRow["Pid"].ToString()
+                        </td>
+                        <td>
+                            <input type="checkbox" id="@binRow["Id"].ToString()" class="checkboxes" name="chk" value="@binRow["Id"].ToString()" />
+                        </td>
+                        <td><input type="button" onclick="openModel(@binRow["Id"].ToString());" class="btn fa-search" value="@binRow["AssetNo"].ToString()" /></td>
+                        <td>@binRow["Description"].ToString()</td>
+                       
+                        <td>@binRow["Applicant"].ToString()</td>
+                        <td>@binRow["ApplicantName"].ToString()</td>
+                        <td>@binRow["CreatedDate"].ToString()</td>
+                        <td>@binRow["TaskId"].ToString()</td>
+                        <td>@binRow["LineName"].ToString()</td>
+                       
+                        @*<td>
+                            @Html.ActionLink("Approve", "Approve", new { Pid = Convert.ToInt32(@binRow["Pid"].ToString())})
+                            @Html.ActionLink("Reject", "Reject", new { Pid = Convert.ToInt32(@binRow["Pid"].ToString()) })
+                        </td>*@
+                       
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr>
+                    <th style="display:none">Id</th>
+                    <th>PID</th>
+                    <th>
+                        <input type="checkbox" id="selectAll" name="selectAll" />
+                    </th>
+                    <th>AssetNo</th>
+                    <th>Description</th>
+                    <th>Applicant</th>
+                    <th>ApplicateName</th>
+                    <th>Created Date</th>
+                    <th>TaskId</th>
+                    <th>Line</th>
+                    
+                    @*<td>Active</td>*@
+
+                </tr>
+            </tfoot>
+        </table>
+
+    </div>
+
+    <div class="card-body">
+        <div class="row">
+            <div class="col-lg-2 col-md-2 col-sm-2 col-xs-0">
+            </div>
+
+            <div class="col-lg-2 col-md-2 col-sm-2 col-xs-4">
+
+            </div>
+
+            <div class="col-lg-4 col-md-4 col-sm-4 col-xs-1">
+                <div class="form-group">
+                    <label>Quary</label>
+                    <textarea class="form-control" rows="3" placeholder="Enter ..." spellcheck="false" id="Qurey"></textarea>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-2 col-sm-2 col-xs-4">
+
+            </div>
+        </div>
+        <div class="row">
+            
+
+                <div class="col-lg-2 col-md-2 col-sm-2 col-xs-0">
+                </div>
+
+                <div class="col-lg-2 col-md-2 col-sm-2 col-xs-4">
+
+                </div>
+                <div class="col-lg-2 col-md-2 col-sm-2 col-xs-4">
+                    <button type="button" id="Approve" onclick="Approval()" class="btn btn-primary ">Approve</button>
+                    <button type="button" id="Reject" onclick="Rejected()" class="btn btn-danger">Reject</button>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-1">
+
+                </div>
+
+            
+        </div>
+       
+    </div>
+
+    @*<div class="card-footer" style="display: block;">
+        Footer
+    </div>*@
+
+</div>
+
+
+<div class="modal fade" id="modal-xl">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Asset Details</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" id="modelbody">
+                @*@Html.Partial("_ShowsAsset")*@
+            </div>
+            <div class="modal-footer justify-content-between">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                
+            </div>
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+
+<script>
+
+    function openModel(id) {
+        debugger
+        $.ajax({
+            type: "POST",
+            contentType: "application/json; charset=utf-8",
+            url: "/Reports/ShowAsset",
+            data: '{id:"' + id + '" }',
+            dataType: "html",
+            success: function (response) {
+                $("#modelbody").html(response);
+                $('#modal-xl').modal('show')
+            },
+            failure: function (response) {
+                alert(response.responseText);
+            },
+            error: function (response) {
+                alert(response.responseText);
+            }
+
+        });
+
+
+
+    }
+    //$(function () {
+    //    $('#selectAll').click(function () {
+    //        debugger;
+    //        if (this.checked) {
+    //            $(".checkboxes").prop("checked", true);
+    //        } else {
+    //            $(".checkboxes").prop("checked", false);
+    //        }
+    //    });
+    //});
+
+    function Approval() {
+        debugger;
+
+        //   showLoader();
+        var Qurey = $("#Qurey").val();
+        if (Qurey!="") {
+           
+       
+
+            var isflag = false;
+            var WorkFlowViewModel = [];
+
+            var J = 0;
+            var table = $("#example1 tbody");
+
+            table.find('tr').each(function (i) {
+                var $tds = $(this).find('td');
+                var id = $tds.eq(0).text().trim();
+                var falfa=$('#' + id).is(':checked');
+                var  isflageach = false;
+                if ($('#' + id).is(':checked')) {
+                    isflag = true;
+                    isflageach = true;
+                }
+                if (isflageach) {
+
+                   
+                    var Pid = $tds.eq(1).text().trim();
+                   
+                    var Reason = Qurey;
+                    var TaskId = $tds.eq(8).text().trim();
+                    var ApproveId = $tds.eq(9).text().trim();
+
+                  
+
+                    WorkFlowViewModel[J] = {
+                        'PID': Pid,  'Query': Qurey
+                    };
+                    J++;
+
+                    
+
+
+
+                }
+            });
+
+
+        }
+
+
+        if (isflag) {
+
+            var reqListObj = new Object();
+            reqListObj.viewModelsResult = WorkFlowViewModel;
+
+
+            if (WorkFlowViewModel.length > 0) {
+                $.ajax({
+                    type: "POST",
+                    contentType: "application/json; charset=utf-8",
+                    url: "/WorkFlow/Approve",
+                    data: JSON.stringify(reqListObj),
+                    success: function (data) {
+                        window.location.reload();
+                    },
+                    error: function () {
+                        // alert('error');
+                    }
+
+                })
+            }
+            else {
+                alert("Alteast one checkbox needed to select");
+            }
+
+        } else {
+            alert("Please select atleast one checkbox");
+            return false;
+        }
+
+    }
+
+    function Rejected() {
+        debugger;
+
+        //   showLoader();
+        var Qurey = $("#Qurey").val();
+        if (Qurey != "") {
+
+
+
+            var isflag = false;
+            var WorkFlowViewModel = [];
+
+            var J = 0;
+            var table = $("#example1 tbody");
+
+            table.find('tr').each(function (i) {
+                var $tds = $(this).find('td');
+                var id = $tds.eq(0).text().trim();
+
+                var isflageach = false;
+                if ($('#' + id).is(':checked')) {
+                    isflag = true;
+                    isflageach = true;
+                }
+                if (isflageach) {
+
+                  
+                  
+                    var Pid = $tds.eq(0).text().trim();
+                    var LeaveId = $tds.eq(11).text().trim();
+                    var LeaveTypeId = $tds.eq(10).text().trim();
+                    var Reason = Qurey;
+                    var TaskId = $tds.eq(8).text().trim();
+                    var ApproveId = $tds.eq(9).text().trim();
+
+
+
+                    WorkFlowViewModel[J] = {
+                        'PID': Pid, 'Reason': Qurey
+                    };
+                    J++;
+
+
+
+
+
+                }
+            });
+
+
+        }
+
+
+        if (isflag) {
+
+            var reqListObj = new Object();
+            reqListObj.viewModelsResult = WorkFlowViewModel;
+
+
+            if (WorkFlowViewModel.length > 0) {
+                $.ajax({
+                    type: "POST",
+                    contentType: "application/json; charset=utf-8",
+                    url: "/WorkFlow/Reject",
+                    data: JSON.stringify(reqListObj),
+                    success: function (data) {
+                        window.location.reload();
+                    },
+                    error: function () {
+                        // alert('error');
+                    }
+
+                })
+            }
+            else {
+                alert("Alteast one checkbox needed to select");
+            }
+
+        } else {
+            alert("Please select atleast one checkbox");
+            return false;
+        }
+
+    }
+
+   
+    
+</script>
+

@@ -1,0 +1,116 @@
+﻿@model AssetManagementSystem.Models.MasterViewModel
+@{
+    ViewBag.Title = "WorkStageMappedReport";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .padding {
+        padding: 10px;
+    }
+
+    #dataTable_wrapper {
+        overflow: auto;
+    }
+</style>
+
+@using (Html.BeginForm("WorkStageMappedReport", "Reports"))
+{
+    @Html.AntiForgeryToken()
+    <div class="box box-solid box-default">
+        <div class="box-header">
+            <h3 class="box-title">WorkStageMappedReport</h3>
+        </div>
+
+        @{
+    Html.RenderPartial("_ErrorMessage");
+        }
+        <div class="box-body">
+            <div class="box padding">
+                <div class="row" style="padding-top:15px">
+                    <div class="col-lg-10 col-md-12 col-sm-12 col-xs-12">
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-lg-4 col-md-3 col-sm-3 col-xs-12">
+                                    @Html.DropDownListFor(model => model.ProjectModelId, new SelectList(Model.ProjectModels, "ProjectModelId", "ProjectModelName", 0), "--Select--", new { @class = "form-control", @required = true })
+                                </div>
+
+                                <div class="col-lg-2 col-md-3 col-sm-1 col-xs-12 pl-2">
+                                    <button type="submit" class="btn btn-success" name="Command" value="Search" id="btnSearch">Search</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row padding">
+                <table class="table table-bordered table-hover" role="grid" aria-describedby="dataTable_info" id="dataTable">
+                    <thead>
+                        <tr role="row">
+                            <th>Sno</th>
+                            <th>SkillGroupName</th>
+                            <th>WorkStageName</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+    int row = 1;
+    int Total = 0;
+    decimal ScoreRatio;
+
+}
+                @if (Model != null)
+                {
+                    foreach (System.Data.DataRow binRow in Model.dtReports.Rows)
+                    {
+                        <tr role="row">
+
+
+                            @if (row > Convert.ToInt32(@binRow["TotalCount"]))
+                            {
+                                row = 1;
+                            }
+                            @if (row == 1)
+                            {
+                                <td rowspan="@Convert.ToInt32(@binRow["TotalCount"])">
+                                    @binRow["SkillGroupId"].ToString()
+                                </td>
+                                <td rowspan="@Convert.ToInt32(@binRow["TotalCount"])">
+                                    @binRow["SkillGroupName"].ToString()
+                                </td>
+                                @*<td rowspan="3" style="vertical-align:middle;text-align:center">1</td>
+                                    <td rowspan="3" style="vertical-align:middle;text-align:center">  @binRow["SkillGroupName"].ToString()</td>*@
+
+                            }
+                            <td style="display:none;">
+                                @binRow["WorkStageId"].ToString()
+                            </td>
+                            <td>
+
+                                @binRow["WorkStageName"].ToString()
+
+
+                            </td>
+
+
+
+
+                            @if (row == Convert.ToInt32(@binRow["TotalCount"]))
+                            {
+                                row = 1;
+                            }
+                            else
+                            {
+                                row += 1;
+                            }
+                        </tr>
+                    }
+
+                }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+}

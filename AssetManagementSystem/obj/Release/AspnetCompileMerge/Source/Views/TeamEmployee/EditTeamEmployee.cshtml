@@ -1,0 +1,198 @@
+﻿@model AssetManagementSystem.Models.TeamEmployeeViewModel
+@{
+    ViewBag.Title = "EditTeamEmployee";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@Html.Partial("_ErrorMessage")
+@using (Html.BeginForm("UpdateTeamEmployee", "TeamEmployee", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", onsubmit = "showLoader(this);" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(false)
+    @Html.HiddenFor(model => model.Id)
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card card-warning">
+                    <div class="card-header">
+                        <h3 class="card-title">Employee Modification Form</h3>
+                    </div>
+
+                    <div class="card-body">
+                        <form>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Line</label>
+
+                                        @Html.DropDownListFor(model => model.LineId, new SelectList(Model.Lines, "LineId", "LineName", 0), "--Select LineName--", new { @class = "form-control select2bs4" })
+                                        @Html.ValidationMessageFor(model => model.LineId, "", new { @class = "text-danger" })
+                                    </div>
+
+                                </div>
+                                <div class="col-sm-6">
+
+                                    <div class="form-group">
+                                        <label>EmployeeId</label>
+                                        @Html.TextBoxFor(model => model.EmployeeId, new { placeholder = "Enter ...", @class = "form-control"  })
+                                        @Html.ValidationMessageFor(model => model.EmployeeId, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-sm-6">
+
+                                    <div class="form-group">
+                                        <label>EmployeeName</label>
+                                        @Html.TextBoxFor(model => model.EmployeeName, new { placeholder = "Enter ...", @class = "form-control",  })
+                                        @Html.ValidationMessageFor(model => model.EmployeeName, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+
+                                    <div class="form-group">
+                                        <label>Date Of Join:</label>
+                                        <div class="input-group date" id="reservationdate" data-target-input="nearest">
+                                            @Html.TextBoxFor(model => model.DateofJoin, new { placeholder = "Enter ...", @class = "form-control datetimepicker-input", id = "reservationdate" })
+                                            @Html.ValidationMessageFor(model => model.DateofJoin, "", new { @class = "text-danger" })
+                                            <div class="input-group-append" data-target="#reservationdate" data-toggle="datetimepicker">
+                                                <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6">
+
+                                    <div class="form-group">
+                                        <label>MobileNumber</label>
+                                        @Html.TextBoxFor(model => model.MobileNumber, new { placeholder = "Enter ...", @class = "form-control",@reqired="true" })
+                                        @Html.ValidationMessageFor(model => model.MobileNumber, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label>Qualification</label>
+                                        @Html.TextBoxFor(model => model.Qualification, new { placeholder = "Enter ...", @class = "form-control", @reqired = "true" })
+                                        @Html.ValidationMessageFor(model => model.Qualification, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6">
+
+                                    <div class="form-group">
+                                        <label>Experience</label>
+                                        @Html.TextBoxFor(model => model.Experience, "", new { @class = "form-control", @reqired = "true" })
+                                        @Html.ValidationMessageFor(model => model.Experience, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label>BusPoint</label>
+                                        @Html.TextBoxFor(model => model.BusPoint, "", new {  @class = "form-control", @required = "true", })
+                                        @Html.ValidationMessageFor(model => model.BusPoint, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6">
+
+                                    <div class="form-group">
+                                        <label>Query</label>
+                                        @Html.TextBoxFor(model => model.Query, "", new {  @class = "form-control", @required = "true"})
+                                        @Html.ValidationMessageFor(model => model.Query, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group clearfix">
+                                        <div class="icheck-success d-inline">
+                                            @*<input type="radio" name="r3" checked="" id="radioSuccess1">*@
+                                            @Html.RadioButtonFor(m => m.IsActive, "false", new { @id = "radioSuccess1" })
+
+                                            <label for="radioSuccess1">
+                                                Not Active 
+                                            </label>
+                                        </div>
+                                        <div class="icheck-success d-inline">
+                                            @*<input type="radio" name="r3" id="radioSuccess2">*@
+                                            @Html.RadioButtonFor(m => m.IsActive, "true", new { @id = "radioSuccess2",  })
+                                            <label for="radioSuccess2">
+                                                IsActive 
+                                            </label>
+                                        </div>
+
+                                    </div>
+                                </div>
+                               
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6">
+
+                                    <div class="form-group">
+                                        <label>Project</label>
+                                        @Html.TextBoxFor(model => model.Project, "", new { @class = "form-control", @required = "true", placeholder = "Enter ..." })
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label>Machine</label>
+                                        @Html.TextBoxFor(model => model.Machine, "", new { @class = "form-control", @required = "true", placeholder = "Enter ..." })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                              
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label>Shift</label>
+                                        @Html.DropDownListFor(model => model.ShiftId, new SelectList(Model.Shifts, "ShiftId", "ShiftName", 0), "--Select LineName--", new { @class = "form-control select2bs4" })
+
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+
+                                    <div class="form-group">
+                                        <label>Category</label>
+                                        @Html.DropDownListFor(model => model.CategoryId, new SelectList(Model.Categories, "CategoryId", "CategoryName", 0), "--Select CategoryName--", new { @class = "form-control select2bs4" })
+                                        @Html.ValidationMessageFor(model => model.CategoryId, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                               
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label>Reporting To</label>
+                                        @Html.DropDownListFor(model => model.ReportingId, new SelectList(Model.ReportingTos, "id", "EmployeeName", 0), "--Select Report To--", new { @class = "form-control select2bs4" })
+
+                                    </div>
+                                </div>
+                            </div>
+                           
+
+                            <div class="row">
+                                <div class="col-12">
+                                    <a href="@Url.Action("TeamEmployee", "Reports")" class="btn btn-secondary">Back</a>
+                                    <input type="submit" value="Update" class="btn btn-success float-right">
+                                </div>
+                            </div>
+
+                        </form>
+                    </div>
+
+                </div>
+
+
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+}

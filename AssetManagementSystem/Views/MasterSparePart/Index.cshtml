@@ -1,0 +1,402 @@
+﻿@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@Html.Partial("_ErrorMessage")
+  <div class="row">
+   
+        <div class="col-md-6">
+@using (Html.BeginForm("MaterialType", "MasterSparePart", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", onsubmit = "showLoader(this);" }))
+{
+    @Html.AntiForgeryToken()
+   
+                <div class="card card-danger ">
+                <div class="card-header">
+                    <h3 class="card-title">Material Type</h3>
+                    <div class="card-tools">
+                        <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <button type="button" class="btn btn-tool" data-card-widget="remove">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+
+                    <div class="form-group">
+                        <label>Material Type</label>
+
+
+                        <input type="text" class="form-control" id="MaterialTypeName" name="MaterialTypeName">
+
+
+                    </div>
+
+
+
+
+
+
+
+                </div>
+                <div class="card-footer">
+                    <button class="btn btn-primary">Save</button>
+                </div>
+
+            </div>
+
+}
+
+        </div>
+
+        <div class="col-md-6">
+@using (Html.BeginForm("Machine", "MasterSparePart", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", onsubmit = "showLoader(this);" }))
+{
+    @Html.AntiForgeryToken()
+            <div class="card card-primary ">
+                <div class="card-header">
+                    <h3 class="card-title">Machine</h3>
+                    <div class="card-tools">
+                        <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <button type="button" class="btn btn-tool" data-card-widget="remove">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+
+                    <div class="form-group">
+                        <label>Machine:</label>
+                       
+                        <input type="text" class="form-control" id="MachineName" name="MachineName">
+                           
+                        </div>
+                    </div>
+
+
+
+              
+                <div class="card-footer">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+
+            </div>
+}
+
+
+        </div>
+
+    </div>
+
+  <div class="row">
+    <div class="col-md-6">
+@using (Html.BeginForm("Critical", "MasterSparePart", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", onsubmit = "showLoader(this);" }))
+{
+    @Html.AntiForgeryToken()
+        <div class="card card-danger ">
+            <div class="card-header">
+                <h3 class="card-title">Critical</h3>
+                <div class="card-tools">
+                    <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                        <i class="fas fa-minus"></i>
+                    </button>
+                    <button type="button" class="btn btn-tool" data-card-widget="remove">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="card-body">
+
+                <div class="form-group">
+                    <label>Critical:</label>
+
+
+                    <input type="text" class="form-control" id="critical" name="critical">
+
+
+                </div>
+
+
+
+
+
+
+
+            </div>
+            <div class="card-footer">
+                <button class="btn btn-primary" type="submit">Save</button>
+            </div>
+
+        </div>
+
+}
+
+    </div>
+
+    <div class="col-md-6">
+@using (Html.BeginForm("Customize", "MasterSparePart", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", onsubmit = "showLoader(this);" }))
+{
+    @Html.AntiForgeryToken()
+        <div class="card card-primary ">
+            <div class="card-header">
+                <h3 class="card-title">Customize</h3>
+                <div class="card-tools">
+                    <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                        <i class="fas fa-minus"></i>
+                    </button>
+                    <button type="button" class="btn btn-tool" data-card-widget="remove">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="card-body">
+
+                <div class="form-group">
+                    <label>Customize:</label>
+                    <input type="text" class="form-control" id="customize" name="customize">
+                </div>
+
+
+
+            </div>
+            <div class="card-footer">
+                <button class="btn btn-primary" type="submit">Save</button>
+            </div>
+
+        </div>
+
+}
+
+    </div>
+
+</div>
+
+  <div class="row">
+            <div class="col-md-6">
+@using (Html.BeginForm("Category", "MasterSparePart", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", onsubmit = "showLoader(this);" }))
+{
+    @Html.AntiForgeryToken()
+                <div class="card card-danger ">
+                    <div class="card-header">
+                        <h3 class="card-title">Category</h3>
+                        <div class="card-tools">
+                            <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <button type="button" class="btn btn-tool" data-card-widget="remove">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+
+                        <div class="form-group">
+                            <label>Category</label>
+                            <input type="text" class="form-control" id="category" name="category">
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-primary" type="submit">Save</button>
+                    </div>
+
+                </div>
+}
+            </div>
+
+            <div class="col-md-6">
+@using (Html.BeginForm("MasterBin", "MasterSparePart", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", onsubmit = "showLoader(this);" }))
+{
+    @Html.AntiForgeryToken()
+                <div class="card card-primary ">
+                    <div class="card-header">
+                        <h3 class="card-title">Bin</h3>
+                        <div class="card-tools">
+                            <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <button type="button" class="btn btn-tool" data-card-widget="remove">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+
+                        <div class="form-group">
+                            <label>Bin:</label>
+                            <input type="text" class="form-control" id="binName" name="binName">
+                        </div>
+
+
+
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-primary" type="submit">Save</button>
+                    </div>
+
+                </div>
+
+}
+
+            </div>
+
+        </div>
+
+     <div class="row">
+    <div class="col-md-6">
+@using (Html.BeginForm("UOM", "MasterSparePart", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", onsubmit = "showLoader(this);" }))
+{
+    @Html.AntiForgeryToken()
+        <div class="card card-danger ">
+            <div class="card-header">
+                <h3 class="card-title">UOM</h3>
+                <div class="card-tools">
+                    <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                        <i class="fas fa-minus"></i>
+                    </button>
+                    <button type="button" class="btn btn-tool" data-card-widget="remove">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="card-body">
+
+                <div class="form-group">
+                    <label>UOM</label>
+                    <input type="text" class="form-control" id="uom" name="uom">
+                </div>
+            </div>
+            <div class="card-footer">
+                <button class="btn btn-primary" type="submit">Save</button>
+            </div>
+
+        </div>
+
+}
+
+    </div>
+
+    <div class="col-md-6">
+@using (Html.BeginForm("Status", "MasterSparePart", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", onsubmit = "showLoader(this);" }))
+{
+    @Html.AntiForgeryToken()
+        <div class="card card-primary ">
+            <div class="card-header">
+                <h3 class="card-title">Status</h3>
+                <div class="card-tools">
+                    <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                        <i class="fas fa-minus"></i>
+                    </button>
+                    <button type="button" class="btn btn-tool" data-card-widget="remove">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="card-body">
+
+                <div class="form-group">
+                    <label>Status:</label>
+                    <input type="text" class="form-control" id="status" name="status">
+                </div>
+
+
+
+            </div>
+            <div class="card-footer">
+                <button class="btn btn-primary">Save</button>
+            </div>
+
+        </div>
+
+
+}
+    </div>
+
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+@using (Html.BeginForm("Module", "MasterSparePart", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", onsubmit = "showLoader(this);" }))
+{
+    @Html.AntiForgeryToken()
+        <div class="card card-danger ">
+            <div class="card-header">
+                <h3 class="card-title">Module</h3>
+                <div class="card-tools">
+                    <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                        <i class="fas fa-minus"></i>
+                    </button>
+                    <button type="button" class="btn btn-tool" data-card-widget="remove">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="card-body">
+
+                <div class="form-group">
+                    <label>Module</label>
+
+
+                    <input type="text" class="form-control" id="module" name="module">
+
+
+                </div>
+
+
+
+
+
+
+
+            </div>
+            <div class="card-footer">
+                <button class="btn btn-primary" type="submit">Save</button>
+            </div>
+
+        </div>
+
+}
+
+    </div>
+
+    @*<div class="col-md-6">
+@using (Html.BeginForm("Machine", "MasterSparePart", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", onsubmit = "showLoader(this);" }))
+{
+    @Html.AntiForgeryToken()
+        <div class="card card-primary ">
+            <div class="card-header">
+                <h3 class="card-title">Machine</h3>
+                <div class="card-tools">
+                    <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                        <i class="fas fa-minus"></i>
+                    </button>
+                    <button type="button" class="btn btn-tool" data-card-widget="remove">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="card-body">
+
+                <div class="form-group">
+                    <label>Machine:</label>
+                    <input type="text" class="form-control datetimepicker-input" data-target="#reservationdate">
+                </div>
+
+
+
+            </div>
+            <div class="card-footer">
+                <button class="btn btn-primary">Save</button>
+            </div>
+
+        </div>
+
+}
+
+    </div>*@
+
+</div>
+   

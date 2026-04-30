@@ -1,0 +1,288 @@
+﻿@model AssetManagementSystem.Models.ImageTestViewModelModelView
+@{
+    ViewBag.Title = "ImageCheckList";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+@{
+    Html.RenderPartial("_ErrorMessage");
+}
+<style>
+    .padding {
+        padding: 10px;
+    }
+</style>
+
+    <div class="box box-solid box-default">
+        <div class="box-header">
+
+            <h3 class="box-title">ARR Practical Exam</h3>
+        </div><!-- /.box-header -->
+        <div class="box-body">
+@using (Html.BeginForm("ImageCheckList", "TeamEmployee", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form" }))
+{
+            <div class="box padding">
+                <div class="row" style="padding-top:15px">
+                    <div class="col-lg-10 col-md-12 col-sm-12 col-xs-12">
+
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-lg-4 col-md-3 col-sm-4 col-xs-12">
+                                    <label>Select Exam</label>
+                                    @Html.DropDownListFor(model => model.ImageExamId, new SelectList(Model.ImageExams, "ImageExamId", "ExamName", 0), "--select exam--", new { @class = "form-control", required = "required" })
+
+
+                                </div>
+
+                                <div class="col-lg-4 col-md-3 col-sm-4 col-xs-12">
+                                    <label>Select Category</label>
+                                    @Html.DropDownListFor(model => model.CategoryId, new SelectList(Model.Categories, "CategoryId", "CategoryName", 0), "--select Category--", new { @class = "form-control", required = "required" })
+
+                                </div>
+
+                                <div class="col-lg-4 col-md-3 col-sm-4 col-xs-12">
+                                    <label>Select Section</label>
+                                    @Html.DropDownListFor(model => model.SectionId, new SelectList(Model.Sections, "SectionId", "SectionName", 0), "--select Section--", new { @class = "form-control", required = "required" })
+
+                                </div>
+
+                                <div class="col-lg-4 col-md-3 col-sm-4 col-xs-12">
+                                    <label>Select Stage</label>
+                                    @Html.DropDownListFor(model => model.StageId, new SelectList(Model.Stages, "StageId", "StageName", 0), "--select Stage--", new { @class = "form-control", required = "required" })
+
+                                </div>
+
+                                <div class="col-lg-4 col-md-3 col-sm-4 col-xs-12">
+                                    <label>Id No:</label>
+                                    @Html.TextBoxFor(x => x.WrittenBy, new { placeholder = "EmployeeID", @class = "form-control", autocomplete = "off", @required = true })
+                                </div>
+                                <div class="col-lg-4 col-md-3 col-sm-4 col-xs-12">
+                                    <label>Enter EmpName:</label>
+                                    @Html.TextBoxFor(x => x.EmpName, new { placeholder = "EmpName", @class = "form-control", autocomplete = "off", @required = true })
+                                </div>
+                                @*<div class="col-lg-4 col-md-3 col-sm-4 col-xs-12">
+                                        <label>Enter Stage:</label>
+                                        @Html.TextBoxFor(x => x.State, new { placeholder = "Stage", @class = "form-control", autocomplete = "off", @required = true })
+                                    </div>
+                                    <div class="col-lg-4 col-md-3 col-sm-4 col-xs-12">
+                                        <label>Enter Station:</label>
+                                        @Html.TextBoxFor(x => x.Station, new { placeholder = "Station", @class = "form-control", autocomplete = "off", @required = true })
+                                    </div>*@
+
+
+
+
+                                <div class="col-lg-2 col-md-3 col-sm-1 col-xs-12 pt-4">
+
+                                    <button type="submit" class="btn btn-success" name="Command" value="Search" id="btnSearch">Search</button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            }
+            <div class="box padding">
+                <div class="row">
+                    <table class="table table-bordered table-hover" role="grid" aria-describedby="example3_info" id="QuastionTable">
+                        <thead>
+
+                            <tr role="row">
+
+                                <th style="display:none">ExamId </th>
+                                <th>SNo</th>
+                                <th> Image </th>
+                                
+                                <th>Choices</th>
+                                <th>Option</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+    int row = 1;
+    int TotalCount = 0;
+                            }
+
+
+                            @foreach (System.Data.DataRow item in Model.dtexam.Rows)
+                            {
+                                <tr>
+
+                                    @{
+                                TotalCount = (Int32)@item["TotalCount"];
+                                    }
+
+                                    @if (row > (Int32)item["TotalCount"])
+                                    {
+                                        row = 1;
+
+
+                                    }
+
+
+
+
+                                    <td style="display:none">
+                                        @item["ExamId"].ToString()
+                                    </td>
+
+                                    @if (row == 1)
+                                    {
+                                        <td rowspan="@TotalCount">
+                                            @item["SNo"].ToString()
+                                        </td>
+
+                                        <td rowspan="@TotalCount">
+
+                                            @if (@item["Image"].ToString() != "")
+                                            {
+                                                <img src="@item["Image"].ToString()" style="max-height: 50%; max-width: 50%;" alt="User Image">
+                                            }
+                                            else
+                                            {
+                                                <img src="../AdminStyle/dist/img/avatar5.png" style="max-height: 50%; max-width: 50%;" alt="User Image">
+                                            }
+                                        </td>
+                                        
+                                    }
+                                    <td>
+                                        @item["Choices"].ToString()
+                                    </td>
+
+
+                                    @if (row == 1)
+                                    {
+                                        <td rowspan="@TotalCount">
+                                            <input type="text" class="form-control" name="Valuee" id="@item["Idd"].ToString()" />
+                                        </td>
+                                    }
+
+                                    @if (row == TotalCount)
+                                    {
+                                        row = 1;
+                                    }
+                                    else
+                                    {
+                                        row += 1;
+                                    }
+
+
+
+
+                                </tr>
+
+
+
+                            }
+
+
+                        </tbody>
+                        <tfoot>
+
+                        </tfoot>
+
+                    </table>
+
+                </div>
+
+                <div class="row padding">
+                    <div class="col-xs-10 right">
+
+                        <button type="button" name="Command" id="btnSave" onclick="Save()" value="SUMBIT" class="btn btn-primary btn-flat">Submit</button>
+
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+@*<script src="~/Scripts/jquery-ui-1.12.1.js"></script>
+    <link href="~/Content/jquery-ui-1.12.1.css" rel="stylesheet" />*@
+
+<script>
+    function Save() {
+        var table = $("table tbody");
+        var formData = new FormData();
+        var ImageExamId = $("#ImageExamId").val();
+        var CategoryId = $("#CategoryId").val();
+        var SectionId = $("#SectionId").val();
+        var StageId = $("#StageId").val();
+        var WrittenBy = $("#WrittenBy").val();
+        var EmpName = $("#EmpName").val();
+
+        // Check if all required fields have values
+        if (ImageExamId != 0 && CategoryId != 0 && SectionId != 0 && StageId != 0 && WrittenBy != "" && EmpName != "") {
+            var isValid = true;
+            var CheckListResult = [];
+            table.find('tr').each(function () {
+                var $tds = $(this).find('td');
+                var Idd = $tds.eq(0).text().trim();
+                var Valuee = $tds.eq(4).find('input').val();
+
+                if (Valuee === "") {
+                    $('#' + Idd).css("border", '1px solid red');
+                    isValid = false; // Mark as invalid
+                } else {
+                    $('#' + Idd).css("border", '1px solid green');
+
+
+                }
+                // Check if Idd and Valuee are not empty or null
+                if (Idd !== 0 && Idd !== null && Valuee !== "" && Valuee !== null && $.trim(Valuee) !== "") {
+                    CheckListResult.push({
+                        Idd: Idd,
+                        Valuee: Valuee
+                    });
+                }
+            });
+
+            // Check if CheckListResult has at least one item
+            if (isValid && CheckListResult.length > 0) {
+                var reqListObj = {
+                    ImageTestViewModelResults: CheckListResult,
+                    ImageExamId: ImageExamId,
+                    CategoryId: CategoryId,
+                    SectionId: SectionId,
+                    StageId: StageId,
+                    WrittenBy: WrittenBy,
+                    EmpName: EmpName
+                };
+
+                $.ajax({
+                    type: "POST",
+                    contentType: "application/json; charset=utf-8",
+                    url: "/TeamEmployee/SaveImageCheckList",
+                    data: JSON.stringify(reqListObj),
+                    success: function (data) {
+                        window.location.reload();
+                    },
+                    error: function (xhr, status, error) {
+                        console.log(xhr.responseText);
+                    }
+                });
+            } else {
+                alert("Please Answer The All Questions");
+            }
+        } else {
+            alert("Please select LineId");
+        }
+    }
+    //$(document).ready(function () {
+    //    $("form").trigger("reset");
+    //});
+
+
+</script>
+
+
+
+
+
+
+

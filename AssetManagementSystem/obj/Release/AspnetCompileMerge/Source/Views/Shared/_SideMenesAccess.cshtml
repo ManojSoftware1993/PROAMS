@@ -1,0 +1,50 @@
+﻿
+<ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+@if (Session["MenusList"] != null)
+{
+    System.Data.DataTable dtMenus = (System.Data.DataTable)Session["MenusList"];
+    foreach (System.Data.DataRow dr in dtMenus.Rows)
+    {
+        string menuid = dr["MenuId"].ToString();
+        int cnt = 0;
+        if (dr["ParentMenuId"].ToString() == "")
+        {
+            <li class="nav-item" >
+                <a href="@dr["Url"].ToString()" class="nav-link">
+                    <i class="nav-icon fas fa-chart-pie"></i>
+                    <p>
+                        @dr["Menu"].ToString()
+                        <i class="right fas fa-angle-left"></i>
+                    </p>
+                </a>
+                @foreach (System.Data.DataRow dr1 in dtMenus.Rows)
+                {
+                    if (dr1["ParentMenuId"].ToString() == menuid)
+                    {
+                        cnt++;
+                    }
+                }
+                @if (cnt > 0)
+                {
+                    <ul class="nav nav-treeview">
+                        @foreach (System.Data.DataRow dr2 in dtMenus.Rows)
+                        {
+                            if (dr2["ParentMenuId"].ToString() == menuid)
+                            {
+                              
+                                <li class="nav-item">
+                                    <a href="@dr2["Url"].ToString()" class="nav-link" >
+                                        <i class="far fa-circle nav-icon"></i>
+                                        <p>@dr2["Menu"].ToString()</p>
+                                    </a>
+                                </li>
+                            }
+                        }
+
+                    </ul>
+                }
+            </li>
+        }
+    }
+}
+</ul>

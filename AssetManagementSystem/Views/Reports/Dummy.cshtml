@@ -1,0 +1,61 @@
+﻿ function addRow(tableID) {
+        debugger;
+
+        //$('#dataTable tbody').append(t1[0]);model.DimentionInsp
+        var t1 = $('#newrow').dataTable().fnGetNodes();
+
+        // initialize table
+        var t = $('#dataTable').DataTable();
+        var row = $('#dataTable tr').length;
+        // add row
+
+        //t.row.add( [1,2,3] ).draw();
+
+        var rowHtml = t1[0].outerHTML
+        console.log(rowHtml);
+        rowHtml = rowHtml.replace("LocationCode", "LocationCode" + row);
+        console.log(rowHtml);
+        rowHtml = rowHtml.replace("select2-container", "select2-containerremove");
+        rowHtml = rowHtml.replace("select3-container", "select2-containerremove");
+
+        rowHtml = rowHtml.replace("txtDescription", "txtDescription" + row);
+        rowHtml = rowHtml.replace("ddlFormateType", "ddlFormateType" + row);
+        rowHtml = rowHtml.replace("ddlMaterialType", "ddlMaterialType" + row);
+        rowHtml = rowHtml.replace("ddlStatus", "ddlStatus" + row);
+        rowHtml = rowHtml.replace("txtqty", "txtqty" + row);
+        rowHtml = rowHtml.replace("txtRecQty", "txtRecQty" + row);
+        rowHtml = rowHtml.replace("txtPendingDays", "txtPendingDays" + row);
+
+        console.log(rowHtml);
+        t.row.add($(rowHtml)).draw();
+
+        $('#ddlMaterialType' + row).select2({
+            dropdownAutoWidth: true,
+            width: '100%'
+        });
+        $('#ddlFormateType' + row).select2({
+            dropdownAutoWidth: true,
+            width: '100%'
+        });
+
+        $('#ddlStatus' + row).select2({
+            dropdownAutoWidth: true,
+            width: '100%'
+        });
+
+        $(" #dataTable_wrapper").removeClass("dataTables_wrapper form-inline dt-bootstrap no-footer");
+
+        $('.select2-containerremove').remove();
+
+        $("#txtqty" + row).change(function () {
+            ValiditadeQty($(this).attr('class').split(' ').pop());
+        });
+
+        $("#txtRecQty" + row).change(function () {
+            ValiditadeQty($(this).attr('class').split(' ').pop());
+        });
+    }
+
+
+--------------------------
+

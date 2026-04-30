@@ -1,0 +1,103 @@
+﻿@model AssetManagementSystem.Models.RegisterModel
+@{
+    ViewBag.Title = "Register";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@using (Html.BeginForm("Register", "Home", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", onsubmit = "showLoader(this);" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+
+<div class="container-fluid">
+    <div class="row justify-content-md-center">
+
+        <div class="col-md-6">
+
+            <div class="card card-primary">
+                <div class="card-header">
+                    <h3 class="card-title">Register</h3>
+                </div>
+                <form>
+                    <div class="card-body">
+                        <div class="form-group">
+                            <label for="exampleInputEmail1">User ID</label>
+                           
+                            @Html.TextBoxFor(model => model.UserId, new { placeholder = "User ID", @class = "form-control" })
+
+                            @Html.ValidationMessageFor(model => model.UserId, "", new { @class = "text-danger" })
+                        </div>
+                        <div class="form-group">
+                            <label for="exampleInputPassword1">Full Name</label>
+                            @Html.TextBoxFor(model => model.UserName, new { placeholder = "Full Name", @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.UserName, "", new { @class = "text-danger" })
+                        </div>
+                        <div class="form-group">
+                            <label for="exampleInputPassword1">Password</label>
+                            @Html.PasswordFor(model => model.Password, new { placeholder = "Password", @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.Password, "", new { @class = "text-danger" })
+                        </div>
+                        <div class="form-group">
+                            <label for="exampleInputPassword1">Confirm Password</label>
+                            @Html.PasswordFor(model => model.ConfirmPassword, new { placeholder = "Confirm Password", @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.ConfirmPassword, "", new { @class = "text-danger" })
+                        </div>
+                        <div class="form-group">
+                            <label for="exampleInputPassword1">Designation</label>
+                            @Html.TextBoxFor(model => model.Designation, new { placeholder = "Designation", @class = "form-control" })
+                        </div>
+                        <div class="form-group clearfix">
+                            <div class="icheck-success d-inline">
+                                @*<input type="radio" name="r3" checked="" id="radioSuccess1">*@
+                                 @Html.RadioButtonFor(m => m.RoleName, "Admin", new { @id = "radioSuccess1" })
+                               
+                                <label for="radioSuccess1">
+                                    Admin
+                                </label>
+                            </div>
+                            <div class="icheck-success d-inline">
+                                @*<input type="radio" name="r3" id="radioSuccess2">*@
+                                @Html.RadioButtonFor(m => m.RoleName, "User", new { @id = "radioSuccess2" })
+                                <label for="radioSuccess2">
+                                    User
+                                </label>
+                            </div>
+                           
+                        </div>
+                        <div class="form-group">
+                            <label for="exampleInputFile">File input</label>
+                            <div class="input-group">
+                                <div class="custom-file">
+                                    <input type="file" name="file" class="custom-file-input" id="exampleInputFile">
+                                    <label class="custom-file-label" for="exampleInputFile"></label>
+                                </div>
+                                
+                            </div>
+                           
+                        </div>
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" id="exampleCheck1">
+                            <label class="form-check-label" for="exampleCheck1">Check me out</label>
+                        </div>
+                    </div>
+
+                    <div class="card-footer">
+                        <button type="submit" class="btn btn-primary">Register</button>
+                    </div>
+                </form>
+            </div>
+
+
+
+
+
+
+
+        </div>
+
+
+
+
+    </div>
+
+</div>
+}

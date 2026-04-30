@@ -1,0 +1,72 @@
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\BusinessLoginLayer\bin\Release\BusinessLoginLayer.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\BusinessLoginLayer\bin\Release\BusinessLoginLayer.pdb
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\BusinessLoginLayer\bin\Release\DataAccessLayer.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\BusinessLoginLayer\bin\Release\DataObjectLayer.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\BusinessLoginLayer\bin\Release\DataAccessLayer.pdb
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\BusinessLoginLayer\bin\Release\DataObjectLayer.pdb
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\BusinessLoginLayer\obj\Release\BusinessLoginLayer.csprojResolveAssemblyReference.cache
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\BusinessLoginLayer\obj\Release\BusinessLoginLayer.dll
+D:\MyProject\Visual Studio 2013\Projects\AssetManagementSystem\BusinessLoginLayer\obj\Release\BusinessLoginLayer.pdb
+D:\MyProject\ProductionAMS\AssetManagementSystem\BusinessLoginLayer\bin\Release\BusinessLoginLayer.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\BusinessLoginLayer\bin\Release\BusinessLoginLayer.pdb
+D:\MyProject\ProductionAMS\AssetManagementSystem\BusinessLoginLayer\bin\Release\DataAccessLayer.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\BusinessLoginLayer\bin\Release\DataObjectLayer.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\BusinessLoginLayer\bin\Release\DataAccessLayer.pdb
+D:\MyProject\ProductionAMS\AssetManagementSystem\BusinessLoginLayer\bin\Release\DataObjectLayer.pdb
+D:\MyProject\ProductionAMS\AssetManagementSystem\BusinessLoginLayer\obj\Release\BusinessLoginLayer.csprojResolveAssemblyReference.cache
+D:\MyProject\ProductionAMS\AssetManagementSystem\BusinessLoginLayer\obj\Release\BusinessLoginLayer.dll
+D:\MyProject\ProductionAMS\AssetManagementSystem\BusinessLoginLayer\obj\Release\BusinessLoginLayer.pdb
+E:\MyProjects(203684)\ProductionAMS\AssetManagementSystem\BusinessLoginLayer\bin\Release\BusinessLoginLayer.dll
+E:\MyProjects(203684)\ProductionAMS\AssetManagementSystem\BusinessLoginLayer\bin\Release\BusinessLoginLayer.pdb
+E:\MyProjects(203684)\ProductionAMS\AssetManagementSystem\BusinessLoginLayer\bin\Release\DataAccessLayer.dll
+E:\MyProjects(203684)\ProductionAMS\AssetManagementSystem\BusinessLoginLayer\bin\Release\DataObjectLayer.dll
+E:\MyProjects(203684)\ProductionAMS\AssetManagementSystem\BusinessLoginLayer\bin\Release\DataAccessLayer.pdb
+E:\MyProjects(203684)\ProductionAMS\AssetManagementSystem\BusinessLoginLayer\bin\Release\DataObjectLayer.pdb
+E:\MyProjects(203684)\ProductionAMS\AssetManagementSystem\BusinessLoginLayer\obj\Release\BusinessLoginLayer.csprojResolveAssemblyReference.cache
+E:\MyProjects(203684)\ProductionAMS\AssetManagementSystem\BusinessLoginLayer\obj\Release\BusinessLoginLayer.dll
+E:\MyProjects(203684)\ProductionAMS\AssetManagementSystem\BusinessLoginLayer\obj\Release\BusinessLoginLayer.pdb
+E:\MyProject\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\obj\Release\BusinessLoginLayer.csprojResolveAssemblyReference.cache
+E:\MyProject\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\obj\Release\BusinessLoginLayer.dll
+E:\MyProject\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\bin\Release\BusinessLoginLayer.dll
+E:\MyProject\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\bin\Release\BusinessLoginLayer.pdb
+E:\MyProject\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\bin\Release\DataAccessLayer.dll
+E:\MyProject\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\bin\Release\DataObjectLayer.dll
+E:\MyProject\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\bin\Release\DataAccessLayer.pdb
+E:\MyProject\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\bin\Release\DataObjectLayer.pdb
+E:\MyProject\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\obj\Release\BusinessLoginLayer.pdb
+D:\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\bin\Release\BusinessLoginLayer.dll
+D:\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\bin\Release\BusinessLoginLayer.pdb
+D:\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\bin\Release\DataAccessLayer.dll
+D:\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\bin\Release\DataObjectLayer.dll
+D:\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\bin\Release\DataAccessLayer.pdb
+D:\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\bin\Release\DataObjectLayer.pdb
+D:\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\obj\Release\BusinessLoginLayer.csprojResolveAssemblyReference.cache
+D:\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\obj\Release\BusinessLoginLayer.dll
+D:\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\obj\Release\BusinessLoginLayer.pdb
+E:\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\bin\Release\BusinessLoginLayer.dll
+E:\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\bin\Release\BusinessLoginLayer.pdb
+E:\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\bin\Release\DataAccessLayer.dll
+E:\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\bin\Release\DataObjectLayer.dll
+E:\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\bin\Release\DataAccessLayer.pdb
+E:\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\bin\Release\DataObjectLayer.pdb
+E:\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\obj\Release\BusinessLoginLayer.csprojResolveAssemblyReference.cache
+E:\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\obj\Release\BusinessLoginLayer.dll
+E:\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\obj\Release\BusinessLoginLayer.pdb
+D:\Old Data\MyProject\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\bin\Release\BusinessLoginLayer.dll
+D:\Old Data\MyProject\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\bin\Release\BusinessLoginLayer.pdb
+D:\Old Data\MyProject\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\bin\Release\DataAccessLayer.dll
+D:\Old Data\MyProject\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\bin\Release\DataObjectLayer.dll
+D:\Old Data\MyProject\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\bin\Release\DataAccessLayer.pdb
+D:\Old Data\MyProject\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\bin\Release\DataObjectLayer.pdb
+D:\Old Data\MyProject\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\obj\Release\BusinessLoginLayer.csprojResolveAssemblyReference.cache
+D:\Old Data\MyProject\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\obj\Release\BusinessLoginLayer.dll
+D:\Old Data\MyProject\AssetManagementSystem\AssetManagementSystem\BusinessLoginLayer\obj\Release\BusinessLoginLayer.pdb
+D:\Old Data\MyProject\AssetManagementSystem\BusinessLoginLayer\bin\Release\BusinessLoginLayer.dll
+D:\Old Data\MyProject\AssetManagementSystem\BusinessLoginLayer\bin\Release\BusinessLoginLayer.pdb
+D:\Old Data\MyProject\AssetManagementSystem\BusinessLoginLayer\bin\Release\DataAccessLayer.dll
+D:\Old Data\MyProject\AssetManagementSystem\BusinessLoginLayer\bin\Release\DataObjectLayer.dll
+D:\Old Data\MyProject\AssetManagementSystem\BusinessLoginLayer\bin\Release\DataAccessLayer.pdb
+D:\Old Data\MyProject\AssetManagementSystem\BusinessLoginLayer\bin\Release\DataObjectLayer.pdb
+D:\Old Data\MyProject\AssetManagementSystem\BusinessLoginLayer\obj\Release\BusinessLoginLayer.csprojResolveAssemblyReference.cache
+D:\Old Data\MyProject\AssetManagementSystem\BusinessLoginLayer\obj\Release\BusinessLoginLayer.dll
+D:\Old Data\MyProject\AssetManagementSystem\BusinessLoginLayer\obj\Release\BusinessLoginLayer.pdb

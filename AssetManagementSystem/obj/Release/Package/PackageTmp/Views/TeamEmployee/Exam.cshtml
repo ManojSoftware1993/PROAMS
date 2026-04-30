@@ -1,0 +1,122 @@
+﻿@model AssetManagementSystem.Models.ExamViewModel
+@{
+    ViewBag.Title = "Exam";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@{
+    Html.RenderPartial("_ErrorMessage");
+}
+
+<style>
+    table {
+        border: 1px solid #ccc;
+        border-collapse: collapse;
+    }
+
+    td {
+        padding: 5px;
+        border: 1px solid #ccc;
+    }
+</style>
+
+@using (Html.BeginForm("Exam", "TeamEmployee", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", onsubmit = "showLoader(this);" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+
+    <div class="card">
+        <div class="card-header">
+            <h5>Exam</h5>
+        </div>
+        <div class="card-body pl-3">
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <form action=".." method="post" class="form-inline">
+                        <div class="form-group">
+                            <div class="form-group">
+                                <label>Enter Exam Name:</label>
+                                @Html.TextBoxFor(x => x.ExamName, new { placeholder = "Exam Name", @class = "form-control", autocomplete = "off", @required = true })
+                                @Html.ValidationMessageFor(model => model.ExamName, "", new { @class = "text-danger" })
+
+                                <span class="glyphicon glyphicon-user form-control-feedback"></span>
+                            </div>
+
+
+                            <div class="row">
+                                <div class="col-xs-4">
+
+                                </div>
+                                <div class="col-xs-4 pl-3">
+                                    <button type="submit" class="btn btn-success btn-block btn-flat">Sumbit</button>
+                                </div>
+                                
+                                <!-- /.col -->
+                                <div class="col-xs-4">
+
+                                </div>
+                                <!-- /.col -->
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-2">
+
+                                </div>
+                                <div class="col-xs-8">
+                                    <h3 class="text-danger">@ViewBag.ResultMessage</h3>
+                                </div>
+                                <!-- /.col -->
+                                <div class="col-xs-2">
+
+                                </div>
+                                <!-- /.col -->
+                            </div>
+                            
+                        </div>
+
+                        <!-- /.next -->
+                        
+                            
+          </form>
+                </div>
+                <div class="card-body" style="display: block;">
+                    <div class="card-body">
+
+
+                        <table id="example1" class="table table-bordered table-striped">
+                            <thead>
+                                <tr>
+                                    <th>SNo</th>
+                                    <th>ExamName</th>
+                                    <th>Edit</th>
+                                    <th>Delete</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+
+                                @foreach (System.Data.DataRow dr in Model.dt.Rows)
+                                {
+                                    <tr>
+                                        <td>@dr["SNO"]</td>
+                                        <td>@dr["ExamName"]</td>
+                                        
+                                        <td><a href="@Url.Action("ExamEdit", "TeamEmployee", new { ExamId = @dr["ExamId"] })"><i class="fas fa-edit" style="color: #a66426;"></i></a></td>
+                                        <td><a href="@Url.Action("ExamDelete", "TeamEmployee", new { ExamId = @dr["ExamId"] })"><i class='fas fa-trash ' style='color:red'></i></a></td>
+                                    </tr>
+
+                                }
+                            </tbody>
+
+                        </table>
+
+                    </div>
+                </div>
+
+
+
+            </div>
+        </div><!-- /.box-body -->
+    </div>
+
+}
+
+
